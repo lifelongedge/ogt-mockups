@@ -1,9 +1,9 @@
 {
  "schema": "coursecraft-plan-v2",
  "course": "tomorrows-trades-v2",
- "revision": 5,
- "revised": "2026-11-22",
- "status": "DRAFT rev3 (2026-11-22): the animated twins. Every one of the 23 windows has a stage twin (anim_gen.py), drawn from scratch, beats on his phrases; twins ON where the cut was ON, cuts kept OFF behind them. the recut under the current grammar. The whole hour mapped into 23 windows in seven chapters from start/stop phrases on the word-stamped VTT (make_rev2.py), source order, the cold open lifted from 42:39. Seventeen minutes rev 1 never used are in (14:53-21:04, 26:00-29:35, 38:00-41:03, 43:24-44:55, 56:56-1:00:35). Opener, title, seven chapter cards and the end card carry text. Every window is a plain cut: no twins yet (the owner asks for them next); the four outcome slots and the yellow-zone explainer are OFF until their study or script exists.",
+ "revision": 6,
+ "revised": "2026-12-01",
+ "status": "BUILT rev6 (2026-12-01): Ken's still in the corner of every twin (house rule, PD-7496); the stage reflows around it; 54:36, -16.0 LUFS, store c-mka2 → tomorrows-trades-v2-rev6.mp4. DRAFT rev3 (2026-11-22): the animated twins. Every one of the 23 windows has a stage twin (anim_gen.py), drawn from scratch, beats on his phrases; twins ON where the cut was ON, cuts kept OFF behind them. the recut under the current grammar. The whole hour mapped into 23 windows in seven chapters from start/stop phrases on the word-stamped VTT (make_rev2.py), source order, the cold open lifted from 42:39. Seventeen minutes rev 1 never used are in (14:53-21:04, 26:00-29:35, 38:00-41:03, 43:24-44:55, 56:56-1:00:35). Opener, title, seven chapter cards and the end card carry text. Every window is a plain cut: no twins yet (the owner asks for them next); the four outcome slots and the yellow-zone explainer are OFF until their study or script exists.",
  "title": "Where Tomorrow's Trades Come From (v2)",
  "topic_class": "chartable process (flagship backtest course)",
  "store_sku": "tomorrows-trades",
@@ -16,7 +16,11 @@
    "label": "2024-01-22 small group coaching W1 (mkt-classification-macd, 61 min — sole source)",
    "file": "youtube-yIBxW5NdMD4-mkt-classification-macd.mp4",
    "proxy": "youtube-yIBxW5NdMD4-mkt-classification-macd.proxy.mp4",
-   "url": "https://www.youtube.com/watch?v=yIBxW5NdMD4"
+   "url": "https://www.youtube.com/watch?v=yIBxW5NdMD4",
+   "pip": {
+    "still": "_shared/ken-still.jpg",
+    "note": "no croppable camera tile: his screen is a planning document and the Zoom gallery tiles are about 60 px wide (2026-11-22 frames); his still stands in (owner rule 2026-11-22: 'if the slide has no Ken video, substitute his image'; PD-7496)"
+   }
   }
  ],
  "voices": [
@@ -95,8 +99,8 @@
    "in": 2559.01,
    "out": 2586.45,
    "animation_brief": "anim_gen.py scene s01: the best day ever",
-   "status": "twin of s01: his audio, our picture (stage); no tile (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom",
-   "pip": false,
+   "status": "twin of s01: his audio, our picture (stage); his still in the corner (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom",
+   "pip": true,
    "transition": {
     "type": "dip",
     "dur": 0.6
@@ -154,8 +158,8 @@
    "in": 13.57,
    "out": 181.45,
    "animation_brief": "anim_gen.py scene s03: at the close: gratitude, forgiveness, three sources",
-   "status": "twin of s03: his audio, our picture (stage); no tile (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom · rev4 (owner note): the spoken date taken off the caption at 0:01 (\"Small group coaching\")",
-   "pip": false,
+   "status": "twin of s03: his audio, our picture (stage); his still in the corner (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom · rev4 (owner note): the spoken date taken off the caption at 0:01 (\"Small group coaching\")",
+   "pip": true,
    "transition": {
     "type": "dip",
     "dur": 0.6
@@ -184,8 +188,8 @@
    "in": 181.45,
    "out": 326.53,
    "animation_brief": "anim_gen.py scene s04: patterns and situations",
-   "status": "twin of s04: his audio, our picture (stage); no tile (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom · rev4 (owner note): the point made a card of its own, s04k, right after this segment",
-   "pip": false,
+   "status": "twin of s04: his audio, our picture (stage); his still in the corner (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom · rev4 (owner note): the point made a card of its own, s04k, right after this segment",
+   "pip": true,
    "transition": {
     "type": "dip",
     "dur": 0.6
@@ -245,8 +249,8 @@
    "in": 327.53,
    "out": 537.21,
    "animation_brief": "anim_gen.py scene s05: a one-day opportunity, and 'this is not tested'",
-   "status": "twin of s05: his audio, our picture (stage); no tile (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom",
-   "pip": false,
+   "status": "twin of s05: his audio, our picture (stage); his still in the corner (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom",
+   "pip": true,
    "transition": {
     "type": "dip",
     "dur": 0.6
@@ -274,8 +278,8 @@
    "in": 537.21,
    "out": 684.93,
    "animation_brief": "anim_gen.py scene s06: the universal entry",
-   "status": "twin of s06: his audio, our picture (stage); no tile (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom",
-   "pip": false,
+   "status": "twin of s06: his audio, our picture (stage); his still in the corner (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom",
+   "pip": true,
    "transition": {
     "type": "dip",
     "dur": 0.6
@@ -303,8 +307,8 @@
    "in": 684.93,
    "out": 898.89,
    "animation_brief": "anim_gen.py scene s07: where the idea came from: the channeling system",
-   "status": "twin of s07: his audio, our picture (stage); no tile (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom",
-   "pip": false,
+   "status": "twin of s07: his audio, our picture (stage); his still in the corner (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom",
+   "pip": true,
    "transition": {
     "type": "dip",
     "dur": 0.6
@@ -339,8 +343,8 @@
    "in": 898.89,
    "out": 1128.21,
    "animation_brief": "anim_gen.py scene s08: the Kata 2s he walked away from",
-   "status": "twin of s08: his audio, our picture (stage); no tile (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom · rev4 (owner note): Cat 2 renamed Kata 2 on every screen of the course (s08a s10a s14a s20a, the s08 contents row, the labels)",
-   "pip": false,
+   "status": "twin of s08: his audio, our picture (stage); his still in the corner (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom · rev4 (owner note): Cat 2 renamed Kata 2 on every screen of the course (s08a s10a s14a s20a, the s08 contents row, the labels)",
+   "pip": true,
    "transition": {
     "type": "dip",
     "dur": 0.6
@@ -369,8 +373,8 @@
    "in": 1128.21,
    "out": 1238.01,
    "animation_brief": "anim_gen.py scene s09: a paper win still counts",
-   "status": "twin of s09: his audio, our picture (stage); no tile (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom",
-   "pip": false,
+   "status": "twin of s09: his audio, our picture (stage); his still in the corner (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom",
+   "pip": true,
    "transition": {
     "type": "dip",
     "dur": 0.6
@@ -413,8 +417,8 @@
    "in": 1238.01,
    "out": 1417.69,
    "animation_brief": "anim_gen.py scene s10: two crowds, two prices: RL270 and RL10",
-   "status": "twin of s10: his audio, our picture (stage); no tile (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom · rev4 (owner note): Cat 2 renamed Kata 2 on every screen of the course (s08a s10a s14a s20a, the s08 contents row, the labels)",
-   "pip": false,
+   "status": "twin of s10: his audio, our picture (stage); his still in the corner (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom · rev4 (owner note): Cat 2 renamed Kata 2 on every screen of the course (s08a s10a s14a s20a, the s08 contents row, the labels)",
+   "pip": true,
    "transition": {
     "type": "dip",
     "dur": 0.6
@@ -443,8 +447,8 @@
    "in": 1417.69,
    "out": 1562.77,
    "animation_brief": "anim_gen.py scene s11: new buyers: the evidence above yesterday's high",
-   "status": "twin of s11: his audio, our picture (stage); no tile (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom",
-   "pip": false,
+   "status": "twin of s11: his audio, our picture (stage); his still in the corner (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom",
+   "pip": true,
    "transition": {
     "type": "dip",
     "dur": 0.6
@@ -479,8 +483,8 @@
    "in": 1562.77,
    "out": 1774.13,
    "animation_brief": "anim_gen.py scene s12: signal or situation: stalking, not searching",
-   "status": "twin of s12: his audio, our picture (stage); no tile (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom",
-   "pip": false,
+   "status": "twin of s12: his audio, our picture (stage); his still in the corner (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom",
+   "pip": true,
    "transition": {
     "type": "dip",
     "dur": 0.6
@@ -523,8 +527,8 @@
    "in": 1774.13,
    "out": 1937.97,
    "animation_brief": "anim_gen.py scene s13: the usual suspects",
-   "status": "twin of s13: his audio, our picture (stage); no tile (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom",
-   "pip": false,
+   "status": "twin of s13: his audio, our picture (stage); his still in the corner (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom",
+   "pip": true,
    "transition": {
     "type": "dip",
     "dur": 0.6
@@ -552,8 +556,8 @@
    "in": 1937.97,
    "out": 2138.77,
    "animation_brief": "anim_gen.py scene s14: the fourth slot: the big gappers",
-   "status": "twin of s14: his audio, our picture (stage); no tile (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom",
-   "pip": false,
+   "status": "twin of s14: his audio, our picture (stage); his still in the corner (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom",
+   "pip": true,
    "transition": {
     "type": "dip",
     "dur": 0.6
@@ -596,8 +600,8 @@
    "in": 2138.77,
    "out": 2278.49,
    "animation_brief": "anim_gen.py scene s15: first out the door: 123, WMBB3, O3",
-   "status": "twin of s15: his audio, our picture (stage); no tile (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom",
-   "pip": false,
+   "status": "twin of s15: his audio, our picture (stage); his still in the corner (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom",
+   "pip": true,
    "transition": {
     "type": "dip",
     "dur": 0.6
@@ -632,8 +636,8 @@
    "in": 2278.49,
    "out": 2379.01,
    "animation_brief": "anim_gen.py scene s16: plan, prepare, execute",
-   "status": "twin of s16: his audio, our picture (stage); no tile (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom",
-   "pip": false,
+   "status": "twin of s16: his audio, our picture (stage); his still in the corner (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom",
+   "pip": true,
    "transition": {
     "type": "dip",
     "dur": 0.6
@@ -661,8 +665,8 @@
    "in": 2379.01,
    "out": 2466.33,
    "animation_brief": "anim_gen.py scene s17: the battle drill after a harsh winter",
-   "status": "twin of s17: his audio, our picture (stage); no tile (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom",
-   "pip": false,
+   "status": "twin of s17: his audio, our picture (stage); his still in the corner (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom",
+   "pip": true,
    "transition": {
     "type": "dip",
     "dur": 0.6
@@ -690,8 +694,8 @@
    "in": 2466.33,
    "out": 2559.01,
    "animation_brief": "anim_gen.py scene s18: lunch pinch, and the gappers hold your attention",
-   "status": "twin of s18: his audio, our picture (stage); no tile (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom",
-   "pip": false,
+   "status": "twin of s18: his audio, our picture (stage); his still in the corner (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom",
+   "pip": true,
    "transition": {
     "type": "dip",
     "dur": 0.6
@@ -734,8 +738,8 @@
    "in": 2603.61,
    "out": 2706.89,
    "animation_brief": "anim_gen.py scene s20: start with the usual suspects",
-   "status": "twin of s20: his audio, our picture (stage); no tile (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom · rev4 (owner note): Cat 2 renamed Kata 2 on every screen of the course (s08a s10a s14a s20a, the s08 contents row, the labels)",
-   "pip": false,
+   "status": "twin of s20: his audio, our picture (stage); his still in the corner (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom · rev4 (owner note): Cat 2 renamed Kata 2 on every screen of the course (s08a s10a s14a s20a, the s08 contents row, the labels)",
+   "pip": true,
    "transition": {
     "type": "dip",
     "dur": 0.6
@@ -764,8 +768,8 @@
    "in": 2706.89,
    "out": 2846.69,
    "animation_brief": "anim_gen.py scene s21: two levels, then the ladder",
-   "status": "twin of s21: his audio, our picture (stage); no tile (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom",
-   "pip": false,
+   "status": "twin of s21: his audio, our picture (stage); his still in the corner (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom",
+   "pip": true,
    "transition": {
     "type": "dip",
     "dur": 0.6
@@ -800,8 +804,8 @@
    "in": 2868.73,
    "out": 2960.61,
    "animation_brief": "anim_gen.py scene s22: thirteen bars, keep your bullets",
-   "status": "twin of s22: his audio, our picture (stage); no tile (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom · OFF like its cut",
-   "pip": false,
+   "status": "twin of s22: his audio, our picture (stage); his still in the corner (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom · OFF like its cut",
+   "pip": true,
    "transition": {
     "type": "dip",
     "dur": 0.6
@@ -844,8 +848,8 @@
    "in": 2970.41,
    "out": 3214.69,
    "animation_brief": "anim_gen.py scene s23: the 200-day, and why he never holds shorts overnight",
-   "status": "twin of s23: his audio, our picture (stage); no tile (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom · OFF like its cut",
-   "pip": false,
+   "status": "twin of s23: his audio, our picture (stage); his still in the corner (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom · OFF like its cut",
+   "pip": true,
    "transition": {
     "type": "dip",
     "dur": 0.6
@@ -873,8 +877,8 @@
    "in": 3214.69,
    "out": 3427.25,
    "animation_brief": "anim_gen.py scene s24: the 10-day box is the day trader's classification",
-   "status": "twin of s24: his audio, our picture (stage); no tile (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom",
-   "pip": false,
+   "status": "twin of s24: his audio, our picture (stage); his still in the corner (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom",
+   "pip": true,
    "transition": {
     "type": "dip",
     "dur": 0.6
@@ -909,8 +913,8 @@
    "in": 3427.25,
    "out": 3637.37,
    "animation_brief": "anim_gen.py scene s25: bias, not signal",
-   "status": "twin of s25: his audio, our picture (stage); no tile (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom",
-   "pip": false,
+   "status": "twin of s25: his audio, our picture (stage); his still in the corner (his gallery tiles are about 60 px); the owner picks one of the pair in the cutroom",
+   "pip": true,
    "transition": {
     "type": "dip",
     "dur": 0.6

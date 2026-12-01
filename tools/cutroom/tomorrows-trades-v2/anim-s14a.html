@@ -29,7 +29,7 @@
 </style>
 </head>
 <body>
-<div id="stage" class="">
+<div id="stage" class="pip">
   <div id="cap"></div>
   <div id="pip">Ken on camera, composited at render</div>
   <div id="scene"><svg id="svg" width="1160" height="530" viewBox="0 0 1160 530"></svg></div>
@@ -39,7 +39,7 @@
   <div id="fade"></div>
 </div>
 <script>
-const BUILD = 's14a-1';
+const BUILD = 's14a-2';
 console.log('[s14a] build', BUILD);
 // Overdub twin of s14: Ken's audio mkt 1937.97→2138.77; t is seconds after the in-point.
 // Beat times read from the VTT cues on 2026-11-22 (tools/cutroom/tomorrows-trades-v2/transcript-mkt.json).
@@ -168,7 +168,7 @@ const xmark=(x,y,a,c)=>a<=0?'':line(x-10,y-10,x+10,y+10,{s:c||DN,sw:4,o:a})+line
 const check=(x,y,a,c)=>a<=0?'':path(`M${x-11} ${y} L${x-3} ${y+9} L${x+12} ${y-10}`,{s:c||OK,sw:4,o:a});
 
 function draw(t){let s='';
-  s+=head(t,0,'How many symbols do you take into the open?')+bridge(t,0,'four slots, two each: eight, first come first served');
+  s+=head(t,0,'How many symbols do you take into the open?',{sz:28})+bridge(t,0,'four slots, two each: eight, first come first served');
   // the ready list as he says it
   const rd=[[1,'open trade',OPEN],[2,'new pattern',PAT],[3,'situation',SIT],[4,'usual suspect',SUS]];
   rd.forEach(([i,nm,c],k)=>{s+=chipS(t,i,40+k*172,160,nm,c,{sz:19,w:160});s+=check(40+k*172+148,188,A(t,i),TGT);});
