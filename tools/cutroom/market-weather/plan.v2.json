@@ -1,0 +1,600 @@
+{
+ "schema": "coursecraft-plan-v2",
+ "course": "market-weather-v2",
+ "revision": 1,
+ "revised": "2026-12-02",
+ "status": "DRAFT rev1 (2026-12-02): storyline from the corpus, every window read in the VTT (words quoted in status); nothing built; explainer scripts drafted for the owner's read; outcome segment NOT COMPUTED and off",
+ "title": "Market Weather: Seasons, Wind, and the Three Portfolios",
+ "topic_class": "regime_lens: Ken Long's market mosaic (the nine-box classification, the MACD seasons, Risk Z) and the ETF2 theoretical exposure count, read together on one page (mosaic.app, the desk sheet MA-005 and the Signals tab MA-006), so an active investor knows the season, how much of the world is above trend, and how to posture a core, a swing and a day-trading portfolio",
+ "store_sku": "market-weather",
+ "audience": "the active investor with three books: a core (long-term) portfolio, a swing portfolio, a day-trading portfolio",
+ "notes": "Owner ask 2026-12-02 (as ogtcoursecraft): 'mosaic.app in edge-mobile blends concepts from Ken Long's market mosaic and the ETF theoretical asset allocation model to give signals… find sections in our corpus that explain these concepts in simple terms… a video aimed at the active investor on using these systems to be aware of the seasons in the market, the direction of the wind and to position their core vs swing vs day trade portfolios.' CORPUS: 'market mosaic' is Ken's phrase (strategies 29-37 at 31:54, weekend report at 42:35 and 52:22, daily report at 10:00); the nine-box and Risk Z are his; the four seasons are his (MACD and Risk Z read the same way); core / swing / day and hybrid are his (weekend report 43:19, 2022-10-01 swing patterns 26:56, cohort 6 1:46:35). 'THE DIRECTION OF THE WIND' IS THE OWNER'S FRAMING: no corpus passage says wind, headwind or tailwind about the market; Ken's nearest words are 'when you're looking at the weather in the climate you don't just look at one thing' (weekend report 42:55) and 'the trend is in your favor' (strategies 25:46). The explainers say 'the wind' as our word for the ETF2 count and say so. PICTURE: mosaic.app (edge-mobile apps/mosaic): the desk sheet (today's three words: nine-box, season, % invested, with held-for; the Risk Z dial; week tiles; month ribbons; two years) and the Signals tab (Bull 1/2, Bear 1/2 in cash terms; chart; calendar; after-the-event table). The app classifies nothing: edge-gyre's mosaic engine and edge-sysscq SCQ-013 do; this course quotes what the app shows and computes nothing new. REUSED VERIFIED WINDOWS: wr2 2599-2913, 2913-3155, 4872-4990 (etf2-signal-v2 s24/s11/s12, MAPPED-VERIFIED 2026-11-21); sta 2990-3023 (topical-macd-seasons s01). SPEAKER CHECK OWED: c6i 6391-6470 is a Q&A turn; the allocation answer reads as Ken's, confirm by ear before the build. Sibling courses: etf2-signal-v2 (the line in depth), topical-macd-seasons (the seasons in depth); this one is the one-page read across all of it.",
+ "media_base": "https://storage.googleapis.com/courses.owlgrouptrading.com/_cutroom/market-weather/",
+ "voices": [
+  {
+   "id": "ava",
+   "label": "Ava (US, female, polished)",
+   "sample": "vo-ava.mp3"
+  },
+  {
+   "id": "andrew",
+   "label": "Andrew (US, male, conversational)",
+   "sample": "vo-andrew.mp3"
+  }
+ ],
+ "outcome_rules": "frame-vs-price only (never Ken's personal P&L); synth voice only; publish outcome for EVERY featured frame (no cherry-picking); scheduled catalysts disclosed on screen; split-adjusted bars only; ambiguous daily bars counted and disclosed, never silently resolved",
+ "sources": [
+  {
+   "id": "s2937",
+   "label": "Strategies 29-37 (2020): the nine-box, Risk Z, the mosaic approach",
+   "file": "youtube-muuwye8ozpQ-strategies-29-37.mp4",
+   "proxy": "youtube-muuwye8ozpQ-strategies-29-37.proxy.mp4",
+   "url": "https://www.youtube.com/watch?v=muuwye8ozpQ",
+   "pip": {
+    "still": "_shared/ken-still.jpg",
+    "note": "screen share of the daily report and the platform grid; tile not checked on this pass"
+   }
+  },
+  {
+   "id": "wr2",
+   "label": "ETF2: the weekend report explained (2 h)",
+   "file": "youtube-kr6pU_EbCqs-weekend-report-2-hr-explanation.mp4",
+   "proxy": "youtube-kr6pU_EbCqs-weekend-report-2-hr-explanation.proxy.mp4",
+   "url": "https://www.youtube.com/watch?v=kr6pU_EbCqs",
+   "pip": {
+    "still": "_shared/ken-still.jpg",
+    "note": "full-screen share of the weekend report with a strip of tiles about 30 px tall top right: no usable tile (etf2-signal-v2 verdict)"
+   }
+  },
+  {
+   "id": "mcm",
+   "label": "Market classification and MACD: seasons as a bias, not a signal",
+   "file": "youtube-yIBxW5NdMD4-mkt-classification-macd.mp4",
+   "proxy": "youtube-yIBxW5NdMD4-mkt-classification-macd.proxy.mp4",
+   "url": "https://www.youtube.com/watch?v=yIBxW5NdMD4",
+   "pip": {
+    "still": "_shared/ken-still.jpg",
+    "note": "chart share; tile not checked on this pass"
+   }
+  },
+  {
+   "id": "sta",
+   "label": "STA interview (Kansas cornfields, chart-free)",
+   "file": "youtube--i6j5xPw1OU-sta-interview.mp4",
+   "proxy": "youtube--i6j5xPw1OU-sta-interview.proxy.mp4",
+   "url": "https://www.youtube.com/watch?v=-i6j5xPw1OU"
+  },
+  {
+   "id": "wsp",
+   "label": "2022-10-01 weekend swing patterns: swing, core, hybrid",
+   "file": "youtube-rmfIYAVNQOA-2022-10-01-weekend-swing-patterns.mp4",
+   "proxy": "youtube-rmfIYAVNQOA-2022-10-01-weekend-swing-patterns.proxy.mp4",
+   "url": "https://www.youtube.com/watch?v=rmfIYAVNQOA",
+   "pip": {
+    "still": "_shared/ken-still.jpg",
+    "note": "screen share; tile not checked on this pass"
+   }
+  },
+  {
+   "id": "c6i",
+   "label": "Cohort 6 intro: the allocation Q&A",
+   "file": "youtube-XvcsfWFFW20-cohort-6-intro-overview.mp4",
+   "proxy": "youtube-XvcsfWFFW20-cohort-6-intro-overview.proxy.mp4",
+   "url": "https://www.youtube.com/watch?v=XvcsfWFFW20",
+   "pip": {
+    "still": "_shared/ken-still.jpg",
+    "note": "Zoom grid; tile not checked on this pass"
+   }
+  }
+ ],
+ "segments": [
+  {
+   "id": "s000",
+   "type": "explainer",
+   "include": true,
+   "label": "Opener: the watch (hold)",
+   "voice": "ava",
+   "vo_script": "Market Weather. With Dr. Ken Long. Owl Group Trading.",
+   "est_duration": 8,
+   "animation_brief": "scripts/opener.py --title 'Market Weather' --seconds 8",
+   "status": "the owner's own take replaces Ava's line",
+   "toc_title": "Opening",
+   "hold": true
+  },
+  {
+   "id": "s01",
+   "type": "slide",
+   "include": true,
+   "label": "Title card",
+   "slide_id": "title",
+   "duration": 5,
+   "layout": "title",
+   "text": {
+    "kicker": "Market Weather · about 30 minutes",
+    "title": "**Seasons, wind, and the three portfolios**",
+    "subtitle": "with Dr. Ken Long",
+    "body": "One page, read on Sunday: what season the market is in, how much of the world is above trend, and how to posture your core, swing and day-trading books."
+   },
+   "transition": {
+    "type": "fade",
+    "dur": 1.0
+   }
+  },
+  {
+   "id": "s02",
+   "type": "slide",
+   "include": true,
+   "label": "Agenda card",
+   "slide_id": "agenda",
+   "duration": 10,
+   "layout": "agenda",
+   "text": {
+    "kicker": "In this course",
+    "title": "Four parts, about 30 minutes",
+    "subtitle": "",
+    "body": "The mosaic | why one number is never enough: the nine-box, Risk Z\nThe seasons | four words for the trend, on MACD and on Risk Z\nThe wind | ten regions, ten percent each: how much of the long book is on\nThree portfolios | core, swing, day: what each reads from the page"
+   }
+  },
+  {
+   "id": "s03",
+   "type": "explainer",
+   "include": true,
+   "label": "EXPLAINER: the page, and the destination (Ava, opening)",
+   "voice": "ava",
+   "vo_script": "Here is one page. Three words and a dial, read once on Sunday and kept all week. The first word is the market's type: bull, sideways or bear, and how loud it is. The second word is the season: spring, summer, fall or winter. The third is a count: how many of ten regions of the world closed the week above their trend. The dial is Risk Z, the market's fear, smoothed. Ken Long calls the collection of these readings his market mosaic. By the end of this half hour you will be able to read every word on this page, know where each one comes from in his own words, and use them to answer three questions: how much of my long-term book is on, do my swing trades sleep overnight, and what posture does my day trading take into the week. Every word on the page describes a week that has already closed. None of it is a forecast.",
+   "est_duration": 58,
+   "animation_brief": "the real desk sheet (mosaic.app, Desk tab) full frame; each word ringed as she names it: nine-box, season, % invested, the Risk Z dial; then the three questions as three rows on the right; 'none of it is a forecast' as the closing aside",
+   "status": "destination first (stage rule); every fact is on the picture or is a description of the course; the mosaic.app Desk still is a student-chart candidate (asset-intake, tag student-chart)",
+   "toc_title": "The page, read once a week"
+  },
+  {
+   "id": "s10",
+   "type": "slide",
+   "include": true,
+   "label": "Chapter 1 card: the mosaic",
+   "slide_id": "ch1",
+   "duration": 5,
+   "layout": "chapter",
+   "text": {
+    "kicker": "Chapter 1",
+    "title": "**The mosaic**",
+    "subtitle": "",
+    "body": "No single reading tells you the market. Ken puts several beside each other and reads the pattern: the nine-box, the seasons, Risk Z, the count."
+   }
+  },
+  {
+   "id": "s11",
+   "type": "cut",
+   "include": false,
+   "label": "The nine-box, part one: bull, sideways or bear by the 200-day average and a two percent band",
+   "source": "s2937",
+   "in": 1100.6,
+   "out": 1243.0,
+   "status": "MAPPED-VERIFIED (VTT read 2026-12-02): 'in the precise definition of market classification i am specifically just referring to this nine square grid' 18:20; 'is it bullish is it sideways or is it bearish and that's based on price compared to the 200-day moving average' 18:42; '7.54 percent above' 19:08; 'probably the oldest and still most valid piece of technical analysis' 19:22; 'i put a two percent band' 19:34; 'when price is in there it is sideways otherwise it's bull if it's above and otherwise it's bear' 19:43; 'price is often very noisy and hesitant and choppy inside this region' 20:06; 'little follow-through the next day' 20:29; out 20:43 after 'look one day ahead for the market tendencies'",
+   "quote_anchor": "if it's within two percent of the 200-day moving average it's sideways",
+   "toc_title": "Bull, sideways or bear: the 200-day average and a two percent band"
+  },
+  {
+   "id": "s11a",
+   "type": "overdub",
+   "include": true,
+   "label": "ALT animated: The nine-box, part one: bull, sideways or bear by the 200-day average and a two percent band",
+   "source": "s2937",
+   "in": 1100.6,
+   "out": 1243.0,
+   "animation_brief": "stage: head 'Is the market bull, sideways or bear?'; SPY with its 200-day average, the two percent band shaded as he says it; the three words lit in turn; 'choppy inside this region' as a wobble inside the band; the rule boxed: above the band bull, inside sideways, below bear",
+   "status": "twin of s11: his audio, our picture on the stage, his still top-right; the owner picks one of the pair",
+   "pip": true,
+   "toc_title": "Bull, sideways or bear: the 200-day average and a two percent band",
+   "transition": {
+    "type": "dip",
+    "dur": 0.6
+   }
+  },
+  {
+   "id": "s12",
+   "type": "cut",
+   "include": false,
+   "label": "The nine-box, part two: nine buckets, every bull good, sideways quiet good, every bear bad, and what that means for an overnight swing",
+   "source": "s2937",
+   "in": 1468.0,
+   "out": 1608.6,
+   "status": "MAPPED-VERIFIED (VTT read 2026-12-02): 'now we have two dimensions and now when we put those together we now have a nine we have nine cubes' 24:31; 'you can't just say well bullish is always good and quiet is always good so bullish quiet must be good' 24:52; 'every bull is good' 25:17; 'sideways quiet was good that tomorrow was up when today was sideways quiet' 25:36; 'there's an advantage to holding those swing positions overnight because the trend is in your favor' 25:43; 'the other two were flat' 25:56; 'every bear was bad' 26:10; 'today finished bullish normal so that means it reasonable for market classification to hold those swing trades' 26:25; 'if that had been bearish volatile you would see that square filled in and that would be red and it would say hey you know alert' 26:39; out 26:48",
+   "quote_anchor": "there's an advantage to holding those swing positions overnight because the trend is in your favor",
+   "toc_title": "Nine buckets: which ones let a swing trade sleep overnight"
+  },
+  {
+   "id": "s12a",
+   "type": "overdub",
+   "include": true,
+   "label": "ALT animated: The nine-box, part two: nine buckets, every bull good, sideways quiet good, every bear bad, and what that means for an overnight swing",
+   "source": "s2937",
+   "in": 1468.0,
+   "out": 1608.6,
+   "animation_brief": "stage: head 'Which of the nine boxes lets a swing trade sleep overnight?'; the 3x3 grid drawn as he names the two dimensions; the three bull cells and sideways-quiet lit green as he says 'good', the two other sideways grey as 'flat', the three bear cells red as 'every bear was bad'; 'bullish normal' ringed as today's cell; the bearish-volatile cell flashing red on 'alert'; the rule boxed in his words",
+   "status": "twin of s12: his audio, our picture on the stage, his still top-right; the owner picks one of the pair",
+   "pip": true,
+   "toc_title": "Nine buckets: which ones let a swing trade sleep overnight",
+   "transition": {
+    "type": "dip",
+    "dur": 0.6
+   }
+  },
+  {
+   "id": "s13",
+   "type": "cut",
+   "include": true,
+   "label": "The mosaic approach: the market is worth half of all the returns",
+   "source": "s2937",
+   "in": 1897.0,
+   "out": 1965.0,
+   "status": "MAPPED-VERIFIED (VTT read 2026-12-02): 'the risk z gives us a very adaptive and sensitive assessment of market conditions' 31:41; 'taken together what you get is a mosaic approach and that's the first thing that i look at every day' 31:51; 'the market is worth 50 percent of all the returns' 32:03; 'the sector contributes about 25 percent and then the company is only worth about 25 of its own' 32:20; 'if you can get the market classification you've solved half the problem' 32:37; out 32:45 ('for all' trails; trim in the cutroom)",
+   "quote_anchor": "if you can get the market classification you've solved half the problem",
+   "toc_title": "Why the market comes first: half of every return",
+   "transition": {
+    "type": "dip",
+    "dur": 0.6
+   }
+  },
+  {
+   "id": "s14",
+   "type": "cut",
+   "include": true,
+   "label": "The weather in the climate: you don't just look at one thing",
+   "source": "wr2",
+   "in": 2553.0,
+   "out": 2585.0,
+   "status": "MAPPED-VERIFIED (VTT read 2026-12-02): 'so what we have is a market Mosaic here we have Market classification we have trade location we have further statistics here we have the Risk Index' 42:33; 'all of these things together are to give you some insights into that Magical Mystery Beast that is the S&P' 42:46; 'when you're looking at the weather in the climate you don't just look at one thing you actually have to get a little bit of subtlety and understand all of the things that can be pushing markets' 42:55; out 43:05 (his sentence runs on; the cutroom trims the tail)",
+   "quote_anchor": "when you're looking at the weather in the climate you don't just look at one thing",
+   "toc_title": "The weather in the climate: you don't just look at one thing"
+  },
+  {
+   "id": "s15",
+   "type": "explainer",
+   "include": true,
+   "label": "EXPLAINER: today's row on the desk sheet (Ava)",
+   "voice": "ava",
+   "vo_script": "This is what the mosaic looks like on the page. The first word is the box the market closed in: the type, bull, sideways or bear, joined to how loud it is, quiet, normal or volatile. Beside it, how many sessions that box has held, and whether it changed at the last close. Ken's test of twenty-five years of days said every bull box was good for the next day, sideways and quiet was good, and every bear box was bad. The page does not repeat that test. It tells you which box you are in, so you can apply his reading yourself. Below the word, the Risk Z dial: the market's fear, smoothed. Negative means short-term fear is above long-term fear. Risk off. Past minus one, Ken says, be ready for sharp reversals in either direction.",
+   "est_duration": 52,
+   "animation_brief": "the Desk tab's today row, zoomed: the nine-box word with its 'held N sessions' line and the change chip; the 3x3 grid beside it with today's cell lit; then the Risk Z dial with the minus-one mark; the three 'good / flat / bad' rows from Chapter 1 as a legend, each tagged with the minute it was said",
+   "status": "every claim is Ken's from s12 and s23 (quoted, not re-tested here) or is a description of the page (MA-005). The page's words are the engine's: this app classifies nothing",
+   "toc_title": "Today's row on the page"
+  },
+  {
+   "id": "s20",
+   "type": "slide",
+   "include": true,
+   "label": "Chapter 2 card: the seasons",
+   "slide_id": "ch2",
+   "duration": 5,
+   "layout": "chapter",
+   "text": {
+    "kicker": "Chapter 2",
+    "title": "**The seasons**",
+    "subtitle": "",
+    "body": "Four words for where the trend is: winter, spring, summer, fall. Read on the MACD, and read the same way on Risk Z."
+   }
+  },
+  {
+   "id": "s21",
+   "type": "cut",
+   "include": true,
+   "label": "Winter until it isn't (Kansas cornfields)",
+   "source": "sta",
+   "in": 2990.0,
+   "out": 3023.0,
+   "status": "REUSED from topical-macd-seasons s01 (VTT-verified 2026-07-12): 'started thinking this in terms of agriculture' 49:51; 'every time that macd goes below the zero line and you look up at price something significant just happened and it's not good' ; 'we just think of that as the winter it's bad getting worse no hope in sight and it's going to continue to be winter until it isn't' 50:20. CANDIDATE: open earlier at 49:19 'living in Kansas as I do near to cornfields' (read in the VTT 2026-12-02, not yet watched)",
+   "quote_anchor": "it's going to continue to be winter until it isn't",
+   "toc_title": "Winter until it isn't",
+   "transition": {
+    "type": "dip",
+    "dur": 0.6
+   }
+  },
+  {
+   "id": "s22",
+   "type": "cut",
+   "include": false,
+   "label": "A bias, not a signal: winter, spring planting, summer, and the entry still has to be framed",
+   "source": "mcm",
+   "in": 3439.8,
+   "out": 3582.0,
+   "status": "MAPPED-VERIFIED (VTT read 2026-12-02): 'the 10-day really give me a directional bias and not a signal' 57:20; 'it'll then roll into Spring and summer and fall' 57:52; 'gives me a bias and an urgency to be buying because there was something really powerful about the winter' 58:11; 'as long as it's the winter and this is falling man I want to be in that so bad' 58:24; 'when it stops falling and starts becoming like spring I'm really interested in spring planting' 58:50; 'crosses the spine and out of the Red River I really look at this as the optimal planting season' 59:03; 'if this thing continues on into the summer… those that were planted are going to be your best winning positions' 59:17; 'just because it moved into that area it is not a signal to enter it still has to be framed according to whatever specific rules' 59:30; out 1:00:02 (his sentence runs on into the entry rules; trim)",
+   "quote_anchor": "it is not a signal to enter it still has to be framed",
+   "toc_title": "A bias, not a signal: winter, spring planting, summer"
+  },
+  {
+   "id": "s22a",
+   "type": "overdub",
+   "include": true,
+   "label": "ALT animated: A bias, not a signal: winter, spring planting, summer, and the entry still has to be framed",
+   "source": "mcm",
+   "in": 3439.8,
+   "out": 3582.0,
+   "animation_brief": "stage: head 'Is a season a signal?'; price on top, MACD with its zero line below; the line sinking red for winter, turning for spring with a seed dropped on 'spring planting', green above zero for summer, rolling over for fall; 'not a signal to enter' boxed in his words at the end; Ken top-right",
+   "status": "twin of s22: his audio, our picture on the stage, his still top-right; the owner picks one of the pair",
+   "pip": true,
+   "toc_title": "A bias, not a signal: winter, spring planting, summer",
+   "transition": {
+    "type": "dip",
+    "dur": 0.6
+   }
+  },
+  {
+   "id": "s23",
+   "type": "cut",
+   "include": false,
+   "label": "Risk Z read as seasons: swing in spring and summer, careful in fall, intraday in winter",
+   "source": "wr2",
+   "in": 2470.0,
+   "out": 2550.0,
+   "status": "MAPPED-VERIFIED (VTT read 2026-12-02): 'any time it gets past one or minus one you have abnormal conditions and you got to be ready for sharp reversals in either direction' 41:14; 'you can start swing trading in the spring all the way through the summer be careful in the fall and then exploit the winter for short term intraday trading' 41:23; 'we read it exactly the same way that we do the macd histogram' 41:54; 'winter bad a reversal into the spring is tentatively good summer is best fall is cautionary' 42:00; 'if you go winter spring and then it goes right back into winter… that's really bad for stocks and that's a great signal on the short side' 42:16; out 42:30 before 'Checker hold'",
+   "quote_anchor": "start swing trading in the spring all the way through the summer be careful in the fall and then exploit the winter for short term intraday trading",
+   "toc_title": "Risk Z read as seasons: when to swing, when to stay intraday"
+  },
+  {
+   "id": "s23a",
+   "type": "overdub",
+   "include": true,
+   "label": "ALT animated: Risk Z read as seasons: swing in spring and summer, careful in fall, intraday in winter",
+   "source": "wr2",
+   "in": 2470.0,
+   "out": 2550.0,
+   "animation_brief": "stage: head 'What does Risk Z tell the swing book?'; the Risk Z line with zero and the ±1 marks; the four seasons shaded along it in the canonical hues (spring yellow, summer green, fall blue, winter red); his posture rule boxed as four rows: spring swing · summer swing · fall careful · winter intraday; the failed spring (winter, spring, winter) drawn as a dip that fails, flagged 'short side'",
+   "status": "twin of s23: his audio, our picture on the stage, his still top-right; the owner picks one of the pair",
+   "pip": true,
+   "toc_title": "Risk Z read as seasons: when to swing, when to stay intraday",
+   "transition": {
+    "type": "dip",
+    "dur": 0.6
+   }
+  },
+  {
+   "id": "s24",
+   "type": "explainer",
+   "include": true,
+   "label": "EXPLAINER: the season word and the ribbons (Ava)",
+   "voice": "ava",
+   "vo_script": "On the page the season is one word, with how long it has held. Spring is yellow, summer green, fall blue, winter red, the same colours everywhere in Ken's work. Below today's row the month is a ribbon, one stripe per session, with the Risk Z bars above it, and below that two years of ribbons, so you can see how long seasons last and how often a spring fails back into winter. A season is a posture, not a prediction. Spring and summer are when Ken lets swing trades stay open. Fall is caution. Winter is when he stays intraday.",
+   "est_duration": 40,
+   "animation_brief": "the Desk tab: the season word ringed, then the month ribbon and the two-year ribbons with the hairline readout drawn across them; the four hues as a legend; the posture rows from s23 beside the ribbons",
+   "status": "page description (MA-005); the posture rows are Ken's words from s23; colours are the platform canon (edge-growogtx content-rules §1)",
+   "toc_title": "The season word and the ribbons"
+  },
+  {
+   "id": "s30",
+   "type": "slide",
+   "include": true,
+   "label": "Chapter 3 card: the wind",
+   "slide_id": "ch3",
+   "duration": 5,
+   "layout": "chapter",
+   "text": {
+    "kicker": "Chapter 3",
+    "title": "**The wind**",
+    "subtitle": "",
+    "body": "Ten regions of the world, ten percent each. The count of how many are above their trend is how much of the long book the evidence lets you have on."
+   }
+  },
+  {
+   "id": "s31",
+   "type": "cut",
+   "include": false,
+   "label": "The market exposure algorithm: ten indexes, the four-month moving average, ten percent each",
+   "source": "wr2",
+   "in": 2913.0,
+   "out": 3155.0,
+   "status": "REUSED from etf2-signal-v2 s11, MAPPED-VERIFIED 2026-11-21: 'another conservative swing trade system that we have called etf2' 48:33; 'additional Market exposure algorithm which takes a look at 10 indexes' 48:51; 'four of which are in the U.S' 49:07; 'price today ... four-month moving average' 49:23; 'below ... you should be in cash ... each one of these 10 indexes controls 10 percent' 49:43; 'six of those 10 indexes are above' 50:18; 'little risk manager' 50:51; 'worst performance of etf2 ... six percent' 51:47 (HIS FIGURE for his model, glossed as such, not computed here); out 52:35",
+   "quote_anchor": "each one of these 10 indexes controls 10 percent of the total exposure to the world",
+   "toc_title": "Ten regions, ten percent each"
+  },
+  {
+   "id": "s31a",
+   "type": "overdub",
+   "include": true,
+   "label": "ALT animated: The market exposure algorithm: ten indexes, the four-month moving average, ten percent each",
+   "source": "wr2",
+   "in": 2913.0,
+   "out": 3155.0,
+   "animation_brief": "the ten boxes counted in as he names them, the price-vs-average sketch, the rule boxed in his words, six of ten lit and 60 % as the one number; the four collapses as four marks (the etf2-signal-v2 s11a brief, reused)",
+   "status": "twin of s31: his audio, our picture on the stage, his still top-right; the owner picks one of the pair",
+   "pip": true,
+   "toc_title": "Ten regions, ten percent each",
+   "transition": {
+    "type": "dip",
+    "dur": 0.6
+   }
+  },
+  {
+   "id": "s32",
+   "type": "cut",
+   "include": false,
+   "label": "The filter at work: six of ten above, 60 percent invested, 40 cash",
+   "source": "wr2",
+   "in": 4872.0,
+   "out": 4990.0,
+   "status": "REUSED from etf2-signal-v2 s12, MAPPED-VERIFIED 2026-11-21",
+   "quote_anchor": "six of those 10 indexes are above",
+   "toc_title": "Six of ten above: sixty percent on, forty in cash"
+  },
+  {
+   "id": "s32a",
+   "type": "overdub",
+   "include": true,
+   "label": "ALT animated: The filter at work: six of ten above, 60 percent invested, 40 cash",
+   "source": "wr2",
+   "in": 4872.0,
+   "out": 4990.0,
+   "animation_brief": "the etf2-signal-v2 s12a brief, reused: the ten rows of the report, each ticked or crossed against its average, the count climbing to six, 60 / 40 as the two numbers",
+   "status": "twin of s32: his audio, our picture on the stage, his still top-right; the owner picks one of the pair",
+   "pip": true,
+   "toc_title": "Six of ten above: sixty percent on, forty in cash",
+   "transition": {
+    "type": "dip",
+    "dur": 0.6
+   }
+  },
+  {
+   "id": "s33",
+   "type": "cut",
+   "include": true,
+   "label": "Page one of the weekend review: the posture of global market risk sets the week",
+   "source": "wr2",
+   "in": 3119.0,
+   "out": 3165.0,
+   "status": "MAPPED-VERIFIED (VTT read 2026-12-02): 'the lowest it ever scored was minus six percent in a world in which four times in 23 years we've seen losses of more than 50 percent' 52:00 (HIS FIGURES for his model; glossed on screen as his, not computed here); 'I pay very close attention to that posture of the global market risk conditions' 52:09; 'that's another way that I get Market Mosaic what's working what are the conditions what are the specifications what's the volatility' 52:18; 'all of these things are always on page one of my weekend review' 52:27; 'that sets my view about what to do in the world for the week' 52:39; out 52:45",
+   "quote_anchor": "that sets my view about what to do in the world for the week",
+   "toc_title": "Page one of the weekend review sets the week",
+   "transition": {
+    "type": "dip",
+    "dur": 0.6
+   }
+  },
+  {
+   "id": "s34",
+   "type": "explainer",
+   "include": true,
+   "label": "EXPLAINER: the count on the page, and the four moves (Ava)",
+   "voice": "ava",
+   "vo_script": "On the page, the count is the third word: so many percent invested, and how long it has held. Every Friday the model counts the ten regions whose week closed above the eighty-seven-day average, and each one adds ten percent. We call this the wind. That is our word, not Ken's. His words are 'the posture of global market risk'. When the count is rising, cash is being put to work across the world: a tailwind for a long book. When it is falling, cash is being raised: a headwind. The Signals tab simplifies the count into four moves, in cash terms. Bull one: cash goes from all to half. Bull two: from half to none. Bear one: from none to half. Bear two: from half to all. The calendar shows every month since two thousand and four by how much was invested, with a dot on every move, and the table below shows what the S and P did in the weeks after each kind of move, beside what it did after every Friday. Those are past outcomes, described. The model does not forecast. It counts.",
+   "est_duration": 78,
+   "animation_brief": "the Desk tab's % invested word ringed; then the Signals tab: the SPY line over the invested step area, the four moves named as their event lines appear (dashed for the first step, solid for the second), the calendar's shading, the after-the-event table with the all-Fridays column beside it; 'we call this the wind: our word' as a boxed aside",
+   "status": "page description (MA-005, MA-006); 'the wind' flagged as the owner's framing on screen and in the voice; the after-the-event numbers are read off the live tab at build time and shown, never spoken as a forecast; the Signals still is a student-chart candidate",
+   "toc_title": "The count on the page, and the four moves"
+  },
+  {
+   "id": "s40",
+   "type": "slide",
+   "include": true,
+   "label": "Chapter 4 card: three portfolios",
+   "slide_id": "ch4",
+   "duration": 5,
+   "layout": "chapter",
+   "text": {
+    "kicker": "Chapter 4",
+    "title": "**Three portfolios**",
+    "subtitle": "",
+    "body": "Core, swing, day. Each one reads a different part of the page, and Ken lets them hand trades to each other."
+   }
+  },
+  {
+   "id": "s41",
+   "type": "cut",
+   "include": false,
+   "label": "Core, swing, day: where the ETF2 sits, and the model as a lens (signals and information)",
+   "source": "wr2",
+   "in": 2599.0,
+   "out": 2913.0,
+   "status": "REUSED from etf2-signal-v2 s24, MAPPED-VERIFIED 2026-11-21: 'we have three time frames core swing and day trading each has its own set of strategies' 43:19; 'hybrid which is a blend of two or more' ; 'the 30 minute which is right in between swing and day' ; 'the Blended monthly rebalancing which is my favorite approach to long-term core Holdings' ; 'sometimes systems give us signals sometimes systems give us information about the market through that particular lens' ; out 48:33",
+   "quote_anchor": "sometimes systems give us signals sometimes systems give us information",
+   "toc_title": "Core, swing, day, and the hybrid between them"
+  },
+  {
+   "id": "s41a",
+   "type": "overdub",
+   "include": true,
+   "label": "ALT animated: Core, swing, day: where the ETF2 sits, and the model as a lens (signals and information)",
+   "source": "wr2",
+   "in": 2599.0,
+   "out": 2913.0,
+   "animation_brief": "stage: head 'Where does the ETF2 sit among the time frames?'; three time bands left (core · swing · day) with the hybrid link and the 30-minute between; the BMR under core; the lens over a herd of about 300 ETFs sorting out the leaders; 'signals and information' boxed (the etf2-signal-v2 s24a brief, reused)",
+   "status": "twin of s41: his audio, our picture on the stage, his still top-right; the owner picks one of the pair",
+   "pip": true,
+   "toc_title": "Core, swing, day, and the hybrid between them",
+   "transition": {
+    "type": "dip",
+    "dur": 0.6
+   }
+  },
+  {
+   "id": "s42",
+   "type": "cut",
+   "include": true,
+   "label": "Daily charts for the swing, weekly for the core: a swing that lasts becomes a core holding",
+   "source": "wsp",
+   "in": 1614.0,
+   "out": 1699.0,
+   "status": "MAPPED-VERIFIED (VTT read 2026-12-02): 'the relationship between swing trading and day trading with that little hybrid factor you can see exactly the same relationship now between swing trading and core trading' 26:56; 'daily charts for your swing and weekly charts for the core' 27:15; 'a really good swing trade and the thing lasts more than 10 days you might actually just move that thing over into your core portfolio holding and pick up the stop management strategies from the core and let that thing grow into infinity' 27:22; 'your core trading system that is looking at relative strength leaders that you want to hold for 2 weeks or 4 weeks or 8 weeks' 27:41; 'I recognize a standard swing trade pattern that has formed for this core position and I can just add to the position' 27:52; 'hybrid trading between the core and the swing between the swing and the day' 28:04; out 28:19",
+   "quote_anchor": "move that thing over into your core portfolio holding",
+   "toc_title": "A swing that lasts becomes a core holding",
+   "transition": {
+    "type": "dip",
+    "dur": 0.6
+   }
+  },
+  {
+   "id": "s43",
+   "type": "cut",
+   "include": true,
+   "label": "The allocation question: core never below a floor, swing as low as flat, and day trading whenever swing money is on",
+   "source": "c6i",
+   "in": 6391.0,
+   "out": 6475.0,
+   "status": "MAPPED-VERIFIED (VTT read 2026-12-02), SPEAKER CHECK OWED (a Q&A turn; the answer reads as Ken's, confirm by ear): Q 'what has been the highest allocation or the lowest allocation to core and swing' 1:46:31; A 'I've never really gone below 10 … in the core. I'm like always 50% in' 1:46:38; 'swing I've gone as low as perfectly flat so zero committed in either direction' 1:46:51; 'my rule of thumb is if I have money in the swing portfolio I am always day trading' 1:47:01; Q 'in what market classification' 1:47:12; A 'any volatile … and any quiet' 1:47:16; 'in my classification system only one sixth of the time is it quiet and only one sixth of the time is it volatile' 1:47:26; 'if it was bear quiet it does not stay bear quiet very long' 1:47:41; 'the bear is either going to come back for a second helping and that's going to be violent or' 1:47:47; out 1:47:55",
+   "quote_anchor": "if I have money in the swing portfolio I am always day trading",
+   "toc_title": "How low the swing book goes, and when the day book is always on",
+   "transition": {
+    "type": "dip",
+    "dur": 0.6
+   }
+  },
+  {
+   "id": "s44",
+   "type": "explainer",
+   "include": true,
+   "label": "EXPLAINER: the three books against the page (Ava)",
+   "voice": "ava",
+   "vo_script": "Put the three books against the page. The core book reads the count. Ten regions, ten percent each: that is how much of the long book the evidence lets you have on, and Ken adjusts it monthly, not daily. The swing book reads the box and the season. Any bull box, or sideways and quiet, and the trend is in your favour overnight. Any bear box, and the swing trade does not sleep. Risk Z in spring or summer, swing. In fall, careful. In winter, stay intraday. The day book trades every week. What changes is its posture: long bias when the page is bullish, short bias or both ways when it is bearish or volatile, and smaller when the box is one Ken calls alert. And the books hand trades to each other. A swing that lasts past ten days can move to the core and take the core's stops. A core leader that prints a swing pattern can be added to. A day trade that closes strong can be carried into a swing. Each of those lines is his, from the minutes you just heard. The page gives you the words. The rules are yours to keep.",
+   "est_duration": 82,
+   "animation_brief": "one table, built row by row: CORE · SWING · DAY down the left; across the top the page's words (count · nine-box · season · Risk Z); each cell filled with the rule in Ken's words and the minute it was said (s12 25:43, s23 41:23, s31 49:43, s42 27:22, s43 1:47:01); the three hand-offs as arrows between the rows; the live desk sheet faded in behind the table at the end",
+   "status": "every cell is a quoted rule from this course's own windows; nothing is tested or forecast here; 'the rules are yours to keep' closes the lesson",
+   "toc_title": "The three books against the page"
+  },
+  {
+   "id": "s45",
+   "type": "outcome",
+   "include": false,
+   "mode": "regime_replay",
+   "label": "OUTCOME (NOT COMPUTED, OFF): the nine-box next-day tendency and the season forward returns, SPY + one volatile name, from gyre regime-history",
+   "voice": "ava",
+   "vo_script": "",
+   "est_duration": 60,
+   "status": "NOT COMPUTED. Candidate for the build: label every session by the engine's nine-box and season as-of each close (gyre /mosaic/regime-history, no hindsight), SPY plus one volatile single name (owner picks; TSLA as in topical-macd-seasons), next-day and next-five-day returns per label; split-adjusted; every featured label published. Until it is computed the course states Ken's test (s12) as his, and no number of ours. Owner decides go or leave it to the siblings (etf2-signal-v2 ch3 already carries the 22-year record of the count).",
+   "toc_title": "What the labels meant, on the record"
+  },
+  {
+   "id": "s46",
+   "type": "slide",
+   "include": true,
+   "label": "Maxim card",
+   "slide_id": "maxim",
+   "duration": 7,
+   "layout": "maxim",
+   "text": {
+    "kicker": "Dr. Ken Long",
+    "title": "**“If you can get the market classification, you’ve solved half the problem.”**",
+    "subtitle": "",
+    "body": "The market is worth half of every return. Read the page first. Then the sector. Then the stock."
+   },
+   "transition": {
+    "type": "fade",
+    "dur": 1.0
+   }
+  },
+  {
+   "id": "s47",
+   "type": "slide",
+   "include": true,
+   "label": "End card",
+   "slide_id": "end",
+   "duration": 10,
+   "layout": "end",
+   "text": {
+    "kicker": "",
+    "title": "Three words and a dial. Read on Sunday. Kept all week.",
+    "subtitle": "owlgrouptrading.com",
+    "body": "The core book reads the count. The swing book reads the box and the season. The day book trades every week and reads its posture off the page."
+   }
+  }
+ ]
+}
