@@ -1,14 +1,14 @@
 {
  "schema": "coursecraft-plan-v2",
  "course": "market-weather-v2",
- "revision": 5,
+ "revision": 6,
  "revised": "2026-12-03",
- "status": "DRAFT rev5 (2026-12-03): portfolio, never book (owner rule); owner's two framings in: the opening presents 'a simple but powerful model for getting a sense of the climate for investing' for the active investor, Ken's active model = three portfolios on three time horizons; chapter 2 = the four components of the mosaic in the owner's order (nine-box, Risk Z, MACD season, ETF exposure model), a card each, 'together the reading of the climate'. Student text says 'readings' (student_text flags 'component'). Every rule spoken is still Ken's (rev 3). Nothing built; outcome segment NOT COMPUTED and off",
+ "status": "DRAFT rev6 (2026-12-03): animated twins for every spoken window (anim-overdub, stage): drawn from scratch where his screen is under pen (Strategies 29-37, cohort 6, the MACD doc, the STA interview face to camera), drawn ON his report page where it is clean (weekend report), his live tile on the STA windows and his still elsewhere; the clean-chart cuts (wsp, s24, s29) stay ON with their twins OFF; s28 trimmed to 51:59 (it overlapped s29). Student text says 'readings' and 'portfolio'. Every rule spoken is Ken's. Nothing built; outcome segment NOT COMPUTED and off",
  "title": "Market Weather: A Simple Model of the Investing Climate",
  "topic_class": "regime_lens: Ken Long's market mosaic (the nine-box classification, the MACD seasons, Risk Z) and the ETF2 theoretical exposure count, read together on one page (mosaic.app, the desk sheet MA-005 and the Signals tab MA-006), so an active investor knows the season, how much of the world is above trend, and how to posture a core, a swing and a day-trading portfolio",
  "store_sku": "market-weather",
  "audience": "the active investor with three portfolios: a core (long-term) portfolio, a swing portfolio, a day-trading portfolio",
- "notes": "Owner 2026-12-03: 'use the word portfolio instead of book everywhere. Make that a rule.' Rev 5: every 'book' in the plan is 'portfolio'; the rule is in CLAUDE.md and student_text.py. | Owner 2026-12-02 (rev 4): 'First, make it clear that we are presenting a simple but powerful model for getting a sense for the climate for investing for the active investor. Ken's active model has three portfolios with three time horizons. Second: the mosaic we present has 4 main components: 1) the 9 box market classification 2) the Risk Z 3) the macd season and 4) the ETF exposure model. These 4 together form our reading of the climate for investing.' Rev 4: the title, agenda and opening say so in those terms; chapter 2 is the four components in that order, each behind its own card (s20a..s20d), opened by Ken's 'market worth half' and 'weather in the climate'; the page explainer names the four. The MACD-season component uses the two windows on this box (sta 'winter until it isn't', mcm 'a bias, not a signal'); the definitional walk from Strategies 13-22 (topical-macd-seasons s04, 49:10-50:56) is not in this inbox and would need a source-grab. Every rule spoken is still Ken's. | Owner 2026-12-02: 'stick to what ken says instead of me.' Rev 3 removes the owner's framings from the voice and the cards: the swing rule is Ken's table (every bull box and sideways quiet good, the two other sideways flat, every bear bad) plus his Risk Z seasons and his hedge move; the core portfolio is his (always invested, BMR monthly, the ten-region count as risk manager), with no rule of ours; 'the wind' is gone (the count is 'the posture of global market risk', his words); the close is 'look one day ahead for the market tendencies' and 'solved half the problem'. 'Market Weather' stays as the title from his 'weather in the climate' (weekend report 42:55). Owner arc 2026-12-02: 'an active investor should have 3 portfolios split across 3 time horizons: a core portfolio mostly invested, a swing portfolio invested for short periods, a day trading portfolio purely for day trading. Dr. Long typically has 20% core, 40% swing, 40% day. The mosaic indicators give you the color, the season, the wind of the market; knowing that you can position yourself. Day trading is an all-weather system: be aware, change your stance. Swing: not in volatile markets; trade in normal / bull quiet markets. Core: invested during bull quiet, bull normal; anything else is up to you (emergency funds, leave it, go to cash). The system gives a sense for where the markets are, not where they are going; to the extent tomorrow is like today, you at least know what today is.' CORPUS CHECK: the 20/40/40 split is Ken's own (STA interview 59:34 'the way to get a smoother equity curve is to be about 20 percent long-term buy and hold 40 swing forty percent intraday'; cohort 6 1:45:35 'right now I am 20% core, 40% swing and 40% day'). 'All-weather' is his word for how his systems must be built (swing-trading-qa-2, 41 %, no file on this box) and 'something to do in every kind of market' (strategies 05-06, no file). The swing rule in the arc ('bull quiet / bull normal, not volatile') is STRICTER than Ken's measured table (strategies 25:17: every bull box good, sideways quiet good); s32 says so in the voice and states the course's rule as the course's. 'Tomorrow like today' is the owner's sentence; Ken's nearest is 'look one day ahead for the market tendencies' (strategies 20:33). Owner ask 2026-12-02 (as ogtcoursecraft): 'mosaic.app in edge-mobile blends concepts from Ken Long's market mosaic and the ETF theoretical asset allocation model to give signals… find sections in our corpus that explain these concepts in simple terms… a video aimed at the active investor on using these systems to be aware of the seasons in the market, the direction of the wind and to position their core vs swing vs day trade portfolios.' CORPUS: 'market mosaic' is Ken's phrase (strategies 29-37 at 31:54, weekend report at 42:35 and 52:22, daily report at 10:00); the nine-box and Risk Z are his; the four seasons are his (MACD and Risk Z read the same way); core / swing / day and hybrid are his (weekend report 43:19, 2022-10-01 swing patterns 26:56, cohort 6 1:46:35). 'THE DIRECTION OF THE WIND' IS THE OWNER'S FRAMING: no corpus passage says wind, headwind or tailwind about the market; Ken's nearest words are 'when you're looking at the weather in the climate you don't just look at one thing' (weekend report 42:55) and 'the trend is in your favor' (strategies 25:46). The explainers say 'the wind' as our word for the ETF2 count and say so. PICTURE: mosaic.app (edge-mobile apps/mosaic): the desk sheet (today's three words: nine-box, season, % invested, with held-for; the Risk Z dial; week tiles; month ribbons; two years) and the Signals tab (Bull 1/2, Bear 1/2 in cash terms; chart; calendar; after-the-event table). The app classifies nothing: edge-gyre's mosaic engine and edge-sysscq SCQ-013 do; this course quotes what the app shows and computes nothing new. REUSED VERIFIED WINDOWS: wr2 2599-2913, 2913-3155, 4872-4990 (etf2-signal-v2 s24/s11/s12, MAPPED-VERIFIED 2026-11-21); sta 2990-3023 (topical-macd-seasons s01). SPEAKER CHECK OWED: c6i 6391-6470 is a Q&A turn; the allocation answer reads as Ken's, confirm by ear before the build. Sibling courses: etf2-signal-v2 (the line in depth), topical-macd-seasons (the seasons in depth); this one is the one-page read across all of it.",
+ "notes": "Owner 2026-12-03: 'create the alt animated twins from the latest rules we have used previously. I'd prefer to use Ken's charts where we can if they are clean. If there are a lot of scribbles they become difficult to read and an animation explaining it is great. Remember, we can also have still images in the course as artifacts if those help.' Rev 6: see status; stills/wr2-report-2556.jpg is the clean page (a student-chart candidate). | Owner 2026-12-03: 'use the word portfolio instead of book everywhere. Make that a rule.' Rev 5: every 'book' in the plan is 'portfolio'; the rule is in CLAUDE.md and student_text.py. | Owner 2026-12-02 (rev 4): 'First, make it clear that we are presenting a simple but powerful model for getting a sense for the climate for investing for the active investor. Ken's active model has three portfolios with three time horizons. Second: the mosaic we present has 4 main components: 1) the 9 box market classification 2) the Risk Z 3) the macd season and 4) the ETF exposure model. These 4 together form our reading of the climate for investing.' Rev 4: the title, agenda and opening say so in those terms; chapter 2 is the four components in that order, each behind its own card (s20a..s20d), opened by Ken's 'market worth half' and 'weather in the climate'; the page explainer names the four. The MACD-season component uses the two windows on this box (sta 'winter until it isn't', mcm 'a bias, not a signal'); the definitional walk from Strategies 13-22 (topical-macd-seasons s04, 49:10-50:56) is not in this inbox and would need a source-grab. Every rule spoken is still Ken's. | Owner 2026-12-02: 'stick to what ken says instead of me.' Rev 3 removes the owner's framings from the voice and the cards: the swing rule is Ken's table (every bull box and sideways quiet good, the two other sideways flat, every bear bad) plus his Risk Z seasons and his hedge move; the core portfolio is his (always invested, BMR monthly, the ten-region count as risk manager), with no rule of ours; 'the wind' is gone (the count is 'the posture of global market risk', his words); the close is 'look one day ahead for the market tendencies' and 'solved half the problem'. 'Market Weather' stays as the title from his 'weather in the climate' (weekend report 42:55). Owner arc 2026-12-02: 'an active investor should have 3 portfolios split across 3 time horizons: a core portfolio mostly invested, a swing portfolio invested for short periods, a day trading portfolio purely for day trading. Dr. Long typically has 20% core, 40% swing, 40% day. The mosaic indicators give you the color, the season, the wind of the market; knowing that you can position yourself. Day trading is an all-weather system: be aware, change your stance. Swing: not in volatile markets; trade in normal / bull quiet markets. Core: invested during bull quiet, bull normal; anything else is up to you (emergency funds, leave it, go to cash). The system gives a sense for where the markets are, not where they are going; to the extent tomorrow is like today, you at least know what today is.' CORPUS CHECK: the 20/40/40 split is Ken's own (STA interview 59:34 'the way to get a smoother equity curve is to be about 20 percent long-term buy and hold 40 swing forty percent intraday'; cohort 6 1:45:35 'right now I am 20% core, 40% swing and 40% day'). 'All-weather' is his word for how his systems must be built (swing-trading-qa-2, 41 %, no file on this box) and 'something to do in every kind of market' (strategies 05-06, no file). The swing rule in the arc ('bull quiet / bull normal, not volatile') is STRICTER than Ken's measured table (strategies 25:17: every bull box good, sideways quiet good); s32 says so in the voice and states the course's rule as the course's. 'Tomorrow like today' is the owner's sentence; Ken's nearest is 'look one day ahead for the market tendencies' (strategies 20:33). Owner ask 2026-12-02 (as ogtcoursecraft): 'mosaic.app in edge-mobile blends concepts from Ken Long's market mosaic and the ETF theoretical asset allocation model to give signals… find sections in our corpus that explain these concepts in simple terms… a video aimed at the active investor on using these systems to be aware of the seasons in the market, the direction of the wind and to position their core vs swing vs day trade portfolios.' CORPUS: 'market mosaic' is Ken's phrase (strategies 29-37 at 31:54, weekend report at 42:35 and 52:22, daily report at 10:00); the nine-box and Risk Z are his; the four seasons are his (MACD and Risk Z read the same way); core / swing / day and hybrid are his (weekend report 43:19, 2022-10-01 swing patterns 26:56, cohort 6 1:46:35). 'THE DIRECTION OF THE WIND' IS THE OWNER'S FRAMING: no corpus passage says wind, headwind or tailwind about the market; Ken's nearest words are 'when you're looking at the weather in the climate you don't just look at one thing' (weekend report 42:55) and 'the trend is in your favor' (strategies 25:46). The explainers say 'the wind' as our word for the ETF2 count and say so. PICTURE: mosaic.app (edge-mobile apps/mosaic): the desk sheet (today's three words: nine-box, season, % invested, with held-for; the Risk Z dial; week tiles; month ribbons; two years) and the Signals tab (Bull 1/2, Bear 1/2 in cash terms; chart; calendar; after-the-event table). The app classifies nothing: edge-gyre's mosaic engine and edge-sysscq SCQ-013 do; this course quotes what the app shows and computes nothing new. REUSED VERIFIED WINDOWS: wr2 2599-2913, 2913-3155, 4872-4990 (etf2-signal-v2 s24/s11/s12, MAPPED-VERIFIED 2026-11-21); sta 2990-3023 (topical-macd-seasons s01). SPEAKER CHECK OWED: c6i 6391-6470 is a Q&A turn; the allocation answer reads as Ken's, confirm by ear before the build. Sibling courses: etf2-signal-v2 (the line in depth), topical-macd-seasons (the seasons in depth); this one is the one-page read across all of it.",
  "media_base": "https://storage.googleapis.com/courses.owlgrouptrading.com/_cutroom/market-weather/",
  "voices": [
   {
@@ -32,7 +32,7 @@
    "url": "https://www.youtube.com/watch?v=muuwye8ozpQ",
    "pip": {
     "still": "_shared/ken-still.jpg",
-    "note": "screen share of the daily report and the platform grid; tile not checked on this pass"
+    "note": "a Word document share with his pen; no camera tile in the frame (frames 1110-1950 s): his still stands in"
    }
   },
   {
@@ -43,7 +43,7 @@
    "url": "https://www.youtube.com/watch?v=kr6pU_EbCqs",
    "pip": {
     "still": "_shared/ken-still.jpg",
-    "note": "full-screen share of the weekend report with a strip of tiles about 30 px tall top right: no usable tile (etf2-signal-v2 verdict)"
+    "note": "the weekend report PDF full screen with a strip of gallery tiles top-right about 30 px tall (frames 2480-3160 s): no usable tile, his still stands in"
    }
   },
   {
@@ -54,7 +54,7 @@
    "url": "https://www.youtube.com/watch?v=yIBxW5NdMD4",
    "pip": {
     "still": "_shared/ken-still.jpg",
-    "note": "chart share; tile not checked on this pass"
+    "note": "a Zoom share of the student's question with a strip of gallery thumbnails top-right, each under 40 px (frames 3445-3560 s): his still stands in"
    }
   },
   {
@@ -62,7 +62,11 @@
    "label": "STA interview (face to camera, chart-free): the 20/40/40 split, Kansas cornfields",
    "file": "youtube--i6j5xPw1OU-sta-interview.mp4",
    "proxy": "youtube--i6j5xPw1OU-sta-interview.proxy.mp4",
-   "url": "https://www.youtube.com/watch?v=-i6j5xPw1OU"
+   "url": "https://www.youtube.com/watch?v=-i6j5xPw1OU",
+   "pip": {
+    "crop": "iw*0.497:ih*0.497:0:ih*0.258",
+    "note": "Ken full-size in the left gallery tile the whole interview (frames 3000, 3480, 3550, 3600 s): his live tile, the same crop ken-shorts-v1 uses on this file"
+   }
   },
   {
    "id": "wsp",
@@ -72,7 +76,7 @@
    "url": "https://www.youtube.com/watch?v=rmfIYAVNQOA",
    "pip": {
     "still": "_shared/ken-still.jpg",
-    "note": "screen share; tile not checked on this pass"
+    "note": "a thumbnail about 60 px wide top-right of the TC2000 share (frames 1620, 1660, 1695 s): no croppable tile, his still stands in"
    }
   },
   {
@@ -83,7 +87,7 @@
    "url": "https://www.youtube.com/watch?v=XvcsfWFFW20",
    "pip": {
     "still": "_shared/ken-still.jpg",
-    "note": "Zoom grid; tile not checked on this pass"
+    "note": "his camera is a thumbnail about 40 px wide top-right of the whiteboard share (frames 6330, 6400, 6460 s): no croppable tile, his still stands in"
    }
   }
  ],
@@ -165,7 +169,7 @@
   {
    "id": "s11",
    "type": "cut",
-   "include": true,
+   "include": false,
    "label": "Ken's split: from 90 percent core to 20 core, 40 swing, 40 intraday, and why (a smoother equity curve, heat off the engine)",
    "source": "sta",
    "in": 3466.0,
@@ -179,15 +183,49 @@
    }
   },
   {
+   "id": "s11a",
+   "type": "overdub",
+   "include": true,
+   "label": "ALT animated: Ken's split: from 90 percent core to 20 core, 40 swing, 40 intraday, and why (a smoother equity curve, heat off the engine)",
+   "source": "sta",
+   "in": 3466.0,
+   "out": 3609.0,
+   "animation_brief": "stage: head 'How does Ken split his capital?'; one 100 % bar across the left 700 px split core · swing · day, re-cut as he says it: 90/10/0 (the 80s and 90s), 50/40/10, 20/40/40; horizons under each (once a month · 2-10 days · intraday); arrows from day to swing to core on 'flows over into the longer term'; the engine-and-cargo line as his aside; his split boxed on 'smoother equity curve'; his live tile top-right",
+   "status": "drawn from scratch (face to camera, no chart): his live tile top-right (sta pip.crop); beats on his words; the owner picks one of the pair",
+   "pip": true,
+   "toc_title": "Twenty core, forty swing, forty day: Ken's split and why",
+   "transition": {
+    "type": "dip",
+    "dur": 0.6
+   }
+  },
+  {
    "id": "s12",
    "type": "cut",
-   "include": true,
+   "include": false,
    "label": "The split in practice: core always invested, swing allocated but not always employed, half of it to the day portfolio as a hedge, and which markets favour intraday",
    "source": "c6i",
    "in": 6320.0,
    "out": 6475.0,
    "status": "MAPPED-VERIFIED (VTT read 2026-12-02); a Q&A turn, read as Ken's throughout (the student frames it: 'you've expressed before your own experience of how you have shifted from more core and more swing to more intraday' 1:45:20), confirm by ear: 'right now I am 20% core, 40% swing and 40% day' 1:45:35; 'the 20% core is like always invested no matter what, using the BMR' 1:45:43; 'the swing is at 40% exposure if and only if every symbol in there has justified a position … I have 40% of the capital allocated to it but I may not have 40% of it employed' 1:45:50; 'if I got nervous … I might have half of it employed in swing trades and then take the other half of the swing money and move it into the day trading as a hedge' 1:46:14; Q 'highest or lowest allocation to core and swing' 1:46:31; 'never really gone below 10 of the 20 in the core' 1:46:38; 'swing I've gone as low as perfectly flat' 1:46:51; 'my rule of thumb is if I have money in the swing portfolio I am always day trading' 1:47:01; Q 'in what market classification' 1:47:12; 'any volatile … and any quiet' 1:47:16; 'only one sixth of the time is it quiet and only one sixth of the time is it volatile' 1:47:26; 'if it was bear quiet it does not stay bear quiet very long … the bear is either going to come back for a second helping and that's going to be violent' 1:47:41; out 1:47:55",
    "quote_anchor": "if I have money in the swing portfolio I am always day trading",
+   "toc_title": "Core always invested, swing only when earned, day trading whenever swing money is on",
+   "transition": {
+    "type": "dip",
+    "dur": 0.6
+   }
+  },
+  {
+   "id": "s12a",
+   "type": "overdub",
+   "include": true,
+   "label": "ALT animated: The split in practice: core always invested, swing allocated but not always employed, half of it to the day portfolio as a hedge, and which markets favour intraday",
+   "source": "c6i",
+   "in": 6320.0,
+   "out": 6475.0,
+   "animation_brief": "stage: head 'Where does the money sit, in practice?'; the three bars 20/40/40 with the swing bar split allocated vs employed; half the swing money slides into the day bar on 'hedge'; the floor marks (core never below 10 of 20; swing to flat); the 3x3 grid small below with the volatile row then the quiet row lit on 'any volatile' and 'any quiet'; his rule of thumb boxed; the student's question as the first beat with its gloss; his still top-right",
+   "status": "drawn from scratch (a whiteboard share under heavy black pen); the first beat is a student's question (gloss says so); the speaker of the turn read as Ken by context, listen still owed; the owner picks one of the pair",
+   "pip": true,
    "toc_title": "Core always invested, swing only when earned, day trading whenever swing money is on",
    "transition": {
     "type": "dip",
@@ -211,6 +249,23 @@
    }
   },
   {
+   "id": "s13a",
+   "type": "overdub",
+   "include": false,
+   "label": "ALT animated: Daily charts for the swing, weekly for the core: a swing that lasts becomes a core holding",
+   "source": "wsp",
+   "in": 1614.0,
+   "out": 1699.0,
+   "animation_brief": "stage: head 'When does a swing trade become a core holding?'; a ladder of three horizons left (day: intraday chart · swing: daily chart · core: weekly chart) with 'hybrid' between the rungs; an arrow up on 'more than 10 days' (swing to core, pick up the core's stops), an arrow down on 'standard swing trade pattern' (add to a core position); his still top-right",
+   "status": "drawn from scratch; the cut stays ON (his TC2000 chart is clean, owner 2026-12-03: use Ken's charts where they are clean); the owner picks one of the pair",
+   "pip": true,
+   "toc_title": "A swing that lasts becomes a core holding",
+   "transition": {
+    "type": "dip",
+    "dur": 0.6
+   }
+  },
+  {
    "id": "s14",
    "type": "cut",
    "include": false,
@@ -221,23 +276,6 @@
    "status": "REUSED from etf2-signal-v2 s24, MAPPED-VERIFIED 2026-11-21: 'we have three time frames core swing and day trading each has its own set of strategies' 43:19; 'hybrid which is a blend of two or more' ; 'the 30 minute which is right in between swing and day' ; 'the Blended monthly rebalancing which is my favorite approach to long-term core Holdings' ; 'sometimes systems give us signals sometimes systems give us information about the market through that particular lens' ; out 48:33 · rev 2: OFF, optional; etf2-signal-v2 carries this window in full",
    "quote_anchor": "sometimes systems give us signals sometimes systems give us information",
    "toc_title": "Core, swing, day, and the hybrid between them"
-  },
-  {
-   "id": "s14a",
-   "type": "overdub",
-   "include": false,
-   "label": "ALT animated: Core, swing, day: where the ETF2 sits, and the model as a lens (signals and information)",
-   "source": "wr2",
-   "in": 2599.0,
-   "out": 2913.0,
-   "animation_brief": "stage: head 'Where does the ETF2 sit among the time frames?'; three time bands left (core · swing · day) with the hybrid link and the 30-minute between; the BMR under core; the lens over a herd of about 300 ETFs sorting out the leaders; 'signals and information' boxed (the etf2-signal-v2 s24a brief, reused)",
-   "status": "twin of s14: his audio, our picture on the stage, his still top-right; the owner picks one of the pair · rev 2: OFF with s14",
-   "pip": true,
-   "toc_title": "Core, swing, day, and the hybrid between them",
-   "transition": {
-    "type": "dip",
-    "dur": 0.6
-   }
   },
   {
    "id": "s15",
@@ -269,13 +307,30 @@
   {
    "id": "s23",
    "type": "cut",
-   "include": true,
+   "include": false,
    "label": "The mosaic approach: the market is worth half of all the returns",
    "source": "s2937",
    "in": 1897.0,
    "out": 1965.0,
    "status": "MAPPED-VERIFIED (VTT read 2026-12-02): 'the risk z gives us a very adaptive and sensitive assessment of market conditions' 31:41; 'taken together what you get is a mosaic approach and that's the first thing that i look at every day' 31:51; 'the market is worth 50 percent of all the returns' 32:03; 'the sector contributes about 25 percent and then the company is only worth about 25 of its own' 32:20; 'if you can get the market classification you've solved half the problem' 32:37; out 32:45 ('for all' trails; trim in the cutroom)",
    "quote_anchor": "if you can get the market classification you've solved half the problem",
+   "toc_title": "Why the market comes first: half of every return",
+   "transition": {
+    "type": "dip",
+    "dur": 0.6
+   }
+  },
+  {
+   "id": "s23a",
+   "type": "overdub",
+   "include": true,
+   "label": "ALT animated: The mosaic approach: the market is worth half of all the returns",
+   "source": "s2937",
+   "in": 1897.0,
+   "out": 1965.0,
+   "animation_brief": "stage: head 'Why read the market first?'; four tiles assembling into one mosaic on 'mosaic approach' (the box, Risk Z, the season, the count); then one bar split 50 market · 25 sector · 25 company as he gives each; 'solved half the problem' boxed; his still top-right",
+   "status": "drawn from scratch (the Word share under red and blue pen by 31:40); the owner picks one of the pair",
+   "pip": true,
    "toc_title": "Why the market comes first: half of every return",
    "transition": {
     "type": "dip",
@@ -293,6 +348,23 @@
    "status": "MAPPED-VERIFIED (VTT read 2026-12-02): 'so what we have is a market Mosaic here we have Market classification we have trade location we have further statistics here we have the Risk Index' 42:33; 'all of these things together are to give you some insights into that Magical Mystery Beast that is the S&P' 42:46; 'when you're looking at the weather in the climate you don't just look at one thing you actually have to get a little bit of subtlety and understand all of the things that can be pushing markets' 42:55; out 43:05 (his sentence runs on; the cutroom trims the tail)",
    "quote_anchor": "when you're looking at the weather in the climate you don't just look at one thing",
    "toc_title": "The weather in the climate: you don't just look at one thing"
+  },
+  {
+   "id": "s24a",
+   "type": "overdub",
+   "include": false,
+   "label": "ALT on his chart: The weather in the climate: you don't just look at one thing",
+   "source": "wr2",
+   "in": 2553.0,
+   "out": 2585.0,
+   "animation_brief": "stage: his own report page (the clean frame at 42:36, 2x) in the left 600 px; a ring glides to each thing he names: market classification (the nine-box), trade location (the multi-timeframe NDX table), further statistics (the comment table), the Risk Index (Risk Z); 'the weather in the climate' as the bridge; his still top-right",
+   "status": "on his chart: the report page is clean here (one circle); the cut stays ON; the owner picks one of the pair",
+   "pip": true,
+   "toc_title": "The weather in the climate: you don't just look at one thing",
+   "transition": {
+    "type": "dip",
+    "dur": 0.6
+   }
   },
   {
    "id": "s20a",
@@ -400,12 +472,12 @@
    "id": "s27a",
    "type": "overdub",
    "include": true,
-   "label": "ALT animated: Risk Z read as seasons: swing in spring and summer, careful in fall, intraday in winter",
+   "label": "ALT on his chart: Risk Z read as seasons: swing in spring and summer, careful in fall, intraday in winter",
    "source": "wr2",
    "in": 2470.0,
    "out": 2550.0,
-   "animation_brief": "stage: head 'What does Risk Z tell the swing portfolio?'; the Risk Z line with zero and the ±1 marks; the four seasons shaded along it in the canonical hues (spring yellow, summer green, fall blue, winter red); his posture rule boxed as four rows: spring swing · summer swing · fall careful · winter intraday; the failed spring (winter, spring, winter) drawn as a dip that fails, flagged 'short side'",
-   "status": "twin of s27: his audio, our picture on the stage, his still top-right; the owner picks one of the pair",
+   "animation_brief": "stage: his own report page (the clean frame at 42:36, 2x) in the left 600 px, the Risk Z chart ringed; the +1 and −1 lines drawn over his chart on 'past one or minus one'; the four seasons as a legend in the right column in the canon hues; his posture rule boxed (spring swing · summer swing · fall careful · winter intraday); the 20-year table ringed on 'this table'; a failed spring ringed on his chart on 'right back into winter'",
+   "status": "on his chart: the page carries red pen on the Risk Z chart during this window (frames 2480, 2520), so the still is the clean frame at 42:36 (2556 s) and our marks go on it; the owner picks one of the pair",
    "pip": true,
    "toc_title": "Risk Z read as seasons: when to swing, when to stay intraday",
    "transition": {
@@ -432,13 +504,30 @@
   {
    "id": "s25",
    "type": "cut",
-   "include": true,
+   "include": false,
    "label": "Winter until it isn't (Kansas cornfields)",
    "source": "sta",
    "in": 2990.0,
    "out": 3023.0,
    "status": "REUSED from topical-macd-seasons s01 (VTT-verified 2026-07-12): 'started thinking this in terms of agriculture' 49:51; 'every time that macd goes below the zero line and you look up at price something significant just happened and it's not good' ; 'we just think of that as the winter it's bad getting worse no hope in sight and it's going to continue to be winter until it isn't' 50:20. CANDIDATE: open earlier at 49:19 'living in Kansas as I do near to cornfields' (read in the VTT 2026-12-02, not yet watched)",
    "quote_anchor": "it's going to continue to be winter until it isn't",
+   "toc_title": "Winter until it isn't",
+   "transition": {
+    "type": "dip",
+    "dur": 0.6
+   }
+  },
+  {
+   "id": "s25a",
+   "type": "overdub",
+   "include": true,
+   "label": "ALT animated: Winter until it isn't (Kansas cornfields)",
+   "source": "sta",
+   "in": 2990.0,
+   "out": 3023.0,
+   "animation_brief": "stage: head 'What is winter?'; price above, the MACD with its zero line below; the MACD sinks under the zero line and the panel turns winter red on 'the winter'; 'look up at price' as a ring on the price line; 'winter until it isn't' boxed; his live tile top-right",
+   "status": "drawn from scratch (face to camera): his live tile top-right (sta pip.crop); the owner picks one of the pair",
+   "pip": true,
    "toc_title": "Winter until it isn't",
    "transition": {
     "type": "dip",
@@ -497,8 +586,8 @@
    "label": "The market exposure algorithm: ten indexes, the four-month moving average, ten percent each",
    "source": "wr2",
    "in": 2913.0,
-   "out": 3155.0,
-   "status": "REUSED from etf2-signal-v2 s11, MAPPED-VERIFIED 2026-11-21: 'another conservative swing trade system that we have called etf2' 48:33; 'additional Market exposure algorithm which takes a look at 10 indexes' 48:51; 'four of which are in the U.S' 49:07; 'price today ... four-month moving average' 49:23; 'below ... you should be in cash ... each one of these 10 indexes controls 10 percent' 49:43; 'six of those 10 indexes are above' 50:18; 'little risk manager' 50:51; 'worst performance of etf2 ... six percent' 51:47 (HIS FIGURE for his model, glossed as such, not computed here); out 52:35",
+   "out": 3119.0,
+   "status": "REUSED from etf2-signal-v2 s11, MAPPED-VERIFIED 2026-11-21: 'another conservative swing trade system that we have called etf2' 48:33; 'additional Market exposure algorithm which takes a look at 10 indexes' 48:51; 'four of which are in the U.S' 49:07; 'price today ... four-month moving average' 49:23; 'below ... you should be in cash ... each one of these 10 indexes controls 10 percent' 49:43; 'six of those 10 indexes are above' 50:18; 'little risk manager' 50:51; 'worst performance of etf2 ... six percent' 51:47 (HIS FIGURE for his model, glossed as such, not computed here); out 52:35 | rev 6: out 52:35 -> 51:59 (3119): the window ran 36 s into s29's; the two now chain",
    "quote_anchor": "each one of these 10 indexes controls 10 percent of the total exposure to the world",
    "toc_title": "Ten regions, ten percent each"
   },
@@ -506,12 +595,12 @@
    "id": "s28a",
    "type": "overdub",
    "include": true,
-   "label": "ALT animated: The market exposure algorithm: ten indexes, the four-month moving average, ten percent each",
+   "label": "ALT on his chart: The market exposure algorithm: ten indexes, the four-month moving average, ten percent each",
    "source": "wr2",
    "in": 2913.0,
-   "out": 3155.0,
-   "animation_brief": "the ten boxes counted in as he names them, the price-vs-average sketch, the rule boxed in his words, six of ten lit and 60 % as the one number; the four collapses as four marks (the etf2-signal-v2 s11a brief, reused)",
-   "status": "twin of s31: his audio, our picture on the stage, his still top-right; the owner picks one of the pair",
+   "out": 3119.0,
+   "animation_brief": "stage: his report page (the clean frame, 2x) left with the ETF2 line ringed ('40 % -> 60 %'); ten index chips in the right column, the four U.S. names he gives (SPY, QQQ, mid caps, small caps) and six 'global' chips he does not name; six light up on 'six of those ten'; the exposure rule boxed; four bars of −50 % against one of −6 % on his figures; 'little risk manager' as his aside",
+   "status": "on his chart: blue pen covers the holdings and the margin from 48:50 on (frames 2950, 3050), so the still is the clean frame at 42:36; window ends 51:59 where s29 begins (rev 6); the owner picks one of the pair",
    "pip": true,
    "toc_title": "Ten regions, ten percent each",
    "transition": {
@@ -532,23 +621,6 @@
    "toc_title": "Six of ten above: sixty percent on, forty in cash"
   },
   {
-   "id": "s28c",
-   "type": "overdub",
-   "include": false,
-   "label": "ALT animated: The filter at work: six of ten above, 60 percent invested, 40 cash",
-   "source": "wr2",
-   "in": 4872.0,
-   "out": 4990.0,
-   "animation_brief": "the etf2-signal-v2 s12a brief, reused: the ten rows of the report, each ticked or crossed against its average, the count climbing to six, 60 / 40 as the two numbers",
-   "status": "twin of s28b: his audio, our picture on the stage, his still top-right; the owner picks one of the pair · rev 2: OFF with s28b",
-   "pip": true,
-   "toc_title": "Six of ten above: sixty percent on, forty in cash",
-   "transition": {
-    "type": "dip",
-    "dur": 0.6
-   }
-  },
-  {
    "id": "s29",
    "type": "cut",
    "include": true,
@@ -558,6 +630,23 @@
    "out": 3165.0,
    "status": "MAPPED-VERIFIED (VTT read 2026-12-02): 'the lowest it ever scored was minus six percent in a world in which four times in 23 years we've seen losses of more than 50 percent' 52:00 (HIS FIGURES for his model; glossed on screen as his, not computed here); 'I pay very close attention to that posture of the global market risk conditions' 52:09; 'that's another way that I get Market Mosaic what's working what are the conditions what are the specifications what's the volatility' 52:18; 'all of these things are always on page one of my weekend review' 52:27; 'that sets my view about what to do in the world for the week' 52:39; out 52:45",
    "quote_anchor": "that sets my view about what to do in the world for the week",
+   "toc_title": "Page one of the weekend review sets the week",
+   "transition": {
+    "type": "dip",
+    "dur": 0.6
+   }
+  },
+  {
+   "id": "s29a",
+   "type": "overdub",
+   "include": false,
+   "label": "ALT on his chart: Page one of the weekend review: the posture of global market risk sets the week",
+   "source": "wr2",
+   "in": 3119.0,
+   "out": 3165.0,
+   "animation_brief": "stage: his report page (the clean frame, 2x) left; the −6 % against four losses over 50 % as two bars in the right column; the whole page framed on 'page one of my weekend review'; 'posture of global market risk' boxed; his still top-right",
+   "status": "on his chart; the cut stays ON (his notes in the margin are light here); the owner picks one of the pair",
+   "pip": true,
    "toc_title": "Page one of the weekend review sets the week",
    "transition": {
     "type": "dip",
