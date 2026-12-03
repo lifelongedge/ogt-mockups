@@ -1,14 +1,14 @@
 {
  "schema": "coursecraft-plan-v2",
  "course": "market-weather-v2",
- "revision": 2,
+ "revision": 3,
  "revised": "2026-12-02",
- "status": "DRAFT rev2 (2026-12-02): re-ordered to the owner's arc (three portfolios first, then the mosaic as colour / season / wind, then the stance of each book, closing on 'where the market is, not where it is going'); Ken's own 20/40/40 split cut in from the STA interview and cohort 6; nothing built; outcome segment NOT COMPUTED and off",
+ "status": "DRAFT rev3 (2026-12-02): owner 'stick to what ken says instead of me': every rule in the voice is now Ken's, each tagged to its window; the owner's framings (the stricter swing rule, the core rule and its three options, 'the wind', 'tomorrow like today') removed; nothing built; outcome segment NOT COMPUTED and off",
  "title": "Market Weather: Three Portfolios, One Page",
  "topic_class": "regime_lens: Ken Long's market mosaic (the nine-box classification, the MACD seasons, Risk Z) and the ETF2 theoretical exposure count, read together on one page (mosaic.app, the desk sheet MA-005 and the Signals tab MA-006), so an active investor knows the season, how much of the world is above trend, and how to posture a core, a swing and a day-trading portfolio",
  "store_sku": "market-weather",
  "audience": "the active investor with three books: a core (long-term) portfolio, a swing portfolio, a day-trading portfolio",
- "notes": "Owner arc 2026-12-02: 'an active investor should have 3 portfolios split across 3 time horizons: a core portfolio mostly invested, a swing portfolio invested for short periods, a day trading portfolio purely for day trading. Dr. Long typically has 20% core, 40% swing, 40% day. The mosaic indicators give you the color, the season, the wind of the market; knowing that you can position yourself. Day trading is an all-weather system: be aware, change your stance. Swing: not in volatile markets; trade in normal / bull quiet markets. Core: invested during bull quiet, bull normal; anything else is up to you (emergency funds, leave it, go to cash). The system gives a sense for where the markets are, not where they are going; to the extent tomorrow is like today, you at least know what today is.' CORPUS CHECK: the 20/40/40 split is Ken's own (STA interview 59:34 'the way to get a smoother equity curve is to be about 20 percent long-term buy and hold 40 swing forty percent intraday'; cohort 6 1:45:35 'right now I am 20% core, 40% swing and 40% day'). 'All-weather' is his word for how his systems must be built (swing-trading-qa-2, 41 %, no file on this box) and 'something to do in every kind of market' (strategies 05-06, no file). The swing rule in the arc ('bull quiet / bull normal, not volatile') is STRICTER than Ken's measured table (strategies 25:17: every bull box good, sideways quiet good); s32 says so in the voice and states the course's rule as the course's. 'Tomorrow like today' is the owner's sentence; Ken's nearest is 'look one day ahead for the market tendencies' (strategies 20:33). Owner ask 2026-12-02 (as ogtcoursecraft): 'mosaic.app in edge-mobile blends concepts from Ken Long's market mosaic and the ETF theoretical asset allocation model to give signals… find sections in our corpus that explain these concepts in simple terms… a video aimed at the active investor on using these systems to be aware of the seasons in the market, the direction of the wind and to position their core vs swing vs day trade portfolios.' CORPUS: 'market mosaic' is Ken's phrase (strategies 29-37 at 31:54, weekend report at 42:35 and 52:22, daily report at 10:00); the nine-box and Risk Z are his; the four seasons are his (MACD and Risk Z read the same way); core / swing / day and hybrid are his (weekend report 43:19, 2022-10-01 swing patterns 26:56, cohort 6 1:46:35). 'THE DIRECTION OF THE WIND' IS THE OWNER'S FRAMING: no corpus passage says wind, headwind or tailwind about the market; Ken's nearest words are 'when you're looking at the weather in the climate you don't just look at one thing' (weekend report 42:55) and 'the trend is in your favor' (strategies 25:46). The explainers say 'the wind' as our word for the ETF2 count and say so. PICTURE: mosaic.app (edge-mobile apps/mosaic): the desk sheet (today's three words: nine-box, season, % invested, with held-for; the Risk Z dial; week tiles; month ribbons; two years) and the Signals tab (Bull 1/2, Bear 1/2 in cash terms; chart; calendar; after-the-event table). The app classifies nothing: edge-gyre's mosaic engine and edge-sysscq SCQ-013 do; this course quotes what the app shows and computes nothing new. REUSED VERIFIED WINDOWS: wr2 2599-2913, 2913-3155, 4872-4990 (etf2-signal-v2 s24/s11/s12, MAPPED-VERIFIED 2026-11-21); sta 2990-3023 (topical-macd-seasons s01). SPEAKER CHECK OWED: c6i 6391-6470 is a Q&A turn; the allocation answer reads as Ken's, confirm by ear before the build. Sibling courses: etf2-signal-v2 (the line in depth), topical-macd-seasons (the seasons in depth); this one is the one-page read across all of it.",
+ "notes": "Owner 2026-12-02: 'stick to what ken says instead of me.' Rev 3 removes the owner's framings from the voice and the cards: the swing rule is Ken's table (every bull box and sideways quiet good, the two other sideways flat, every bear bad) plus his Risk Z seasons and his hedge move; the core book is his (always invested, BMR monthly, the ten-region count as risk manager), with no rule of ours; 'the wind' is gone (the count is 'the posture of global market risk', his words); the close is 'look one day ahead for the market tendencies' and 'solved half the problem'. 'Market Weather' stays as the title from his 'weather in the climate' (weekend report 42:55). Owner arc 2026-12-02: 'an active investor should have 3 portfolios split across 3 time horizons: a core portfolio mostly invested, a swing portfolio invested for short periods, a day trading portfolio purely for day trading. Dr. Long typically has 20% core, 40% swing, 40% day. The mosaic indicators give you the color, the season, the wind of the market; knowing that you can position yourself. Day trading is an all-weather system: be aware, change your stance. Swing: not in volatile markets; trade in normal / bull quiet markets. Core: invested during bull quiet, bull normal; anything else is up to you (emergency funds, leave it, go to cash). The system gives a sense for where the markets are, not where they are going; to the extent tomorrow is like today, you at least know what today is.' CORPUS CHECK: the 20/40/40 split is Ken's own (STA interview 59:34 'the way to get a smoother equity curve is to be about 20 percent long-term buy and hold 40 swing forty percent intraday'; cohort 6 1:45:35 'right now I am 20% core, 40% swing and 40% day'). 'All-weather' is his word for how his systems must be built (swing-trading-qa-2, 41 %, no file on this box) and 'something to do in every kind of market' (strategies 05-06, no file). The swing rule in the arc ('bull quiet / bull normal, not volatile') is STRICTER than Ken's measured table (strategies 25:17: every bull box good, sideways quiet good); s32 says so in the voice and states the course's rule as the course's. 'Tomorrow like today' is the owner's sentence; Ken's nearest is 'look one day ahead for the market tendencies' (strategies 20:33). Owner ask 2026-12-02 (as ogtcoursecraft): 'mosaic.app in edge-mobile blends concepts from Ken Long's market mosaic and the ETF theoretical asset allocation model to give signals… find sections in our corpus that explain these concepts in simple terms… a video aimed at the active investor on using these systems to be aware of the seasons in the market, the direction of the wind and to position their core vs swing vs day trade portfolios.' CORPUS: 'market mosaic' is Ken's phrase (strategies 29-37 at 31:54, weekend report at 42:35 and 52:22, daily report at 10:00); the nine-box and Risk Z are his; the four seasons are his (MACD and Risk Z read the same way); core / swing / day and hybrid are his (weekend report 43:19, 2022-10-01 swing patterns 26:56, cohort 6 1:46:35). 'THE DIRECTION OF THE WIND' IS THE OWNER'S FRAMING: no corpus passage says wind, headwind or tailwind about the market; Ken's nearest words are 'when you're looking at the weather in the climate you don't just look at one thing' (weekend report 42:55) and 'the trend is in your favor' (strategies 25:46). The explainers say 'the wind' as our word for the ETF2 count and say so. PICTURE: mosaic.app (edge-mobile apps/mosaic): the desk sheet (today's three words: nine-box, season, % invested, with held-for; the Risk Z dial; week tiles; month ribbons; two years) and the Signals tab (Bull 1/2, Bear 1/2 in cash terms; chart; calendar; after-the-event table). The app classifies nothing: edge-gyre's mosaic engine and edge-sysscq SCQ-013 do; this course quotes what the app shows and computes nothing new. REUSED VERIFIED WINDOWS: wr2 2599-2913, 2913-3155, 4872-4990 (etf2-signal-v2 s24/s11/s12, MAPPED-VERIFIED 2026-11-21); sta 2990-3023 (topical-macd-seasons s01). SPEAKER CHECK OWED: c6i 6391-6470 is a Q&A turn; the allocation answer reads as Ken's, confirm by ear before the build. Sibling courses: etf2-signal-v2 (the line in depth), topical-macd-seasons (the seasons in depth); this one is the one-page read across all of it.",
  "media_base": "https://storage.googleapis.com/courses.owlgrouptrading.com/_cutroom/market-weather/",
  "voices": [
   {
@@ -113,7 +113,7 @@
     "kicker": "Market Weather · about 30 minutes",
     "title": "**Three portfolios, one page**",
     "subtitle": "with Dr. Ken Long",
-    "body": "Core, swing and day: three books on three time horizons. One page that tells you the colour, the season and the wind of the market, so each book knows its stance for the week."
+    "body": "Core, swing and day: three books on three time horizons. One page of Ken Long's market mosaic, so each book knows what kind of market it is in before the week starts."
    },
    "transition": {
     "type": "fade",
@@ -132,7 +132,7 @@
     "kicker": "In this course",
     "title": "Four parts, about 30 minutes",
     "subtitle": "",
-    "body": "Three portfolios | core, swing, day: three horizons, and how Ken splits his capital\nThe mosaic | the colour, the season and the wind of the market, on one page\nPositioning each book | the day book is all-weather; the swing book waits for its weather; the core book is yours to manage\nWhere the market is | not where it is going: to the extent tomorrow is like today, you know what today is"
+    "body": "Three portfolios | core, swing, day: three horizons, and how Ken splits his capital\nThe mosaic | the nine-box, the seasons, Risk Z and the ten-region count, on one page\nEach book and the page | what Ken says each book does with the classification\nOne day ahead | the classification looks one day ahead; it describes today, it does not forecast"
    }
   },
   {
@@ -141,10 +141,10 @@
    "include": true,
    "label": "EXPLAINER: three books, one page (Ava, opening)",
    "voice": "ava",
-   "vo_script": "An active investor runs three portfolios on three time horizons. A core book, mostly invested, adjusted about once a month. A swing book, in the market for days at a time. A day-trading book, flat every night. Ken Long runs his at twenty percent core, forty swing, forty day, and you will hear him say why. The question each book asks on Sunday is the same: what kind of market am I in? Here is one page that answers it. A colour, which is the box the market closed in. A season. And a count we will call the wind: how many of ten regions of the world are above their trend. Ken calls this collection his market mosaic. It tells you where the market is. It does not tell you where it is going. But to the extent that tomorrow is like today, knowing what today is lets each of the three books take its stance.",
-   "est_duration": 60,
-   "animation_brief": "three bands left (core · swing · day) with their horizons, 20 / 40 / 40 written in as she says it; the real desk sheet (mosaic.app) on the right, the colour word, the season word and the count ringed as she names them; 'where the market is, not where it is going' as the closing aside",
-   "status": "destination first (stage rule); 20/40/40 is Ken's own figure (sta 59:36, c6i 1:45:35, heard in s11/s12); the three questions are the course's; no outcome. The Desk still is a student-chart candidate",
+   "vo_script": "An active investor runs three portfolios on three time horizons. A core book, mostly invested, adjusted about once a month. A swing book, in the market for days at a time. A day-trading book, flat every night. Ken Long runs his at twenty percent core, forty swing, forty day, and you will hear him say why. Before the week starts, each book asks the same question: what kind of market is this? Here is one page that answers it, from the readings Ken calls his market mosaic: the box the market closed in, the season, Risk Z, and how many of ten regions of the world are above their trend. In his words, the classification looks one day ahead for the market's tendencies. It describes the session that has closed. It does not forecast.",
+   "est_duration": 56,
+   "animation_brief": "three bands left (core · swing · day) with their horizons, 20 / 40 / 40 written in as she says it; the real desk sheet (mosaic.app) on the right, the nine-box word, the season word, the Risk Z dial and the count ringed as she names them; 'looks one day ahead' boxed in his words",
+   "status": "destination first (stage rule); 20/40/40 is Ken's (sta 59:36, c6i 1:45:35, heard in s11/s12); 'looks one day ahead for the market tendencies' is his (s21 20:33); no outcome. The Desk still is a student-chart candidate",
    "toc_title": "Three books, one page"
   },
   {
@@ -245,10 +245,10 @@
    "include": true,
    "label": "EXPLAINER: the three books in one picture (Ava)",
    "voice": "ava",
-   "vo_script": "Here are the three books as Ken runs them. The core book: twenty percent, long-term, adjusted once a month, invested no matter what, with the ETF2 count as its risk manager. The swing book: forty percent allocated, held overnight, the inventory rotating every two to ten days, and employed only when a position has earned its place. The day book: forty percent, flat every night, which adds to a swing that is working, hedges the whole when he is nervous, and normalises the overnight risk when the market is in a critical state. Money made at the short end flows to the long end. Heat off the engine, into the cargo. Your split can differ. What the rest of this course gives you is the page each of the three books reads before it takes a stance.",
-   "est_duration": 56,
+   "vo_script": "Here are the three books as Ken runs them. The core book: twenty percent, long-term, adjusted once a month, invested no matter what, with the ETF2 count as its risk manager. The swing book: forty percent allocated, held overnight, the inventory rotating every two to ten days, and employed only when a position has earned its place. The day book: forty percent, flat every night, which adds to a swing that is working, hedges the whole when he is nervous, and normalises the overnight risk when the market is in a critical state. Money made at the short end flows to the long end. Heat off the engine, into the cargo. The rest of this course is the page each of the three books reads before it takes a stance.",
+   "est_duration": 54,
    "animation_brief": "the three bands (core · swing · day) filled in with his figures and horizons as she says them; arrows from day to swing to core for 'flows over into the longer term'; the engine-and-cargo image as a small sketch; the desk sheet fading in behind at the end",
-   "status": "every figure is Ken's from s11 and s12 (quoted, not advised); 'your split can differ' is the course's",
+   "status": "every figure and phrase is Ken's from s11 and s12 (quoted, not advised)",
    "toc_title": "The three books in one picture"
   },
   {
@@ -261,9 +261,9 @@
    "layout": "chapter",
    "text": {
     "kicker": "Chapter 2",
-    "title": "**The mosaic: colour, season, wind**",
+    "title": "**The mosaic**",
     "subtitle": "",
-    "body": "No single reading tells you the market. Ken reads several beside each other: the nine-box is the colour, the MACD and Risk Z give the season, the ETF2 count is the wind."
+    "body": "No single reading tells you the market. Ken reads several beside each other: the nine-box, the MACD and Risk Z seasons, the ten-region count. Together, in his words, a mosaic approach."
    }
   },
   {
@@ -506,11 +506,11 @@
    "include": true,
    "label": "EXPLAINER: the page: colour, season, wind, and the dial (Ava)",
    "voice": "ava",
-   "vo_script": "Put it on one page. The colour is the box the market closed in: bull, sideways or bear, joined to quiet, normal or volatile, with how many sessions it has held and whether it changed at the last close. The season is one word, in the same colours Ken uses everywhere: spring yellow, summer green, fall blue, winter red. The wind is the count: so many percent invested, from the ten regions above their trend, and the Signals tab turns the count into four moves in cash terms, two bullish as cash is deployed, two bearish as cash is raised. The dial is Risk Z: negative means short-term fear is above long-term fear, risk off; past minus one, be ready for sharp reversals either way. The wind is our word. Ken's are 'the posture of global market risk'. Everything on this page describes a week that has closed. The page classifies nothing itself: it shows what the engine computed from the S and P and the VIX, and what the count found on Friday.",
-   "est_duration": 70,
-   "animation_brief": "the Desk tab zoomed on today's row: colour word, season word, count word, Risk Z dial, each ringed; the month and two-year ribbons below; the Signals tab's four moves as a strip; 'the wind: our word' as a boxed aside",
-   "status": "page description (MA-005, MA-006); the Risk Z sentence is Ken's from s27; 'the wind' flagged as the owner's framing on screen and in the voice; the Signals still is a student-chart candidate",
-   "toc_title": "The page: colour, season, wind, and the dial"
+   "vo_script": "Put it on one page. The first word is the box the market closed in: bull, sideways or bear, joined to quiet, normal or volatile, with how many sessions it has held and whether it changed at the last close. The season is one word, in the colours Ken uses everywhere: spring yellow, summer green, fall blue, winter red. The count is how many of the ten regions closed the week above their trend, ten percent each; Ken calls it the posture of global market risk, and the Signals tab shows it as four moves in cash terms, two as cash is deployed, two as cash is raised. The dial is Risk Z: negative means short-term fear is above long-term fear, risk off; past minus one, Ken says, be ready for sharp reversals in either direction. Everything on this page describes a week that has closed. The page classifies nothing itself: it shows what the engine computed from the S and P and the VIX, and what the count found on Friday.",
+   "est_duration": 66,
+   "animation_brief": "the Desk tab zoomed on today's row: nine-box word, season word, count word, Risk Z dial, each ringed; the month and two-year ribbons below; the Signals tab's four moves as a strip",
+   "status": "page description (MA-005, MA-006); 'posture of global market risk' is Ken's (s29 52:09); the Risk Z sentence is his (s27 41:14); the Signals still is a student-chart candidate",
+   "toc_title": "The page: the box, the season, the count, and the dial"
   },
   {
    "id": "s30",
@@ -522,9 +522,9 @@
    "layout": "chapter",
    "text": {
     "kicker": "Chapter 3",
-    "title": "**Positioning each book**",
+    "title": "**Each book and the page**",
     "subtitle": "",
-    "body": "The day book trades every week and changes its stance. The swing book waits for its weather. The core book is invested in the good boxes and is yours to manage in the rest."
+    "body": "What Ken says each book does with the classification: the day book works in every kind of market, the swing book sleeps when the trend is in its favour, the core book stays invested and lets the count manage its risk."
    }
   },
   {
@@ -533,11 +533,11 @@
    "include": true,
    "label": "EXPLAINER: the day book is all-weather (Ava)",
    "voice": "ava",
-   "vo_script": "The day book first, because it is the simplest. Day trading is an all-weather system. It is flat every night, so the overnight risk the page warns about never reaches it, and Ken says his set-ups are built to give him something to do in every kind of market, because something is always moving. What the page changes is the stance. In any bull box, long is the easy side. In a bear box, short, or both ways. In any volatile box, smaller and quicker, and Ken says the volatile markets and the quiet ones are exactly the ones that favour intraday work. When the box on the page is the one he marks alert, bearish and volatile, the day book is the only one of the three still fully at work, and it knows to be careful.",
-   "est_duration": 58,
-   "animation_brief": "the 3x3 grid with the day book's stance written into each cell (long · both ways · short; smaller in the volatile row); the alert cell flashing; a small 'flat every night' clock",
-   "status": "Ken's lines: 'something to do in every kind of market' (strategies 05-06, 3 %: in the corpus, no file on this box; quoted in the voice, not cut); 'any volatile, any quiet' favours intraday (s12 1:47:16); the alert cell (s22 26:39). The stance words per cell are the course's reading of those lines",
-   "toc_title": "The day book is all-weather"
+   "vo_script": "The day book first. Ken says his set-ups are designed to give him something to do in every kind of market, because something is always moving. The day book is flat every night, so the overnight risk the page warns about never reaches it. Asked which classification favours intraday work, he answers: any volatile, and any quiet. His rule of thumb: if he has money in the swing book, he is always day trading. And when the box is the one he marks alert, bearish and volatile, the market classification, in his words, says hey, you know, alert.",
+   "est_duration": 44,
+   "animation_brief": "the 3x3 grid; the volatile row and the quiet row lit as 'favours intraday' in his words; the alert cell flashing red; a small 'flat every night' clock; each line tagged with its minute",
+   "status": "every line is Ken's: 'something to do in every kind of market' (strategies 05-06, 3 %: in the corpus, no file on this box; quoted in the voice, not cut); 'any volatile, any quiet' and the rule of thumb (s12 1:47:01, 1:47:16); the alert cell (s22 26:39). No stance words of ours",
+   "toc_title": "The day book: something to do in every kind of market"
   },
   {
    "id": "s32",
@@ -545,11 +545,11 @@
    "include": true,
    "label": "EXPLAINER: the swing book waits for its weather (Ava)",
    "voice": "ava",
-   "vo_script": "The swing book holds overnight, so it is the book the page is really for. Ken's table of twenty-five years said that after any bull box, and after sideways and quiet, the next day tended to be up, so the trend is with a position that sleeps. After every bear box it was down. This course keeps the swing book to the bull quiet and bull normal boxes, and keeps it out of volatile markets of any colour. That is a step stricter than his table, on purpose: when the market turns volatile, Ken moves half of the swing money into the day book as a hedge, and when Risk Z is in its winter he stays intraday. Spring and summer on Risk Z are when the swing book goes to work. Fall is caution. And a swing that lasts past ten days can move to the core and take the core's stops.",
-   "est_duration": 62,
-   "animation_brief": "the 3x3 grid again, the swing book's cells: bull quiet and bull normal lit green, every volatile cell struck through, the bear row red; the Risk Z seasons strip beside it with 'swing' over spring and summer, 'careful' over fall, 'intraday' over winter; the hand-off arrow to the core from s13",
-   "status": "the course's rule (owner, 2026-12-02: 'you typically don't want to be swing trading in volatile markets… you want to be trading in normal bull quiet markets'), stated as the course's and set against Ken's wider table (s22: every bull box good) in the voice; the hedge move (s12 1:46:14), the Risk Z seasons (s27 41:23), the hand-off (s13 27:22)",
-   "toc_title": "The swing book waits for its weather"
+   "vo_script": "The swing book holds overnight, so it is the book the classification was built for. Ken's table of twenty-five years of days: after any bull box, and after sideways and quiet, tomorrow tended to be up, so there is an advantage to holding swing positions overnight, because the trend is in your favour. The other two sideways boxes were flat, no advantage either way. Every bear box was bad. On Risk Z he reads the same four seasons: start swing trading in the spring, all the way through the summer, be careful in the fall, and exploit the winter for short-term intraday trading. When he gets nervous he employs half of the swing money and moves the other half into the day book as a hedge. And a swing that lasts past ten days can move to the core and take the core's stops.",
+   "est_duration": 60,
+   "animation_brief": "the 3x3 grid with the swing book's cells in his colours: the three bull cells and sideways-quiet green, the two other sideways grey, the bear row red; the Risk Z seasons strip beside it with 'swing' over spring and summer, 'careful' over fall, 'intraday' over winter; the hedge move as half a bar sliding to the day band; the hand-off arrow to the core",
+   "status": "every line is Ken's: the table (s22 25:17–26:10), the Risk Z seasons (s27 41:23), the hedge move (s12 1:46:14), the hand-off (s13 27:22). No rule of ours",
+   "toc_title": "The swing book: when the trend is in your favour overnight"
   },
   {
    "id": "s33",
@@ -557,11 +557,11 @@
    "include": true,
    "label": "EXPLAINER: the core book is yours to manage (Ava)",
    "voice": "ava",
-   "vo_script": "The core book is the long-term money. Ken keeps his invested no matter what, twenty percent, rebalanced monthly, with the ten-region count as its risk manager: when the count falls, that model moves to cash on its own. For your core, this course gives one rule and one freedom. The rule: be invested in the bull quiet and bull normal boxes. The freedom: in every other box, how you manage the core is yours. Some investors raise an emergency reserve and leave the rest. Some leave it all where it is and let the count do the work. Some go completely to cash. The page does not choose for you. It tells you which kind of market you are choosing in.",
-   "est_duration": 54,
-   "animation_brief": "the core band alone: 'invested' lit over the bull quiet and bull normal cells; the other seven cells open with three small figures beside them (reserve · leave it · cash); the count's step line beneath, falling to zero in a bear",
-   "status": "Ken's core as described in s11/s12/s28; the rule and the three choices are the owner's framing for this course (2026-12-02), spoken as the course's; no outcome",
-   "toc_title": "The core book is yours to manage"
+   "vo_script": "The core book is the long-term money. Ken keeps his invested no matter what: twenty percent, rebalanced monthly with the blended monthly rebalancing, and the ten-region count as its risk manager. Each region above its four-month average is ten percent of exposure; below it, that ten percent is in cash. He calls it his little risk manager, and he says the lowest it ever scored for him was minus six percent in a world where losses of more than fifty percent came four times in twenty-three years. His figures, for his model. So the core book does not read the nine-box. It reads the count, and the count does the moving.",
+   "est_duration": 52,
+   "animation_brief": "the core band alone; the ten regions as ten boxes, lit or dark against their averages; the count's step line beneath, falling toward cash in a bear; 'little risk manager' boxed in his words",
+   "status": "every line is Ken's: core always invested with the BMR (s12 1:45:43, s11 58:12), the count as risk manager (s28 49:43, 50:51), his minus six percent and the four losses (s29 52:00, glossed on screen as his figures for his model, not computed here)",
+   "toc_title": "The core book: invested, with the count as its risk manager"
   },
   {
    "id": "s34",
@@ -569,11 +569,11 @@
    "include": true,
    "label": "EXPLAINER: where the market is, not where it is going (Ava)",
    "voice": "ava",
-   "vo_script": "One last thing the page does not do. It does not forecast. Every word on it describes a session that has already closed. Ken built his classification, in his words, to look one day ahead for the market's tendencies, and the table behind it counts what tomorrow did after each kind of today. So the claim is modest. To the extent that tomorrow is like today, you at least know what today is. Read the page on Sunday. Give each of the three books its stance. Then let the week come.",
-   "est_duration": 40,
-   "animation_brief": "the desk sheet's two-year ribbons scrolling to today; the last session ringed; 'look one day ahead' boxed in Ken's words with its minute; then the three bands with their stance words, held",
-   "status": "Ken's line 'look one day ahead for the market tendencies' (s21 20:33) and 'tomorrow was up when today was sideways quiet' (s22 25:36); the closing sentence is the owner's framing (2026-12-02), spoken as the course's",
-   "toc_title": "Where the market is, not where it is going"
+   "vo_script": "One last thing about the page. Ken built the market classification, in his words, to look one day ahead for the market's tendencies, and the table behind it counts what tomorrow did after each kind of today. It describes the session that has closed. It is not a forecast. Read the page before the week starts. Then, in his words again: if you can get the market classification, you have solved half the problem.",
+   "est_duration": 34,
+   "animation_brief": "the desk sheet's two-year ribbons scrolling to today; the last session ringed; 'look one day ahead for the market tendencies' boxed with its minute; the three bands held at the end",
+   "status": "Ken's lines only: 'look one day ahead' (s21 20:33), the tomorrow table (s22 25:36), 'solved half the problem' (s23 32:37)",
+   "toc_title": "One day ahead, not a forecast"
   },
   {
    "id": "s35",
@@ -616,9 +616,9 @@
    "layout": "end",
    "text": {
     "kicker": "",
-    "title": "Three books. One page. Read on Sunday.",
+    "title": "Three books. One page. Half the problem.",
     "subtitle": "owlgrouptrading.com",
-    "body": "The day book trades every week and changes its stance. The swing book waits for bull quiet and bull normal. The core book is invested there and yours to manage elsewhere."
+    "body": "The day book has something to do in every kind of market. The swing book sleeps when the trend is in its favour. The core book stays invested and lets the count manage its risk."
    }
   }
  ]
