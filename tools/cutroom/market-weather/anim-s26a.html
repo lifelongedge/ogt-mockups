@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>s26a · a bias, not a signal: winter, spring planting, the spine and the Red River, summer; the entry still has to be framed</title>
+<style>
+  :root { --bg:#000; --fg:#f2f5f7; --muted:#9aa7b0; --border:rgba(255,255,255,0.12); --accent:#F2D06B;
+          --ok:#4ade80; --dn:#f87171; --card:#000; --blue:#7baad4; }
+  html, body { margin:0; background:var(--bg); overflow:hidden; }
+  #stage { position:relative; width:1280px; height:720px; background:var(--bg); color:var(--fg);
+           font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif; overflow:hidden; }
+  #cap { position:absolute; left:40px; right:40px; top:22px; font-size:34px; font-weight:600; letter-spacing:-.01em; line-height:1.15; z-index:3; }
+  #cap em { font-style:normal; color:var(--accent); }
+  #sub { position:absolute; left:40px; width:1000px; top:686px; font-size:17px; color:var(--muted); line-height:1.3; z-index:3; }
+  #scene { position:absolute; left:0; top:96px; width:1160px; height:530px; overflow:visible; transform:scale(1.1034); transform-origin:0 0; }
+  #svg { position:absolute; inset:0; }
+  #fade { position:absolute; inset:0; background:var(--bg); pointer-events:none; opacity:0; z-index:4; }
+  #pip { position:absolute; left:950px; top:22px; width:300px; height:169px; border:1px solid rgba(255,255,255,0.35); border-radius:4px;
+         display:none; color:var(--muted); font-size:13px; text-align:center; line-height:169px; z-index:3; background:#000; }
+  .pip #pip { display:block; } .pip #cap { right:360px; font-size:31px; }
+  text { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif; } svg { fill:#f2f5f7; }
+  .mono { font-family:ui-monospace,Menlo,Consolas,monospace; }
+  .serif { font-family:Georgia,"DejaVu Serif","Times New Roman",serif; }
+  .hand { font-family:Caveat,cursive; font-weight:600; }
+  @font-face { font-family:"Caveat"; font-weight:400 700; src:local("Caveat"), url(https://fonts.gstatic.com/s/caveat/v23/Wnz6HAc5bAfYB2Q7ZjYY.woff2) format("woff2"); }
+  /* the seal slot: the chapter counter bottom-right (the brand mark joins it when the owner picks one) */
+  #seal { position:absolute; right:40px; top:688px; font-size:15px; letter-spacing:.08em; color:var(--muted); z-index:3; font-family:ui-monospace,Menlo,Consolas,monospace; }
+  #third { display:none; }
+</style>
+</head>
+<body>
+<div id="stage" class="pip">
+  <div id="cap"></div>
+  <div id="pip">Ken on camera, composited at render</div>
+  <div id="scene"><svg id="svg" width="1160" height="530" viewBox="0 0 1160 530"></svg></div>
+  <div id="third"></div>
+  <div id="sub"></div>
+  <div id="seal">chapter 2 of 3</div>
+  <div id="fade"></div>
+</div>
+<script>
+const BUILD = 's26a-1';
+console.log('[s26a] build', BUILD);
+// Overdub twin of s26: Ken's audio mcm 3439.8→3582.0; t is seconds after the in-point.
+// Beat times read from the VTT cues on 2026-12-03 (tools/cutroom/market-weather-v2/transcript-mcm.json).
+window.ANIM_DURATION = 142.2;
+const ACC='#F2D06B', FG='#f2f5f7', MUT='#9aa7b0', OK='#4ade80', DN='#f87171', BLUE='#7baad4', BRD='rgba(255,255,255,.18)', CARD='#000', TXS=1.1, WRAP=['',''];
+const W=1160, H=530;
+const $ = id => document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const ease=u=>{u=clamp(u,0,1);return u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;};
+const lerp=(a,b,u)=>a+(b-a)*u;
+const pr=(t,t0,d)=>ease((t-t0)/(d||0.6));          // eased progress 0..1 from t0 over d seconds
+const on=(t,t0)=>t>=t0;
+const op=(t,t0,d)=>clamp((t-t0)/(d||0.5),0,1);      // linear opacity ramp
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const txt=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${(o.sz||20)*TXS}" fill="${o.c||FG}" opacity="${o.o==null?1:o.o}" text-anchor="${o.a||'start'}" font-weight="${o.w||400}" class="${o.cls||''}" ${o.extra||''}>${esc(s)}</text>`;
+const rect=(x,y,w,h,o={})=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r==null?6:o.r}" fill="${o.f||'none'}" stroke="${o.s||'none'}" stroke-width="${o.sw||1.5}" opacity="${o.o==null?1:o.o}" ${o.dash?`stroke-dasharray="${o.dash}"`:''} ${o.extra||''}/>`;
+const circ=(x,y,r,o={})=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${o.f||FG}" stroke="${o.s||'none'}" stroke-width="${o.sw||1.5}" opacity="${o.o==null?1:o.o}"/>`;
+const line=(x1,y1,x2,y2,o={})=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${o.s||MUT}" stroke-width="${o.sw||2}" opacity="${o.o==null?1:o.o}" ${o.dash?`stroke-dasharray="${o.dash}"`:''} stroke-linecap="round"/>`;
+const path=(d,o={})=>`<path d="${d}" fill="${o.f||'none'}" stroke="${o.s||FG}" stroke-width="${o.sw||2}" opacity="${o.o==null?1:o.o}" stroke-linecap="round" stroke-linejoin="round" ${o.dash?`stroke-dasharray="${o.dash}"`:''}/>`;
+const arrow=(x1,y1,x2,y2,o={})=>{const a=Math.atan2(y2-y1,x2-x1),h=10;return line(x1,y1,x2,y2,o)+path(`M${x2} ${y2} L${x2-h*Math.cos(a-0.5)} ${y2-h*Math.sin(a-0.5)} M${x2} ${y2} L${x2-h*Math.cos(a+0.5)} ${y2-h*Math.sin(a+0.5)}`,{s:o.s||MUT,sw:o.sw||2,o:o.o});};
+// a labelled box that grows in from t0
+const box=(t,t0,x,y,w,h,label,o={})=>{const u=pr(t,t0,0.5);if(u<=0)return '';const ww=w*u,hh=h;return rect(x+(w-ww)/2,y,ww,hh,{s:o.s||BRD,f:o.f||'rgba(255,255,255,.02)',sw:o.sw||1.5,o:u})+(u>.6?txt(x+w/2,y+h/2+(o.sz||20)/3,label,{a:'middle',sz:o.sz||20,c:o.c||FG,o:op(t,t0+.3,.3),w:o.w||500}):'');};
+// deterministic pseudo-random
+function rng(seed){let s=seed*9301+49297;return()=>{s=(s*9301+49297)%233280;return s/233280;};}
+// a herd of dots in a region; drift is a slow deterministic wander
+function herd(n,seed,x,y,w,h){const r=rng(seed);const pts=[];for(let i=0;i<n;i++)pts.push({x:x+r()*w,y:y+r()*h,p:r()*6.28,q:r()*6.28});return pts;}
+const wander=(p,t,amp)=>[p.x+Math.sin(t*0.9+p.p)*amp,p.y+Math.cos(t*0.7+p.q)*amp];
+// typewriter: the first k chars of s by time
+const type=(s,t,t0,cps)=>s.slice(0,Math.max(0,Math.floor((t-t0)*(cps||28))));
+// a list that reveals one row per step seconds from t0
+// --- the lesson helpers (2026-11-21, read from the Stanford "Probability for AI" screens) ---
+// the question the window answers, top-left of the scene, serif, amber
+const headY=(o={})=>{const capH=($('cap')||{}).offsetHeight||0;return Math.max(o.y||44,(capH-68)/1.1034+32);};
+const head=(t,t0,q,o={})=>{const a=op(t,t0,.5);if(a<=0)return '';return txt(o.x||40,headY(o),q,{sz:o.sz||30,c:o.c||ACC,w:600,o:a,cls:'serif'});};
+const bridge=(t,t0,s,o={})=>{const a=op(t,t0+.4,.6);if(a<=0)return '';const x=o.x||40,y=headY(o)+(o.dy||33);return txt(x,y,'in trading:',{sz:o.sz||24,c:MUT,o:a,cls:'hand'})+txt(x+(o.gap||128),y,s,{sz:o.sz||24,c:o.c||FG,o:a*.92,cls:'hand'});};   // the metaphor named as the trade, under the head, for the whole scene (lesson rule 8)   // under a three-line caption the question steps down
+// where to look: a soft ring that glides to the element of the beat. pts=[[t0,x,y],...]; it holds for o.hold s (default 5) after each beat
+function focus(t,pts,o={}){let cur=null,prev=null;for(const p of pts){if(t>=p[0]){prev=cur;cur=p;}}if(!cur)return '';const age=t-cur[0];if(age>(o.hold||5))return '';
+  const u=prev?pr(t,cur[0],.6):1;const x=prev?lerp(prev[1],cur[1],u):cur[1],y=prev?lerp(prev[2],cur[2],u):cur[2];const r=(o.r||22)+Math.sin(t*4)*2;const a=op(t,cur[0],.3)*(age>(o.hold||5)-.6?((o.hold||5)-age)/.6:1);
+  return circ(x,y,r,{f:'none',s:o.c||ACC,sw:2.5,o:a*.9})+circ(x,y,4,{f:o.c||ACC,o:a});}
+// the boxed definition, once the intuition has landed: a serif title and his words under it
+function defn(t,t0,x,y,w,title,lines,o={}){const u=pr(t,t0,.6);if(u<=0)return '';const lh=o.lh||28,h=(o.pad||22)*2+34+lines.length*lh;let s=rect(x,y,w,h,{r:8,s:o.s||FG,sw:2,f:o.f||'rgba(255,255,255,.03)',o:u});
+  if(u>.5){const a=op(t,t0+.3,.4);s+=txt(x+(o.pad||22),y+(o.pad||22)+22,title,{sz:o.sz||26,c:o.c||FG,w:600,o:a,cls:'serif'});lines.forEach((ln,i)=>{s+=txt(x+(o.pad||22),y+(o.pad||22)+34+22+i*lh,ln,{sz:o.lsz||20,c:o.lc||FG,o:op(t,t0+.5+i*.25,.4)});});}return s;}
+// the aside, in a second register: handwritten, amber, a little tilted (sparingly: his aside, not the framework)
+const aside=(t,t0,x,y,s,o={})=>{const a=op(t,t0,.5);return a<=0?'':`<g transform="rotate(${o.rot==null?-2:o.rot} ${x} ${y})">`+txt(x,y,s,{sz:o.sz||24,c:o.c||ACC,o:a*(o.o==null?1:o.o),a:o.a||'start',cls:'hand'})+'</g>';};
+// the recall box: an earlier figure back, small, in a corner, for a few seconds (draw the figure with its own helper inside g)
+function recall(t,t0,x,y,w,h,label,inner,o={}){const a=op(t,t0,.5)*(o.until&&t>o.until?clamp(1-(t-o.until)/.6,0,1):1);if(a<=0)return '';
+  return rect(x,y,w,h,{r:8,s:MUT,sw:1.5,f:'rgba(255,255,255,.03)',o:a,dash:'4 4'})+txt(x+12,y+20,label,{sz:14,c:MUT,o:a})+`<g opacity="${a}" transform="translate(${x} ${y+28}) scale(${o.sc||.5})">${inner}</g>`;}
+function list(t,t0,step,items,x,y,o={}){let out='';items.forEach((s,i)=>{const o1=op(t,t0+i*step,0.4);if(o1>0)out+=txt(x,y+i*(o.lh||34),s,{sz:o.sz||22,c:o.c||FG,o:o1,w:o.w||400});});return out;}
+
+const BEATS = [[5.2, "The MACD and the 10-day give me a <em>directional bias, and not a signal</em>", "the market classification session (student question on screen)"], [14.5, "If that's the <em>zero line</em> in MACD", ""], [21.8, "and the <em>signal line</em> is looking like red, and this <em>rolls over</em>", ""], [51.0, "it'll roll into the <em>fall</em>: this general region", ""], [57.8, "This gives me a bias and an <em>urgency to be buying</em>", ""], [63.8, "because there was something really <em>powerful about the winter</em>", ""], [71.4, "As long as it's the winter and this is falling: <em>I want to be in that so bad</em>", ""], [77.3, "especially if the <em>Red River</em> was here: falling so fast it leaves the 30 and its bands far behind", ""], [99.4, "When it stops falling and starts becoming like the spring, I'm really interested in <em>spring planting</em>", ""], [105.9, "It <em>crosses the spine</em> and comes out of the Red River: the optimal planting season", ""], [116.5, "If it <em>continues on into the summer</em>, those planted are going to be your best winning positions", ""], [134.8, "Just because it moved into that area, it is <em>not a signal to enter</em>", "it still has to be framed, according to its own rules"]];
+// WARP (optional): [[t_voice, t_authored], …] knots from the voice-over's words; the scene was authored on an estimate
+const WARP = null;
+const warpT = t => { if (!WARP) return t; for (let i = 1; i < WARP.length; i++) if (t <= WARP[i][0]) {
+  const [a0, b0] = WARP[i - 1], [a1, b1] = WARP[i]; return b0 + (b1 - b0) * (t - a0) / Math.max(1e-6, a1 - a0); }
+  return WARP[WARP.length - 1][1]; };
+
+const T=i=>BEATS[Math.min(i,BEATS.length-1)][0];
+const after=(t,i)=>t>=T(i);
+const between=(t,i,j)=>t>=T(i)&&t<T(j);
+const ph=(t,i,j)=>op(t,T(i),.5)*(j==null?1:1-op(t,T(j)-.4,.4));
+const glow=s=>`<g filter="url(#g)">${s}</g>`;
+const mono=(x,y,s,o={})=>txt(x,y,s,Object.assign({cls:'mono'},o));
+const kick=(s,o,x)=>mono(x||0,22,s.toUpperCase(),{sz:14,c:MUT,o:o==null?1:o,extra:'letter-spacing=".12em"'});
+// a dark mask over a region of a still (the Zoom gallery that rides along in a crop)
+const mask=(x0,y0,x1,y1)=>rect(x0,y0,x1-x0,y1-y0,{f:'#05070b',s:'none',r:0});
+const cnt=(t,t0,d,n)=>Math.round(n*pr(t,t0,d||1.2));
+function walk(keys,seed,amp){const r=rng(seed);const N=240;const nz=[];let a=0;for(let i=0;i<=N;i++){a=a*0.82+(r()-.5);nz.push(a);}
+  return u=>{u=clamp(u,0,1);let k=0;while(k<keys.length-2&&u>keys[k+1][0])k++;const [x0,v0]=keys[k],[x1,v1]=keys[k+1];const w=clamp((u-x0)/((x1-x0)||1),0,1);return lerp(v0,v1,w)+nz[Math.round(u*N)]*(amp||0);};}
+function fr(x,y,w,h,lo,hi){return {x,y,w,h,lo,hi,X:u=>x+u*w,Y:v=>y+h-(v-lo)/(hi-lo)*h};}
+function plot(F,f,u0,u1,o={}){if(u1<=u0)return '';let d='';const n=Math.max(2,Math.round((u1-u0)*180));for(let i=0;i<=n;i++){const u=u0+(u1-u0)*i/n;d+=(i?'L':'M')+F.X(u).toFixed(1)+' '+F.Y(f(u)).toFixed(1);}return path(d,{s:o.s||FG,sw:o.sw||2.5,o:o.o==null?1:o.o,dash:o.dash});}
+function lvl(F,v,label,o={}){const y=F.Y(v),x0=o.x0==null?F.x:F.X(o.x0),x1=o.x1==null?F.x+F.w:F.X(o.x1);
+  return line(x0,y,x1,y,{s:o.s||MUT,sw:o.sw||1.5,dash:o.dash===undefined?'6 5':o.dash,o:o.o})+(label?txt(o.left?x0-8:x1+8,y+6,label,{a:o.left?'end':'start',c:o.s||MUT,sz:o.sz||15,o:o.o,w:o.w||500}):'');}
+function zone(F,u0,u1,va,vb,o={}){const y1=F.Y(Math.max(va,vb)),y2=F.Y(Math.min(va,vb));return rect(F.X(u0),y1,F.X(u1)-F.X(u0),Math.max(1,y2-y1),{f:o.f||'rgba(239,90,111,.14)',s:o.s||DN,sw:o.sw||1.2,r:2,o:o.o==null?1:o.o,extra:o.dash?`stroke-dasharray="${o.dash}"`:''});}
+function dot(F,u,v,c,o){return circ(F.X(u),F.Y(v),6,{f:c,o:o==null?1:o})+circ(F.X(u),F.Y(v),11,{f:'none',s:c,sw:1.5,o:(o==null?1:o)*.5});}
+// bars from a series of [o,h,l,c]; reveal the first k
+function bars(F,B,k,o={}){let s='';const n=B.length,bw=F.w/n*(o.bw||.6);for(let i=0;i<Math.min(k,n);i++){const [a,h,l,b]=B[i];const up=b>=a;const c=o.c&&o.c[i]?o.c[i]:(up?OK:DN);
+  const x=F.x+(i+.5)*F.w/n;s+=line(x,F.Y(h),x,F.Y(l),{s:c,sw:1.5,o:o.o})+rect(x-bw/2,F.Y(Math.max(a,b)),bw,Math.max(2,Math.abs(F.Y(a)-F.Y(b))),{f:c,s:'none',r:1,o:o.o});}return s;}
+const cx=(F,i,n)=>F.x+(i+.5)*F.w/n;
+// a vertical bracket at x from y0 to y1 with a label beside it
+function vbr(x,y0,y1,label,o={}){const c=o.s||ACC,d=o.left?-8:8;return path(`M${x+d} ${y0} L${x} ${y0} L${x} ${y1} L${x+d} ${y1}`,{s:c,sw:o.sw||2,o:o.o})+(label?txt(x+(o.left?-14:14),(y0+y1)/2+6,label,{a:o.left?'end':'start',c,sz:o.sz||16,o:o.o,w:600}):'');}
+// a horizontal tick (a close, an open)
+const tick=(x,y,w,c,o)=>line(x-w/2,y,x+w/2,y,{s:c,sw:3,o});
+// a card: panel with a mono label
+function card(x,y,w,h,label,o){return rect(x,y,w,h,{s:BRD,f:CARD,o:o,r:8})+(label?mono(x+14,y+24,label.toUpperCase(),{c:MUT,sz:12,o:o,extra:'letter-spacing=".1em"'}):'');}
+function chip(x,y,s,o={}){const w=o.w||Math.max(60,s.length*(o.sz||17)*.58+26);return rect(x,y,w,o.h||34,{f:o.f||'rgba(95,211,204,.10)',s:o.s||ACC,sw:1.2,r:17,o:o.o})+txt(x+w/2,y+(o.h||34)/2+6,s,{a:'middle',c:o.c||FG,sz:o.sz||17,o:o.o,w:500});}
+function big(s,o,c,y,x){return txt(x==null?580:x,y||270,s,{a:'middle',sz:34,c:c||ACC,o:o,w:600});}
+// a readout: label (mono, muted) above a big number
+function readout(x,y,label,val,o={},c){return mono(x,y,label.toUpperCase(),{sz:12,c:MUT,o:o.o,extra:'letter-spacing=".1em"'})+mono(x,y+40,val,{sz:o.sz||36,c:c||ACC,o:o.o,w:600});}
+// a pen-ish scribble inside a box, deterministic
+function noise(x,y,w,h,seed,k,c,o){const r=rng(seed);let d='';for(let i=0;i<k;i++){d+=(i?'L':'M')+(x+r()*w).toFixed(1)+' '+(y+r()*h).toFixed(1);}return path(d,{s:c||DN,sw:1.4,o:o});}
+// a tag box on a chart still (dark pill, coloured border)
+function tag(x,y,s,c,o,a){const w=s.length*8.8+16;const x0=a==='end'?x-w:x;return rect(x0,y-13,w,24,{f:'rgba(5,7,11,.9)',s:c,sw:1,r:5,o})+txt(x0+w/2,y+5,s,{a:'middle',c:'#fff',sz:14,o,w:600});}
+
+const GDEF='<defs><filter id="g" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
+// one colour per quantity, the whole course: the three portfolios, and the four seasons in the platform canon
+const CORE=BLUE, SWING=ACC, DAY=OK, KEY=ACC, RISK=DN, SAFE=OK, FLAT='#9aa7b0';
+const SP='#d29922', SU='#3fb950', FA='#58a6ff', WI='#f85149';
+const RX=790;
+const fa=(c,a)=>c+Math.round(clamp(a,0,1)*255).toString(16).padStart(2,'0');
+// a right-column line that lands on beat k (o.until: fades out on that beat)
+function rc(t,k,y,s,o={}){ if(!after(t,k)) return ''; const a=op(t,T(k)+(o.d||0),.5)*(o.until!=null?1-op(t,T(o.until)-.4,.4):1); return txt(o.x||RX,y,s,{sz:o.sz||19,c:o.c||FG,o:a,w:o.w||400,a:o.a||'start',cls:o.cls||''}); }
+// a label on the figure: dark pill, coloured border
+function tag(x,y,s,c,o,a){const w=s.length*9.4+18;const x0=a==='end'?x-w:a==='middle'?x-w/2:x;return rect(x0,y-14,w,26,{f:'rgba(0,0,0,.85)',s:c,sw:1.2,r:6,o})+txt(x0+w/2,y+5,s,{a:'middle',c:'#fff',sz:15,o,w:600});}
+const ring=(x,y,r,c,o)=>glow(circ(x,y,r,{f:'none',s:c,sw:3,o}));
+function chip(x,y,s,o={}){const sz=o.sz||18;const w=o.w||Math.max(60,s.length*sz*.62+28);return rect(x,y,w,o.h||36,{f:o.f||fa(o.s||KEY,.10),s:o.s||KEY,sw:1.5,r:18,o:o.o})+txt(x+w/2,y+(o.h||36)/2+6,s,{a:'middle',c:o.c||FG,sz,o:o.o,w:500});}
+function readout(x,y,label,val,o={},c){return txt(x,y,label,{sz:17,c:MUT,o:o.o})+txt(x,y+(o.sz||34)+6,val,{sz:o.sz||34,c:c||KEY,o:o.o,w:600});}
+// a highlight box on the still (crop px in, stage px out)
+const hl=(x0,y0,x1,y1,c,o,d)=>rect(PX(x0)-4,PYX(y0)-4,PX(x1)-PX(x0)+8,PYX(y1)-PYX(y0)+8,{f:'none',s:c,sw:2.5,r:6,o,dash:d||''});
+// the three portfolios as one 100 % bar: pcts=[core, swing, day]
+function split(x,y,w,h,pcts,o={}){ let s='',cx=x; const names=['core','swing','day'], cols=[CORE,SWING,DAY];
+  pcts.forEach((p,i)=>{ const ww=w*p/100; if(ww>0.5){ s+=rect(cx,y,ww,h,{f:fa(cols[i],.22),s:cols[i],sw:2.5,r:4,o:o.o});
+    if(ww>44) s+=txt(cx+ww/2,y+h/2+9,Math.round(p)+' %',{a:'middle',sz:o.sz||26,c:cols[i],w:600,o:o.o});
+    if(ww>60&&o.names) s+=txt(cx+ww/2,y+h+24,names[i],{a:'middle',sz:19,c:cols[i],o:o.o}); } cx+=ww; }); return s; }
+// the nine-box grid: rows bull / sideways / bear (price against the 200-day), columns quiet / normal / volatile
+function grid9(x,y,c,o={}){ const rows=['bull','sideways','bear'], cols=['quiet','normal','volatile']; let s='';
+  for(let r=0;r<3;r++)for(let k=0;k<3;k++){ const f=(o.fill||{})[r+','+k]; s+=rect(x+k*c,y+r*c,c,c,{f:f?fa(f,.38):'rgba(255,255,255,.03)',s:'rgba(255,255,255,.4)',sw:1.5,r:3,o:o.o}); }
+  if(!o.bare){ rows.forEach((n,r)=>s+=txt(x-10,y+r*c+c/2+6,n,{a:'end',sz:o.sz||18,c:MUT,o:o.o})); cols.forEach((n,k)=>s+=txt(x+k*c+c/2,y-10,n,{a:'middle',sz:o.sz||18,c:MUT,o:o.o})); } return s; }
+// piecewise-linear reveal: knots [[t, u], ...]
+function knots(t,K){ if(t<=K[0][0]) return K[0][1]; for(let i=1;i<K.length;i++) if(t<=K[i][0]) return lerp(K[i-1][1],K[i][1],(t-K[i-1][0])/Math.max(1e-6,K[i][0]-K[i-1][0])); return K[K.length-1][1]; }
+// the season legend, four rows
+function seasons(t,k,x,y,o={}){ const rows=[['spring',SP],['summer',SU],['fall',FA],['winter',WI]]; let s=''; rows.forEach((r,i)=>{ s+=rc(t,k,y+i*26,'—',{x,c:r[1],w:700,sz:24,d:i*.2})+rc(t,k,y+i*26,r[0],{x:x+30,c:r[1],sz:19,d:i*.2}); }); return s; }
+
+const F1=fr(60,125,660,185,0,1), F2=fr(60,335,660,170,-1,1);
+const ma=u=>0.55-0.25*Math.sin(u*Math.PI*0.9);                       // the 30-period average, falling then turning
+const px=walk([[0,.8],[.2,.72],[.35,.4],[.5,.18],[.62,.2],[.75,.45],[.9,.75],[1,.85]],5,.012);
+const mc=u=>u<.25?0.5-u*1.2:(u<.55?-0.2-Math.sin((u-.25)*Math.PI/.3)*0.75:(u<.72?-0.2+(u-.55)/.17*0.2:(0+Math.sin((u-.72)*Math.PI/.56)*0.8)));
+const K=()=>[[T(1),.05],[T(3),.25],[T(6),.5],[T(8),.65],[T(9),.74],[T(10),.95]];
+function seg(u0,u1,c){ return plot(F2,mc,u0,u1,{s:c,sw:3.5}); }
+function draw(t){
+  let s=GDEF;
+  s += head(t,0.2,'Is a season a signal?') + bridge(t,0.2,'a bias and an urgency, not an entry; the rules still frame it');
+  const u=knots(t,K());
+  const a0=op(t,T(0),.5), a1=op(t,T(1),.5);
+  s += txt(F1.x,F1.y-8,'price, the 30 and its bands',{sz:17,c:MUT,o:a0}); s += txt(F2.x,F2.y-8,'MACD',{sz:17,c:MUT,o:a0});
+  // the Red River: the 30-period average with its band
+  if (t>=T(1)){ let d=''; const n=60; for(let i=0;i<=n;i++){const v=i/n; d+=(i?'L':'M')+F1.X(v).toFixed(1)+' '+F1.Y(ma(v)+.07).toFixed(1);} for(let i=n;i>=0;i--){const v=i/n; d+='L'+F1.X(v).toFixed(1)+' '+F1.Y(ma(v)-.07).toFixed(1);} s += path(d+'Z',{f:fa(RISK,after(t,7)?.22:.10),s:'none',o:a1}); s += plot(F1,ma,0,1,{s:RISK,sw:2,o:a1*.8}); }
+  if (after(t,7)) s += tag(F1.X(.5)+10,F1.Y(ma(.5)-.07)+22,'the Red River',RISK,op(t,T(7),.5));
+  if (t>=T(1)) s += plot(F1,px,0,u,{s:FG,sw:3});
+  // the zero line: the spine
+  s += lvl(F2,0,'the spine (zero)',{s:KEY,sw:2.5,dash:'',o:a1,sz:17});
+  // the MACD by season: fall (rolling over), winter, spring, crossing, summer
+  if (t>=T(1)){ s += seg(0,Math.min(u,.25),FA); if(u>.25) s += seg(.25,Math.min(u,.55),WI); if(u>.55) s += seg(.55,Math.min(u,.72),SP); if(u>.72) s += seg(.72,u,SU); }
+  if (after(t,3)) s += txt(F2.X(.12),F2.Y(.6),'fall',{a:'middle',sz:20,c:FA,w:600,o:op(t,T(3),.5)});
+  if (after(t,5)) s += txt(F2.X(.4),F2.Y(-.98)+2,'winter',{a:'middle',sz:20,c:WI,w:600,o:op(t,T(5),.5)});
+  if (after(t,6)){ const o=op(t,T(6),.5); s += glow(arrow(F1.X(.3),F1.Y(px(.3))-10,F1.X(.46),F1.Y(px(.46))-10,{s:WI,sw:3,o})); s += tag(F1.X(.3),F1.Y(px(.3))-34,'falling fast',WI,o); }
+  if (after(t,8)){ const o=op(t,T(8),.5); s += circ(F2.X(.62),F2.Y(mc(.62)),8,{f:SP,o}); s += txt(F2.X(.62),F2.Y(-.98)+2,'spring planting',{a:'middle',sz:20,c:SP,w:600,o}); }
+  if (after(t,9)){ const o=op(t,T(9),.5); s += ring(F2.X(.72),F2.Y(0),16,KEY,o); s += tag(F2.X(.72)-24,F2.Y(0)+30,'crosses the spine: optimal planting',KEY,o,'end'); }
+  if (after(t,10)) s += txt(F2.X(.9),F2.Y(.72),'summer',{a:'middle',sz:20,c:SU,w:600,o:op(t,T(10),.5)});
+  // right column
+  s += rc(t,0,165,'a directional bias, not a signal',{c:KEY,sz:19,w:600});
+  s += seasons(t,3,RX,200);
+  s += rc(t,4,316,'a bias and an urgency to be buying',{c:MUT,sz:17});
+  s += aside(t,T(6),RX,352,'I want to be in that so bad',{sz:23});
+  s += rc(t,10,384,'summer: the best winning positions',{c:SU,sz:17});
+  s += defn(t,T(11),RX,400,330,'Not a signal',['a bias, an urgency','the entry still has to be framed','by its own rules'],{lh:23,pad:11,lsz:17,sz:22});
+  s += focus(t,[[T(1),F2.X(.1),F2.Y(0)],[T(2),F2.X(.15),F2.Y(mc(.15))],[T(3),F2.X(.12),F2.Y(.5)],[T(5),F2.X(.4),F2.Y(mc(.4))],[T(6),F1.X(.4),F1.Y(px(.4))],[T(7),F1.X(.5),F1.Y(ma(.5))],[T(8),F2.X(.62),F2.Y(mc(.62))],[T(9),F2.X(.72),F2.Y(0)],[T(10),F2.X(.88),F2.Y(mc(.88))],[T(11),RX+150,470]]);
+  return s;
+}
+
+window.renderFrame = function (t) {
+  t = clamp(t, 0, ANIM_DURATION);
+  const tv = t; t = warpT(t);
+  let cap = '', sub = '';
+  for (const b of BEATS) if (t >= b[0]) { cap = b[1]; sub = b[2] || ''; }
+  $('cap').innerHTML = cap; $('sub').textContent = sub;
+  $('svg').innerHTML = WRAP[0] + draw(t) + WRAP[1];
+  const f = $('fade');
+  f.style.opacity = tv < 0.5 ? 1 - tv / 0.5 : (ANIM_DURATION - tv < 0.6 ? 1 - (ANIM_DURATION - tv) / 0.6 : 0);
+};
+renderFrame(0);
+</script>
+</body>
+</html>
