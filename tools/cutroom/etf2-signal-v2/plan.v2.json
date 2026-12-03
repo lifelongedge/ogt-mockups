@@ -1,13 +1,13 @@
 {
  "schema": "coursecraft-plan-v2",
  "course": "etf2-signal-v2",
- "revision": 4,
- "revised": "2026-11-22",
+ "revision": 5,
+ "revised": "2026-12-03",
  "status": "DRAFT rev3 (2026-11-21 night): Ava's voice-over made for the nine explainers; each scene warped to her sentences (anim_gen warp_to_voice), lengths from the voice; render of the explainers queued · 2026-11-22: toc_title set; the label is the editor's, the student reads toc_title (scripts/student_text.py)",
  "title": "The ETF2 Signal (v2)",
  "topic_class": "one tool: Ken Long's ETF2 theoretical exposure line read as a regime signal (cash or invested) for the long-term book and the day book; the rationale of the model; the signal's past episodes computed by edge-sysscq (descriptive, never a forecast); 'provided for peace of mind'",
  "store_sku": "etf2-signal",
- "notes": "Owner 2026-11-21: 'i think this is a much longer course. let's cut it down to the module. 1) the ETF theoretical model as a signal. See edge-sysscq/devtimeartifacts/timeline-mockup for the idea that the etf model switching from cash to being invested or not is a good enough signal to decide on the regime, both for your long term investment as well as short term day trading. and this can be done all over the weekend. so build a course that demonstrates this, provides the rationale behind how this model is built etc. so people understand there is real logic, then show some periods of how the signals occurred. let's state that this is provided for peace of mind. and use this actual screen from his report.' Parent plan: weekend-edge-v2 rev 1 (parked). Picture on screen: @etf2-report-2026-11-14. Episode data: data/episodes.json from the timeline mockup's data.js (SCQ-006 rule on this box's quotes_eod; matched Ken's printed count on 2026-11-14). Style: stage (skill anim-overdub, the lesson rules).",
+ "notes": "Owner 2026-12-03: 'use the word portfolio instead of book everywhere' (rule): 'day book' -> 'day portfolio' in the student text, no other change. | Owner 2026-11-21: 'i think this is a much longer course. let's cut it down to the module. 1) the ETF theoretical model as a signal. See edge-sysscq/devtimeartifacts/timeline-mockup for the idea that the etf model switching from cash to being invested or not is a good enough signal to decide on the regime, both for your long term investment as well as short term day trading. and this can be done all over the weekend. so build a course that demonstrates this, provides the rationale behind how this model is built etc. so people understand there is real logic, then show some periods of how the signals occurred. let's state that this is provided for peace of mind. and use this actual screen from his report.' Parent plan: weekend-edge-v2 rev 1 (parked). Picture on screen: @etf2-report-2026-11-14. Episode data: data/episodes.json from the timeline mockup's data.js (SCQ-006 rule on this box's quotes_eod; matched Ken's printed count on 2026-11-14). Style: stage (skill anim-overdub, the lesson rules).",
  "media_base": "https://storage.googleapis.com/courses.owlgrouptrading.com/_cutroom/etf2-signal-v2/",
  "sources": [
   {
@@ -114,7 +114,7 @@
     "kicker": "INTERNAL · THE STORY ARC · NOT FOR THE CUT",
     "title": "**One line**, read once a week",
     "subtitle": "What it says, why it is built that way, what it has said, how to use it on Sunday.",
-    "body": "The line | Ch 1 (s11–s15): ten regions × 10 %, over or under the four-month average\nThe logic | Ch 2 (s21–s27): strength, consistency, quality; the monthly rebalance\nThe record | Ch 3 (s31–s36): 22 years of Fridays from edge-sysscq; 2008, 2020, 2022, now\nThe weekend | Ch 4 (s41–s48): long book on or off, day book posture; peace of mind"
+    "body": "The line | Ch 1 (s11–s15): ten regions × 10 %, over or under the four-month average\nThe logic | Ch 2 (s21–s27): strength, consistency, quality; the monthly rebalance\nThe record | Ch 3 (s31–s36): 22 years of Fridays from edge-sysscq; 2008, 2020, 2022, now\nThe weekend | Ch 4 (s41–s48): long book on or off, day portfolio posture; peace of mind"
    },
    "status": "design card (owner, 2026-11-21): the Weekend Edge cut down to this one module; OFF before the build · 2026-11-22: OFF (owner: switch both off; it is a design card)"
   },
@@ -130,7 +130,7 @@
     "kicker": "The ETF2 Signal · about an hour",
     "title": "**Cash or invested**: one line, read once a week",
     "subtitle": "with Dr. Ken Long",
-    "body": "Ten regions. Ten percent each. The regime for your long book and your day book, decided on the weekend. Provided for peace of mind."
+    "body": "Ten regions. Ten percent each. The regime for your long book and your day portfolio, decided on the weekend. Provided for peace of mind."
    }
   },
   {
@@ -598,7 +598,7 @@
     "kicker": "Chapter 4",
     "title": "Using it on the weekend",
     "subtitle": "",
-    "body": "The line says how much of the long book is on. The day book trades either way, and the label on page one sets its posture."
+    "body": "The line says how much of the long book is on. The day portfolio trades either way, and the label on page one sets its posture."
    }
   },
   {
@@ -674,7 +674,7 @@
    "source": "c6i",
    "in": 6322.0,
    "out": 6690.0,
-   "animation_brief": "stage: the three books as bars (core 20, swing 40, day 40) at the left, the swing bar filling or emptying as he speaks; the page-one grid at the right with the day cells lit red then the two full-swing cells lit green; defn on his rule; the buy-and-hold claim glossed as his",
+   "animation_brief": "stage: the three portfolios as bars (core 20, swing 40, day 40) at the left, the swing bar filling or emptying as he speaks; the page-one grid at the right with the day cells lit red then the two full-swing cells lit green; defn on his rule; the buy-and-hold claim glossed as his",
    "status": "twin of s41: his audio, our picture, the owner's still top-right; '60 % exposed would defeat buy and hold' carried as his claim in the gloss",
    "pip": true,
    "transition": {
@@ -742,9 +742,9 @@
    "include": true,
    "label": "EXPLAINER: This week, and why it is for peace of mind (Ava, closing)",
    "voice": "ava",
-   "vo_script": "Here is the week of November 14th, 2026, on the page itself. Nine of the ten regions read Cash. One, IEV, the European 350, reads Buy. Ten percent per Buy: the theoretical exposure goes from zero to ten percent. The label at the top of the block, as printed, is Bullish Normal. That is the whole weekend read. One line, built from ten prices against ten four-month averages, and it tells you two things. How much of the long-term book the evidence permits you to have on. And what posture the day book takes into Monday: with the line this low, the long book is mostly cash, and the day book trades what the day gives, in either direction. It is not a forecast. It does not know what next week brings. It is a count of what has already happened, done the same way every Friday for twenty years, so that your Monday starts from a number and not from a feeling. That is what it is for. It is provided for peace of mind.",
+   "vo_script": "Here is the week of November 14th, 2026, on the page itself. Nine of the ten regions read Cash. One, IEV, the European 350, reads Buy. Ten percent per Buy: the theoretical exposure goes from zero to ten percent. The label at the top of the block, as printed, is Bullish Normal. That is the whole weekend read. One line, built from ten prices against ten four-month averages, and it tells you two things. How much of the long-term book the evidence permits you to have on. And what posture the day portfolio takes into Monday: with the line this low, the long book is mostly cash, and the day portfolio trades what the day gives, in either direction. It is not a forecast. It does not know what next week brings. It is a count of what has already happened, done the same way every Friday for twenty years, so that your Monday starts from a number and not from a feeling. That is what it is for. It is provided for peace of mind.",
    "est_duration": 58.9,
-   "animation_brief": "stage: the real 2026-11-14 picture (@etf2-report-2026-11-14) on screen, the regional rows ringed as she counts them, the exposure line ringed as she reads it, then the two uses in the right column (long book: how much is on; day book: posture) and the closing words 'provided for peace of mind'",
+   "animation_brief": "stage: the real 2026-11-14 picture (@etf2-report-2026-11-14) on screen, the regional rows ringed as she counts them, the exposure line ringed as she reads it, then the two uses in the right column (long book: how much is on; day portfolio: posture) and the closing words 'provided for peace of mind'",
    "status": "every number read off @etf2-report-2026-11-14 (nine Cash, IEV Buy, 0 % -> 10 %, 'Bullish Normal' as printed); the two uses and 'peace of mind' are the owner's framing (2026-11-21), spoken as framing; no forecast. 'twenty years' = the 2004-2026 weekly series edge-sysscq computed for data/episodes.json",
    "toc_title": "This week, and why it is for peace of mind"
   },
@@ -760,7 +760,7 @@
     "kicker": "",
     "title": "One line. Once a week. Peace of mind.",
     "subtitle": "owlgrouptrading.com",
-    "body": "Ten regions counted. The long book on or in cash. The day book's posture set. Read on Sunday, kept all week."
+    "body": "Ten regions counted. The long book on or in cash. The day portfolio's posture set. Read on Sunday, kept all week."
    }
   }
  ]
