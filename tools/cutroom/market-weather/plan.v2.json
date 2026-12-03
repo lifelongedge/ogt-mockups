@@ -1,14 +1,14 @@
 {
  "schema": "coursecraft-plan-v2",
  "course": "market-weather-v2",
- "revision": 3,
+ "revision": 4,
  "revised": "2026-12-02",
- "status": "DRAFT rev3 (2026-12-02): owner 'stick to what ken says instead of me': every rule in the voice is now Ken's, each tagged to its window; the owner's framings (the stricter swing rule, the core rule and its three options, 'the wind', 'tomorrow like today') removed; nothing built; outcome segment NOT COMPUTED and off",
- "title": "Market Weather: Three Portfolios, One Page",
+ "status": "DRAFT rev4 (2026-12-02): owner's two framings in: the opening presents 'a simple but powerful model for getting a sense of the climate for investing' for the active investor, Ken's active model = three portfolios on three time horizons; chapter 2 = the four components of the mosaic in the owner's order (nine-box, Risk Z, MACD season, ETF exposure model), a card each, 'together the reading of the climate'. Student text says 'readings' (student_text flags 'component'). Every rule spoken is still Ken's (rev 3). Nothing built; outcome segment NOT COMPUTED and off",
+ "title": "Market Weather: A Simple Model of the Investing Climate",
  "topic_class": "regime_lens: Ken Long's market mosaic (the nine-box classification, the MACD seasons, Risk Z) and the ETF2 theoretical exposure count, read together on one page (mosaic.app, the desk sheet MA-005 and the Signals tab MA-006), so an active investor knows the season, how much of the world is above trend, and how to posture a core, a swing and a day-trading portfolio",
  "store_sku": "market-weather",
  "audience": "the active investor with three books: a core (long-term) portfolio, a swing portfolio, a day-trading portfolio",
- "notes": "Owner 2026-12-02: 'stick to what ken says instead of me.' Rev 3 removes the owner's framings from the voice and the cards: the swing rule is Ken's table (every bull box and sideways quiet good, the two other sideways flat, every bear bad) plus his Risk Z seasons and his hedge move; the core book is his (always invested, BMR monthly, the ten-region count as risk manager), with no rule of ours; 'the wind' is gone (the count is 'the posture of global market risk', his words); the close is 'look one day ahead for the market tendencies' and 'solved half the problem'. 'Market Weather' stays as the title from his 'weather in the climate' (weekend report 42:55). Owner arc 2026-12-02: 'an active investor should have 3 portfolios split across 3 time horizons: a core portfolio mostly invested, a swing portfolio invested for short periods, a day trading portfolio purely for day trading. Dr. Long typically has 20% core, 40% swing, 40% day. The mosaic indicators give you the color, the season, the wind of the market; knowing that you can position yourself. Day trading is an all-weather system: be aware, change your stance. Swing: not in volatile markets; trade in normal / bull quiet markets. Core: invested during bull quiet, bull normal; anything else is up to you (emergency funds, leave it, go to cash). The system gives a sense for where the markets are, not where they are going; to the extent tomorrow is like today, you at least know what today is.' CORPUS CHECK: the 20/40/40 split is Ken's own (STA interview 59:34 'the way to get a smoother equity curve is to be about 20 percent long-term buy and hold 40 swing forty percent intraday'; cohort 6 1:45:35 'right now I am 20% core, 40% swing and 40% day'). 'All-weather' is his word for how his systems must be built (swing-trading-qa-2, 41 %, no file on this box) and 'something to do in every kind of market' (strategies 05-06, no file). The swing rule in the arc ('bull quiet / bull normal, not volatile') is STRICTER than Ken's measured table (strategies 25:17: every bull box good, sideways quiet good); s32 says so in the voice and states the course's rule as the course's. 'Tomorrow like today' is the owner's sentence; Ken's nearest is 'look one day ahead for the market tendencies' (strategies 20:33). Owner ask 2026-12-02 (as ogtcoursecraft): 'mosaic.app in edge-mobile blends concepts from Ken Long's market mosaic and the ETF theoretical asset allocation model to give signals… find sections in our corpus that explain these concepts in simple terms… a video aimed at the active investor on using these systems to be aware of the seasons in the market, the direction of the wind and to position their core vs swing vs day trade portfolios.' CORPUS: 'market mosaic' is Ken's phrase (strategies 29-37 at 31:54, weekend report at 42:35 and 52:22, daily report at 10:00); the nine-box and Risk Z are his; the four seasons are his (MACD and Risk Z read the same way); core / swing / day and hybrid are his (weekend report 43:19, 2022-10-01 swing patterns 26:56, cohort 6 1:46:35). 'THE DIRECTION OF THE WIND' IS THE OWNER'S FRAMING: no corpus passage says wind, headwind or tailwind about the market; Ken's nearest words are 'when you're looking at the weather in the climate you don't just look at one thing' (weekend report 42:55) and 'the trend is in your favor' (strategies 25:46). The explainers say 'the wind' as our word for the ETF2 count and say so. PICTURE: mosaic.app (edge-mobile apps/mosaic): the desk sheet (today's three words: nine-box, season, % invested, with held-for; the Risk Z dial; week tiles; month ribbons; two years) and the Signals tab (Bull 1/2, Bear 1/2 in cash terms; chart; calendar; after-the-event table). The app classifies nothing: edge-gyre's mosaic engine and edge-sysscq SCQ-013 do; this course quotes what the app shows and computes nothing new. REUSED VERIFIED WINDOWS: wr2 2599-2913, 2913-3155, 4872-4990 (etf2-signal-v2 s24/s11/s12, MAPPED-VERIFIED 2026-11-21); sta 2990-3023 (topical-macd-seasons s01). SPEAKER CHECK OWED: c6i 6391-6470 is a Q&A turn; the allocation answer reads as Ken's, confirm by ear before the build. Sibling courses: etf2-signal-v2 (the line in depth), topical-macd-seasons (the seasons in depth); this one is the one-page read across all of it.",
+ "notes": "Owner 2026-12-02 (rev 4): 'First, make it clear that we are presenting a simple but powerful model for getting a sense for the climate for investing for the active investor. Ken's active model has three portfolios with three time horizons. Second: the mosaic we present has 4 main components: 1) the 9 box market classification 2) the Risk Z 3) the macd season and 4) the ETF exposure model. These 4 together form our reading of the climate for investing.' Rev 4: the title, agenda and opening say so in those terms; chapter 2 is the four components in that order, each behind its own card (s20a..s20d), opened by Ken's 'market worth half' and 'weather in the climate'; the page explainer names the four. The MACD-season component uses the two windows on this box (sta 'winter until it isn't', mcm 'a bias, not a signal'); the definitional walk from Strategies 13-22 (topical-macd-seasons s04, 49:10-50:56) is not in this inbox and would need a source-grab. Every rule spoken is still Ken's. | Owner 2026-12-02: 'stick to what ken says instead of me.' Rev 3 removes the owner's framings from the voice and the cards: the swing rule is Ken's table (every bull box and sideways quiet good, the two other sideways flat, every bear bad) plus his Risk Z seasons and his hedge move; the core book is his (always invested, BMR monthly, the ten-region count as risk manager), with no rule of ours; 'the wind' is gone (the count is 'the posture of global market risk', his words); the close is 'look one day ahead for the market tendencies' and 'solved half the problem'. 'Market Weather' stays as the title from his 'weather in the climate' (weekend report 42:55). Owner arc 2026-12-02: 'an active investor should have 3 portfolios split across 3 time horizons: a core portfolio mostly invested, a swing portfolio invested for short periods, a day trading portfolio purely for day trading. Dr. Long typically has 20% core, 40% swing, 40% day. The mosaic indicators give you the color, the season, the wind of the market; knowing that you can position yourself. Day trading is an all-weather system: be aware, change your stance. Swing: not in volatile markets; trade in normal / bull quiet markets. Core: invested during bull quiet, bull normal; anything else is up to you (emergency funds, leave it, go to cash). The system gives a sense for where the markets are, not where they are going; to the extent tomorrow is like today, you at least know what today is.' CORPUS CHECK: the 20/40/40 split is Ken's own (STA interview 59:34 'the way to get a smoother equity curve is to be about 20 percent long-term buy and hold 40 swing forty percent intraday'; cohort 6 1:45:35 'right now I am 20% core, 40% swing and 40% day'). 'All-weather' is his word for how his systems must be built (swing-trading-qa-2, 41 %, no file on this box) and 'something to do in every kind of market' (strategies 05-06, no file). The swing rule in the arc ('bull quiet / bull normal, not volatile') is STRICTER than Ken's measured table (strategies 25:17: every bull box good, sideways quiet good); s32 says so in the voice and states the course's rule as the course's. 'Tomorrow like today' is the owner's sentence; Ken's nearest is 'look one day ahead for the market tendencies' (strategies 20:33). Owner ask 2026-12-02 (as ogtcoursecraft): 'mosaic.app in edge-mobile blends concepts from Ken Long's market mosaic and the ETF theoretical asset allocation model to give signals… find sections in our corpus that explain these concepts in simple terms… a video aimed at the active investor on using these systems to be aware of the seasons in the market, the direction of the wind and to position their core vs swing vs day trade portfolios.' CORPUS: 'market mosaic' is Ken's phrase (strategies 29-37 at 31:54, weekend report at 42:35 and 52:22, daily report at 10:00); the nine-box and Risk Z are his; the four seasons are his (MACD and Risk Z read the same way); core / swing / day and hybrid are his (weekend report 43:19, 2022-10-01 swing patterns 26:56, cohort 6 1:46:35). 'THE DIRECTION OF THE WIND' IS THE OWNER'S FRAMING: no corpus passage says wind, headwind or tailwind about the market; Ken's nearest words are 'when you're looking at the weather in the climate you don't just look at one thing' (weekend report 42:55) and 'the trend is in your favor' (strategies 25:46). The explainers say 'the wind' as our word for the ETF2 count and say so. PICTURE: mosaic.app (edge-mobile apps/mosaic): the desk sheet (today's three words: nine-box, season, % invested, with held-for; the Risk Z dial; week tiles; month ribbons; two years) and the Signals tab (Bull 1/2, Bear 1/2 in cash terms; chart; calendar; after-the-event table). The app classifies nothing: edge-gyre's mosaic engine and edge-sysscq SCQ-013 do; this course quotes what the app shows and computes nothing new. REUSED VERIFIED WINDOWS: wr2 2599-2913, 2913-3155, 4872-4990 (etf2-signal-v2 s24/s11/s12, MAPPED-VERIFIED 2026-11-21); sta 2990-3023 (topical-macd-seasons s01). SPEAKER CHECK OWED: c6i 6391-6470 is a Q&A turn; the allocation answer reads as Ken's, confirm by ear before the build. Sibling courses: etf2-signal-v2 (the line in depth), topical-macd-seasons (the seasons in depth); this one is the one-page read across all of it.",
  "media_base": "https://storage.googleapis.com/courses.owlgrouptrading.com/_cutroom/market-weather/",
  "voices": [
   {
@@ -111,9 +111,9 @@
    "layout": "title",
    "text": {
     "kicker": "Market Weather · about 30 minutes",
-    "title": "**Three portfolios, one page**",
+    "title": "**A simple model of the investing climate**",
     "subtitle": "with Dr. Ken Long",
-    "body": "Core, swing and day: three books on three time horizons. One page of Ken Long's market mosaic, so each book knows what kind of market it is in before the week starts."
+    "body": "For the active investor: a simple but powerful model for getting a sense of the climate for investing. Ken Long's active model runs three portfolios on three time horizons, core, swing and day, and reads the climate from four readings on one page."
    },
    "transition": {
     "type": "fade",
@@ -132,20 +132,20 @@
     "kicker": "In this course",
     "title": "Four parts, about 30 minutes",
     "subtitle": "",
-    "body": "Three portfolios | core, swing, day: three horizons, and how Ken splits his capital\nThe mosaic | the nine-box, the seasons, Risk Z and the ten-region count, on one page\nEach book and the page | what Ken says each book does with the classification\nOne day ahead | the classification looks one day ahead; it describes today, it does not forecast"
+    "body": "Three portfolios | Ken's active model: core, swing, day, on three time horizons, and how he splits his capital\nThe mosaic, four readings | the nine-box market classification, Risk Z, the MACD season, the ETF exposure model: together, the reading of the climate\nEach book and the page | what Ken says each book does with the classification\nOne day ahead | the classification looks one day ahead; it describes today, it does not forecast"
    }
   },
   {
    "id": "s03",
    "type": "explainer",
    "include": true,
-   "label": "EXPLAINER: three books, one page (Ava, opening)",
+   "label": "EXPLAINER: a simple model of the climate, three books, four components (Ava, opening)",
    "voice": "ava",
-   "vo_script": "An active investor runs three portfolios on three time horizons. A core book, mostly invested, adjusted about once a month. A swing book, in the market for days at a time. A day-trading book, flat every night. Ken Long runs his at twenty percent core, forty swing, forty day, and you will hear him say why. Before the week starts, each book asks the same question: what kind of market is this? Here is one page that answers it, from the readings Ken calls his market mosaic: the box the market closed in, the season, Risk Z, and how many of ten regions of the world are above their trend. In his words, the classification looks one day ahead for the market's tendencies. It describes the session that has closed. It does not forecast.",
-   "est_duration": 56,
-   "animation_brief": "three bands left (core · swing · day) with their horizons, 20 / 40 / 40 written in as she says it; the real desk sheet (mosaic.app) on the right, the nine-box word, the season word, the Risk Z dial and the count ringed as she names them; 'looks one day ahead' boxed in his words",
-   "status": "destination first (stage rule); 20/40/40 is Ken's (sta 59:36, c6i 1:45:35, heard in s11/s12); 'looks one day ahead for the market tendencies' is his (s21 20:33); no outcome. The Desk still is a student-chart candidate",
-   "toc_title": "Three books, one page"
+   "vo_script": "This course presents a simple but powerful model for getting a sense of the climate for investing, built for the active investor. Ken Long's active model has three portfolios on three time horizons. A core book, mostly invested, adjusted about once a month. A swing book, in the market for days at a time. A day-trading book, flat every night. Ken runs his at twenty percent core, forty swing, forty day, and you will hear him say why. Before the week starts, each book asks the same question: what kind of market is this? The answer comes from four readings Ken calls his market mosaic. One, the nine-box market classification: the box the market closed in. Two, Risk Z. Three, the MACD season. Four, the ETF exposure model: how many of ten regions of the world are above their trend. Together, those four form the reading of the climate for investing, on one page. In his words, the classification looks one day ahead for the market's tendencies. It describes the session that has closed. It does not forecast.",
+   "est_duration": 68,
+   "animation_brief": "the model named first ('a simple model of the climate for investing'); three bands left (core · swing · day) with their horizons, 20 / 40 / 40 written in as she says it; the real desk sheet (mosaic.app) on the right, the four readings ringed and numbered 1-4 as she names them (nine-box word, Risk Z dial, season word, the count); 'looks one day ahead' boxed in his words",
+   "status": "destination first (stage rule); the model and the four components named in the owner's terms (2026-12-02); 20/40/40 is Ken's (sta 59:36, c6i 1:45:35, heard in s11/s12); 'looks one day ahead for the market tendencies' is his (s21 20:33); no outcome. The Desk still is a student-chart candidate",
+   "toc_title": "A simple model: three books, four readings"
   },
   {
    "id": "s10",
@@ -159,7 +159,7 @@
     "kicker": "Chapter 1",
     "title": "**Three portfolios**",
     "subtitle": "",
-    "body": "Core, swing, day. Three time horizons, three jobs, and Ken's own split: 20 percent core, 40 swing, 40 day."
+    "body": "Ken's active model: three portfolios on three time horizons. Core, swing, day. Three jobs, and his own split: 20 percent core, 40 swing, 40 day."
    }
   },
   {
@@ -263,8 +263,52 @@
     "kicker": "Chapter 2",
     "title": "**The mosaic**",
     "subtitle": "",
-    "body": "No single reading tells you the market. Ken reads several beside each other: the nine-box, the MACD and Risk Z seasons, the ten-region count. Together, in his words, a mosaic approach."
+    "body": "Four readings, side by side: 1 the nine-box market classification · 2 Risk Z · 3 the MACD season · 4 the ETF exposure model. Together they form the reading of the climate for investing. In Ken's words, a mosaic approach."
    }
+  },
+  {
+   "id": "s23",
+   "type": "cut",
+   "include": true,
+   "label": "The mosaic approach: the market is worth half of all the returns",
+   "source": "s2937",
+   "in": 1897.0,
+   "out": 1965.0,
+   "status": "MAPPED-VERIFIED (VTT read 2026-12-02): 'the risk z gives us a very adaptive and sensitive assessment of market conditions' 31:41; 'taken together what you get is a mosaic approach and that's the first thing that i look at every day' 31:51; 'the market is worth 50 percent of all the returns' 32:03; 'the sector contributes about 25 percent and then the company is only worth about 25 of its own' 32:20; 'if you can get the market classification you've solved half the problem' 32:37; out 32:45 ('for all' trails; trim in the cutroom)",
+   "quote_anchor": "if you can get the market classification you've solved half the problem",
+   "toc_title": "Why the market comes first: half of every return",
+   "transition": {
+    "type": "dip",
+    "dur": 0.6
+   }
+  },
+  {
+   "id": "s24",
+   "type": "cut",
+   "include": true,
+   "label": "The weather in the climate: you don't just look at one thing",
+   "source": "wr2",
+   "in": 2553.0,
+   "out": 2585.0,
+   "status": "MAPPED-VERIFIED (VTT read 2026-12-02): 'so what we have is a market Mosaic here we have Market classification we have trade location we have further statistics here we have the Risk Index' 42:33; 'all of these things together are to give you some insights into that Magical Mystery Beast that is the S&P' 42:46; 'when you're looking at the weather in the climate you don't just look at one thing you actually have to get a little bit of subtlety and understand all of the things that can be pushing markets' 42:55; out 43:05 (his sentence runs on; the cutroom trims the tail)",
+   "quote_anchor": "when you're looking at the weather in the climate you don't just look at one thing",
+   "toc_title": "The weather in the climate: you don't just look at one thing"
+  },
+  {
+   "id": "s20a",
+   "type": "slide",
+   "include": true,
+   "label": "Component card 1 of 4: The nine-box market classification",
+   "slide_id": "c1",
+   "duration": 5,
+   "layout": "chapter",
+   "text": {
+    "kicker": "The mosaic · 1 of 4",
+    "title": "**The nine-box market classification**",
+    "subtitle": "",
+    "body": "Bull, sideways or bear, by the 200-day average and a two percent band. Quiet, normal or volatile. Nine boxes; one of them is where the market closed."
+   },
+   "status": "card text in Ken's terms (s21/s22)"
   },
   {
    "id": "s21",
@@ -325,32 +369,65 @@
    }
   },
   {
-   "id": "s23",
-   "type": "cut",
+   "id": "s20b",
+   "type": "slide",
    "include": true,
-   "label": "The mosaic approach: the market is worth half of all the returns",
-   "source": "s2937",
-   "in": 1897.0,
-   "out": 1965.0,
-   "status": "MAPPED-VERIFIED (VTT read 2026-12-02): 'the risk z gives us a very adaptive and sensitive assessment of market conditions' 31:41; 'taken together what you get is a mosaic approach and that's the first thing that i look at every day' 31:51; 'the market is worth 50 percent of all the returns' 32:03; 'the sector contributes about 25 percent and then the company is only worth about 25 of its own' 32:20; 'if you can get the market classification you've solved half the problem' 32:37; out 32:45 ('for all' trails; trim in the cutroom)",
-   "quote_anchor": "if you can get the market classification you've solved half the problem",
-   "toc_title": "Why the market comes first: half of every return",
+   "label": "Component card 2 of 4: Risk Z",
+   "slide_id": "c2",
+   "duration": 5,
+   "layout": "chapter",
+   "text": {
+    "kicker": "The mosaic · 2 of 4",
+    "title": "**Risk Z**",
+    "subtitle": "",
+    "body": "Short-term fear against long-term fear, from the VIX. Below zero, risk is off. Past minus one, Ken says, be ready for sharp reversals either way."
+   },
+   "status": "the Risk Z sentence is his (s27 41:14)"
+  },
+  {
+   "id": "s27",
+   "type": "cut",
+   "include": false,
+   "label": "Risk Z read as seasons: swing in spring and summer, careful in fall, intraday in winter",
+   "source": "wr2",
+   "in": 2470.0,
+   "out": 2550.0,
+   "status": "MAPPED-VERIFIED (VTT read 2026-12-02): 'any time it gets past one or minus one you have abnormal conditions and you got to be ready for sharp reversals in either direction' 41:14; 'you can start swing trading in the spring all the way through the summer be careful in the fall and then exploit the winter for short term intraday trading' 41:23; 'we read it exactly the same way that we do the macd histogram' 41:54; 'winter bad a reversal into the spring is tentatively good summer is best fall is cautionary' 42:00; 'if you go winter spring and then it goes right back into winter… that's really bad for stocks and that's a great signal on the short side' 42:16; out 42:30 before 'Checker hold'",
+   "quote_anchor": "start swing trading in the spring all the way through the summer be careful in the fall and then exploit the winter for short term intraday trading",
+   "toc_title": "Risk Z read as seasons: when to swing, when to stay intraday"
+  },
+  {
+   "id": "s27a",
+   "type": "overdub",
+   "include": true,
+   "label": "ALT animated: Risk Z read as seasons: swing in spring and summer, careful in fall, intraday in winter",
+   "source": "wr2",
+   "in": 2470.0,
+   "out": 2550.0,
+   "animation_brief": "stage: head 'What does Risk Z tell the swing book?'; the Risk Z line with zero and the ±1 marks; the four seasons shaded along it in the canonical hues (spring yellow, summer green, fall blue, winter red); his posture rule boxed as four rows: spring swing · summer swing · fall careful · winter intraday; the failed spring (winter, spring, winter) drawn as a dip that fails, flagged 'short side'",
+   "status": "twin of s27: his audio, our picture on the stage, his still top-right; the owner picks one of the pair",
+   "pip": true,
+   "toc_title": "Risk Z read as seasons: when to swing, when to stay intraday",
    "transition": {
     "type": "dip",
     "dur": 0.6
    }
   },
   {
-   "id": "s24",
-   "type": "cut",
+   "id": "s20c",
+   "type": "slide",
    "include": true,
-   "label": "The weather in the climate: you don't just look at one thing",
-   "source": "wr2",
-   "in": 2553.0,
-   "out": 2585.0,
-   "status": "MAPPED-VERIFIED (VTT read 2026-12-02): 'so what we have is a market Mosaic here we have Market classification we have trade location we have further statistics here we have the Risk Index' 42:33; 'all of these things together are to give you some insights into that Magical Mystery Beast that is the S&P' 42:46; 'when you're looking at the weather in the climate you don't just look at one thing you actually have to get a little bit of subtlety and understand all of the things that can be pushing markets' 42:55; out 43:05 (his sentence runs on; the cutroom trims the tail)",
-   "quote_anchor": "when you're looking at the weather in the climate you don't just look at one thing",
-   "toc_title": "The weather in the climate: you don't just look at one thing"
+   "label": "Component card 3 of 4: The MACD season",
+   "slide_id": "c3",
+   "duration": 5,
+   "layout": "chapter",
+   "text": {
+    "kicker": "The mosaic · 3 of 4",
+    "title": "**The MACD season**",
+    "subtitle": "",
+    "body": "Winter, spring, summer, fall, read from the MACD against its zero line. A bias, not a signal: the entry still has to be framed."
+   },
+   "status": "his words (sta 49:50 'winter until it isn't'; mcm 59:30 'not a signal to enter'); the definitional walk (Strategies 13-22, 49:10) is not on this box"
   },
   {
    "id": "s25",
@@ -389,7 +466,7 @@
    "in": 3439.8,
    "out": 3582.0,
    "animation_brief": "stage: head 'Is a season a signal?'; price on top, MACD with its zero line below; the line sinking red for winter, turning for spring with a seed dropped on 'spring planting', green above zero for summer, rolling over for fall; 'not a signal to enter' boxed in his words at the end; Ken top-right",
-   "status": "twin of s22: his audio, our picture on the stage, his still top-right; the owner picks one of the pair",
+   "status": "twin of s26: his audio, our picture on the stage, his still top-right; the owner picks one of the pair",
    "pip": true,
    "toc_title": "A bias, not a signal: winter, spring planting, summer",
    "transition": {
@@ -398,33 +475,20 @@
    }
   },
   {
-   "id": "s27",
-   "type": "cut",
-   "include": false,
-   "label": "Risk Z read as seasons: swing in spring and summer, careful in fall, intraday in winter",
-   "source": "wr2",
-   "in": 2470.0,
-   "out": 2550.0,
-   "status": "MAPPED-VERIFIED (VTT read 2026-12-02): 'any time it gets past one or minus one you have abnormal conditions and you got to be ready for sharp reversals in either direction' 41:14; 'you can start swing trading in the spring all the way through the summer be careful in the fall and then exploit the winter for short term intraday trading' 41:23; 'we read it exactly the same way that we do the macd histogram' 41:54; 'winter bad a reversal into the spring is tentatively good summer is best fall is cautionary' 42:00; 'if you go winter spring and then it goes right back into winter… that's really bad for stocks and that's a great signal on the short side' 42:16; out 42:30 before 'Checker hold'",
-   "quote_anchor": "start swing trading in the spring all the way through the summer be careful in the fall and then exploit the winter for short term intraday trading",
-   "toc_title": "Risk Z read as seasons: when to swing, when to stay intraday"
-  },
-  {
-   "id": "s27a",
-   "type": "overdub",
+   "id": "s20d",
+   "type": "slide",
    "include": true,
-   "label": "ALT animated: Risk Z read as seasons: swing in spring and summer, careful in fall, intraday in winter",
-   "source": "wr2",
-   "in": 2470.0,
-   "out": 2550.0,
-   "animation_brief": "stage: head 'What does Risk Z tell the swing book?'; the Risk Z line with zero and the ±1 marks; the four seasons shaded along it in the canonical hues (spring yellow, summer green, fall blue, winter red); his posture rule boxed as four rows: spring swing · summer swing · fall careful · winter intraday; the failed spring (winter, spring, winter) drawn as a dip that fails, flagged 'short side'",
-   "status": "twin of s23: his audio, our picture on the stage, his still top-right; the owner picks one of the pair",
-   "pip": true,
-   "toc_title": "Risk Z read as seasons: when to swing, when to stay intraday",
-   "transition": {
-    "type": "dip",
-    "dur": 0.6
-   }
+   "label": "Component card 4 of 4: The ETF exposure model",
+   "slide_id": "c4",
+   "duration": 5,
+   "layout": "chapter",
+   "text": {
+    "kicker": "The mosaic · 4 of 4",
+    "title": "**The ETF exposure model**",
+    "subtitle": "",
+    "body": "Ten regions of the world, ten percent each: how many closed the week above their four-month average. Ken calls it the posture of global market risk."
+   },
+   "status": "his words (s28 48:33 ten indexes, four-month average; s29 52:09 'posture of global market risk'); the owner's name for the component is 'the ETF exposure model'"
   },
   {
    "id": "s28",
@@ -504,13 +568,13 @@
    "id": "s2x",
    "type": "explainer",
    "include": true,
-   "label": "EXPLAINER: the page: colour, season, wind, and the dial (Ava)",
+   "label": "EXPLAINER: the page: four components, one reading (Ava)",
    "voice": "ava",
-   "vo_script": "Put it on one page. The first word is the box the market closed in: bull, sideways or bear, joined to quiet, normal or volatile, with how many sessions it has held and whether it changed at the last close. The season is one word, in the colours Ken uses everywhere: spring yellow, summer green, fall blue, winter red. The count is how many of the ten regions closed the week above their trend, ten percent each; Ken calls it the posture of global market risk, and the Signals tab shows it as four moves in cash terms, two as cash is deployed, two as cash is raised. The dial is Risk Z: negative means short-term fear is above long-term fear, risk off; past minus one, Ken says, be ready for sharp reversals in either direction. Everything on this page describes a week that has closed. The page classifies nothing itself: it shows what the engine computed from the S and P and the VIX, and what the count found on Friday.",
-   "est_duration": 66,
-   "animation_brief": "the Desk tab zoomed on today's row: nine-box word, season word, count word, Risk Z dial, each ringed; the month and two-year ribbons below; the Signals tab's four moves as a strip",
-   "status": "page description (MA-005, MA-006); 'posture of global market risk' is Ken's (s29 52:09); the Risk Z sentence is his (s27 41:14); the Signals still is a student-chart candidate",
-   "toc_title": "The page: the box, the season, the count, and the dial"
+   "vo_script": "Put the four readings on one page. One, the nine-box market classification: the box the market closed in, bull, sideways or bear, joined to quiet, normal or volatile, with how many sessions it has held and whether it changed at the last close. Two, Risk Z, the dial: negative means short-term fear is above long-term fear, risk off; past minus one, Ken says, be ready for sharp reversals in either direction. Three, the MACD season, one word, in the colours Ken uses everywhere: spring yellow, summer green, fall blue, winter red. Four, the ETF exposure model: how many of the ten regions closed the week above their trend, ten percent each; Ken calls it the posture of global market risk, and the Signals tab shows it as four moves in cash terms, two as cash is deployed, two as cash is raised. Together the four readings are the reading of the climate for investing. Everything on this page describes a week that has closed. The page classifies nothing itself: it shows what the engine computed from the S and P and the VIX, and what the count found on Friday.",
+   "est_duration": 70,
+   "animation_brief": "the Desk tab zoomed on today's row: the four readings ringed and numbered 1-4 in the order she names them (nine-box word, Risk Z dial, season word, count word); the month and two-year ribbons below; the Signals tab's four moves as a strip; 'the reading of the climate' as the closing line",
+   "status": "page description (MA-005, MA-006) in the owner's four-component order; 'posture of global market risk' is Ken's (s29 52:09); the Risk Z sentence is his (s27 41:14); the season word is the MACD season (mosaic index.html SEASON_NAME, macd_season column); the Signals still is a student-chart candidate",
+   "toc_title": "The page: four readings, one reading of the climate"
   },
   {
    "id": "s30",
