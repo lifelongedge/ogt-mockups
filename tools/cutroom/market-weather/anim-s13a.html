@@ -89,7 +89,7 @@ function recall(t,t0,x,y,w,h,label,inner,o={}){const a=op(t,t0,.5)*(o.until&&t>o
   return rect(x,y,w,h,{r:8,s:MUT,sw:1.5,f:'rgba(255,255,255,.03)',o:a,dash:'4 4'})+txt(x+12,y+20,label,{sz:14,c:MUT,o:a})+`<g opacity="${a}" transform="translate(${x} ${y+28}) scale(${o.sc||.5})">${inner}</g>`;}
 function list(t,t0,step,items,x,y,o={}){let out='';items.forEach((s,i)=>{const o1=op(t,t0+i*step,0.4);if(o1>0)out+=txt(x,y+i*(o.lh||34),s,{sz:o.sz||22,c:o.c||FG,o:o1,w:o.w||400});});return out;}
 
-const BEATS = [[3.5, "The relationship between <em>swing trading and day trading</em>, with that little hybrid factor", "his 2022-10-01 swing patterns session"], [16.6, "You can see exactly the same relationship between swing trading and <em>core trading</em>", ""], [22.0, "<em>Daily charts</em> for your swing, <em>weekly charts</em> for the core", ""], [30.8, "A really good swing trade that lasts <em>more than 10 days</em>", ""], [35.2, "move it over into your <em>core portfolio holding</em>, pick up the core's stop management, let it grow", ""], [49.4, "Your core system looks at <em>relative strength leaders</em> to hold for 2, 4 or 8 weeks", ""], [60.8, "You recognise a <em>standard swing trade pattern</em> on a core position: you can just add to it", ""], [72.5, "<em>Hybrid trading</em> between the core and the swing, the same way you did day and swing", "put all three together: hybrid trading across the three"]];
+const BEATS = [[3.5, "The relationship between <em>swing trading and day trading</em>, with that little hybrid factor", "his 2022-10-01 swing patterns session"], [16.6, "You can see exactly the same relationship between swing trading and <em>core trading</em>", ""], [22.0, "<em>Daily charts</em> for your swing, <em>weekly charts</em> for the core", ""], [30.8, "A really good swing trade that lasts <em>more than 10 days</em>", ""], [35.2, "move it over into your <em>core portfolio holding</em>, pick up the core's stop management, let it grow", ""], [49.4, "Your core system looks at <em>relative strength leaders</em> to hold for 2, 4 or 8 weeks", ""], [60.8, "You recognize a <em>standard swing trade pattern</em> on a core position: you can just add to it", ""], [72.5, "<em>Hybrid trading</em> between the core and the swing, the same way you did day and swing", "put all three together: hybrid trading across the three"]];
 // WARP (optional): [[t_voice, t_authored], …] knots from the voice-over's words; the scene was authored on an estimate
 const WARP = null;
 const warpT = t => { if (!WARP) return t; for (let i = 1; i < WARP.length; i++) if (t <= WARP[i][0]) {
@@ -134,14 +134,14 @@ function noise(x,y,w,h,seed,k,c,o){const r=rng(seed);let d='';for(let i=0;i<k;i+
 function tag(x,y,s,c,o,a){const w=s.length*8.8+16;const x0=a==='end'?x-w:x;return rect(x0,y-13,w,24,{f:'rgba(5,7,11,.9)',s:c,sw:1,r:5,o})+txt(x0+w/2,y+5,s,{a:'middle',c:'#fff',sz:14,o,w:600});}
 
 const GDEF='<defs><filter id="g" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
-// one colour per quantity, the whole course: the three portfolios, and the four seasons in the platform canon
+// one color per quantity, the whole course: the three portfolios, and the four seasons in the platform canon
 const CORE=BLUE, SWING=ACC, DAY=OK, KEY=ACC, RISK=DN, SAFE=OK, FLAT='#9aa7b0';
 const SP='#d29922', SU='#3fb950', FA='#58a6ff', WI='#f85149';
 const RX=790;
 const fa=(c,a)=>c+Math.round(clamp(a,0,1)*255).toString(16).padStart(2,'0');
 // a right-column line that lands on beat k (o.until: fades out on that beat)
 function rc(t,k,y,s,o={}){ if(!after(t,k)) return ''; const a=op(t,T(k)+(o.d||0),.5)*(o.until!=null?1-op(t,T(o.until)-.4,.4):1); return txt(o.x||RX,y,s,{sz:o.sz||19,c:o.c||FG,o:a,w:o.w||400,a:o.a||'start',cls:o.cls||''}); }
-// a label on the figure: dark pill, coloured border
+// a label on the figure: dark pill, colored border
 function tag(x,y,s,c,o,a){const w=s.length*9.4+18;const x0=a==='end'?x-w:a==='middle'?x-w/2:x;return rect(x0,y-14,w,26,{f:'rgba(0,0,0,.85)',s:c,sw:1.2,r:6,o})+txt(x0+w/2,y+5,s,{a:'middle',c:'#fff',sz:15,o,w:600});}
 const ring=(x,y,r,c,o)=>glow(circ(x,y,r,{f:'none',s:c,sw:3,o}));
 function chip(x,y,s,o={}){const sz=o.sz||18;const w=o.w||Math.max(60,s.length*sz*.62+28);return rect(x,y,w,o.h||36,{f:o.f||fa(o.s||KEY,.10),s:o.s||KEY,sw:1.5,r:18,o:o.o})+txt(x+w/2,y+(o.h||36)/2+6,s,{a:'middle',c:o.c||FG,sz,o:o.o,w:500});}

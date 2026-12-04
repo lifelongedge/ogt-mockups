@@ -89,7 +89,7 @@ function recall(t,t0,x,y,w,h,label,inner,o={}){const a=op(t,t0,.5)*(o.until&&t>o
   return rect(x,y,w,h,{r:8,s:MUT,sw:1.5,f:'rgba(255,255,255,.03)',o:a,dash:'4 4'})+txt(x+12,y+20,label,{sz:14,c:MUT,o:a})+`<g opacity="${a}" transform="translate(${x} ${y+28}) scale(${o.sc||.5})">${inner}</g>`;}
 function list(t,t0,step,items,x,y,o={}){let out='';items.forEach((s,i)=>{const o1=op(t,t0+i*step,0.4);if(o1>0)out+=txt(x,y+i*(o.lh||34),s,{sz:o.sz||22,c:o.c||FG,o:o1,w:o.w||400});});return out;}
 
-const BEATS = [[0.2, "You've shifted from more core and more swing to more intraday. <em>What favours more intraday?</em>", "A student's question."], [15.7, "Right now I am <em>20 percent core, 40 swing, 40 day</em>", ""], [25.0, "The 20 percent core is <em>always invested</em>, no matter what, using the BMR", ""], [35.5, "The swing is at 40 percent exposure <em>if and only if</em> every symbol in there has justified its position", ""], [49.3, "40 percent allocated, but I <em>may not have 40 percent employed</em>", ""], [59.6, "If I got nervous I might have <em>half of it employed</em> in swing trades", ""], [65.7, "and take the other half of the swing money and <em>move it into the day trading</em> as a hedge", ""], [79.1, "The low: I've never really gone below <em>10 of the 20</em> in the core", ""], [94.1, "Swing I've gone as low as <em>perfectly flat</em>: zero committed, either direction", ""], [102.1, "My <em>rule of thumb</em>: if I have money in the swing portfolio, I am always day trading", ""], [119.1, "Which market classification favours intraday? <em>Any volatile</em>", ""], [123.4, "and <em>any quiet</em>", ""], [132.5, "Only <em>one sixth</em> of the time is it quiet, and one sixth volatile", ""], [143.5, "Bear quiet <em>does not stay bear quiet</em> very long", "the bear comes back for a second helping, or there is a steady recovery"]];
+const BEATS = [[0.2, "You've shifted from more core and more swing to more intraday. <em>What favors more intraday?</em>", "A student's question."], [15.7, "Right now I am <em>20 percent core, 40 swing, 40 day</em>", ""], [25.0, "The 20 percent core is <em>always invested</em>, no matter what, using the BMR", ""], [35.5, "The swing is at 40 percent exposure <em>if and only if</em> every symbol in there has justified its position", ""], [49.3, "40 percent allocated, but I <em>may not have 40 percent employed</em>", ""], [59.6, "If I got nervous I might have <em>half of it employed</em> in swing trades", ""], [65.7, "and take the other half of the swing money and <em>move it into the day trading</em> as a hedge", ""], [79.1, "The low: I've never really gone below <em>10 of the 20</em> in the core", ""], [94.1, "Swing I've gone as low as <em>perfectly flat</em>: zero committed, either direction", ""], [102.1, "My <em>rule of thumb</em>: if I have money in the swing portfolio, I am always day trading", ""], [119.1, "Which market classification favors intraday? <em>Any volatile</em>", ""], [123.4, "and <em>any quiet</em>", ""], [132.5, "Only <em>one sixth</em> of the time is it quiet, and one sixth volatile", ""], [143.5, "Bear quiet <em>does not stay bear quiet</em> very long", "the bear comes back for a second helping, or there is a steady recovery"]];
 // WARP (optional): [[t_voice, t_authored], …] knots from the voice-over's words; the scene was authored on an estimate
 const WARP = null;
 const warpT = t => { if (!WARP) return t; for (let i = 1; i < WARP.length; i++) if (t <= WARP[i][0]) {
@@ -134,14 +134,14 @@ function noise(x,y,w,h,seed,k,c,o){const r=rng(seed);let d='';for(let i=0;i<k;i+
 function tag(x,y,s,c,o,a){const w=s.length*8.8+16;const x0=a==='end'?x-w:x;return rect(x0,y-13,w,24,{f:'rgba(5,7,11,.9)',s:c,sw:1,r:5,o})+txt(x0+w/2,y+5,s,{a:'middle',c:'#fff',sz:14,o,w:600});}
 
 const GDEF='<defs><filter id="g" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
-// one colour per quantity, the whole course: the three portfolios, and the four seasons in the platform canon
+// one color per quantity, the whole course: the three portfolios, and the four seasons in the platform canon
 const CORE=BLUE, SWING=ACC, DAY=OK, KEY=ACC, RISK=DN, SAFE=OK, FLAT='#9aa7b0';
 const SP='#d29922', SU='#3fb950', FA='#58a6ff', WI='#f85149';
 const RX=790;
 const fa=(c,a)=>c+Math.round(clamp(a,0,1)*255).toString(16).padStart(2,'0');
 // a right-column line that lands on beat k (o.until: fades out on that beat)
 function rc(t,k,y,s,o={}){ if(!after(t,k)) return ''; const a=op(t,T(k)+(o.d||0),.5)*(o.until!=null?1-op(t,T(o.until)-.4,.4):1); return txt(o.x||RX,y,s,{sz:o.sz||19,c:o.c||FG,o:a,w:o.w||400,a:o.a||'start',cls:o.cls||''}); }
-// a label on the figure: dark pill, coloured border
+// a label on the figure: dark pill, colored border
 function tag(x,y,s,c,o,a){const w=s.length*9.4+18;const x0=a==='end'?x-w:a==='middle'?x-w/2:x;return rect(x0,y-14,w,26,{f:'rgba(0,0,0,.85)',s:c,sw:1.2,r:6,o})+txt(x0+w/2,y+5,s,{a:'middle',c:'#fff',sz:15,o,w:600});}
 const ring=(x,y,r,c,o)=>glow(circ(x,y,r,{f:'none',s:c,sw:3,o}));
 function chip(x,y,s,o={}){const sz=o.sz||18;const w=o.w||Math.max(60,s.length*sz*.62+28);return rect(x,y,w,o.h||36,{f:o.f||fa(o.s||KEY,.10),s:o.s||KEY,sw:1.5,r:18,o:o.o})+txt(x+w/2,y+(o.h||36)/2+6,s,{a:'middle',c:o.c||FG,sz,o:o.o,w:500});}
@@ -182,7 +182,7 @@ function draw(t){
   // the nine-box, small, with the columns he names
   if (after(t,10)){ const a=op(t,T(10),.5); const fill={}; for(let r=0;r<3;r++){ fill[r+',2']=DAY; if(after(t,11)) fill[r+',0']=DAY; }
     s += grid9(150,330,56,{o:a,fill,bare:true}); ['bull','sideways','bear'].forEach((n,r)=>s+=txt(140,330+r*56+34,n,{a:'end',sz:15,c:MUT,o:a})); }
-  s += rc(t,10,300,'what favours intraday',{c:MUT,sz:17}); s += rc(t,10,328,'any volatile',{c:DAY,sz:20,w:600}); s += rc(t,11,356,'any quiet',{c:DAY,sz:20,w:600});
+  s += rc(t,10,300,'what favors intraday',{c:MUT,sz:17}); s += rc(t,10,328,'any volatile',{c:DAY,sz:20,w:600}); s += rc(t,11,356,'any quiet',{c:DAY,sz:20,w:600});
   s += rc(t,12,392,'quiet: one sixth of the time',{c:MUT,sz:17}); s += rc(t,12,416,'volatile: one sixth of the time',{c:MUT,sz:17,d:.5});
   if (after(t,13)){ const a=op(t,T(13),.5); const bl=.6+.4*Math.sin(t*4); s += rect(150,330+112,56,56,{f:fa(RISK,.35*bl),s:RISK,sw:2.5,r:3,o:a}); s += aside(t,T(13),RX,470,'bear quiet does not stay bear quiet',{sz:23}); }
   s += focus(t,[[T(1),X+W*.5,Y+H/2],[T(2),X+W*.1,Y+H/2],[T(3),xs+ws/2,Y+H-11],[T(5),xs+ws*.3,Y+H-11],[T(6),xd+wd*.4,Y+H+4],[T(7),X+W*.1,Y+H+66],[T(8),xs+ws/2,Y+H+66],[T(9),RX+150,210],[T(10),150+140,330+84],[T(11),150+28,330+84],[T(13),150+28,330+140]]);
