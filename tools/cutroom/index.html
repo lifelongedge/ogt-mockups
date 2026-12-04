@@ -193,7 +193,7 @@
   body.portrait video, body.portrait .vstack.solo, body.portrait .trstage, body.portrait .slideview { aspect-ratio:9/16; max-height:72vh; }
   body.portrait .vstack { width:auto; max-width:calc(72vh * 9 / 16); margin:0 auto; }
   body.portrait .animlayer { width:1080px; height:1920px; }
-  body.portrait .piplayer { width:1080px; height:608px; border:0; border-radius:0; }
+  body.portrait .piplayer { width:720px; height:405px; border:0; border-radius:0; }
   .vstack.solo .animlayer { display:block; }
   .prompter { font-size:1.08rem; line-height:1.65; max-height:34vh; overflow-y:auto; border:1px solid var(--border); border-radius:6px; padding:.75rem .95rem; background:var(--card); color:var(--fg); }
   .prompter u { text-decoration:none; border-bottom:2px solid var(--amber-dim); }
@@ -288,7 +288,7 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const BUILD = 'cutroom-36';
+const BUILD = 'cutroom-37';
 console.log('[cutroom] build', BUILD);
 window.__edgeBuild = BUILD;
 
@@ -649,7 +649,7 @@ function applyFrame() {
   const portrait = plan && plan.frame === 'portrait';
   document.body.classList.toggle('portrait', !!portrait);
   FRAME = portrait ? { w: 1080, h: 1920 } : { w: 1280, h: 720 };
-  PIP = portrait ? { x: 0, y: 0, w: 1080, h: 608 } : { x: 950, y: 22, w: 300, h: 169 };
+  PIP = portrait ? { x: 180, y: 100, w: 720, h: 405 } : { x: 950, y: 22, w: 300, h: 169 };   // cutroom-37: a window, not the full width
 }
 function pipCrop(s) {
   if (!s.pip) return null;

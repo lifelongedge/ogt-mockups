@@ -5,15 +5,15 @@
 <title>s01a · his split: 90 core in the 80s, 50/40/10, then 20 core, 40 swing, 40 intraday; heat off the engine</title>
 <style>
   /* the YouTube Short (owner 2026-12-03): the stage turned portrait, 1080x1920. Ken's tile fills the top (a 16:9 crop
-     or his still, 1080x608), his caption under it at 46 px, the same 1160x530 scene scaled to the width, the gloss
+     or his still, a 720x405 window in the 608 px band), his caption under it at 46 px, the same 1160x530 scene scaled to the width, the gloss
      under the scene, the course and the address on one line above the bottom third that the Shorts UI covers. */
   :root { --bg:#000; --fg:#f2f5f7; --muted:#9aa7b0; --border:rgba(255,255,255,0.12); --accent:#F2D06B;
           --ok:#4ade80; --dn:#f87171; --card:#000; --blue:#7baad4; }
   html, body { margin:0; background:var(--bg); overflow:hidden; }
   #stage { position:relative; width:1080px; height:1920px; background:var(--bg); color:var(--fg);
            font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif; overflow:hidden; }
-  #pip { position:absolute; left:0; top:0; width:1080px; height:608px; border:0; display:none; color:var(--muted);
-         font-size:20px; text-align:center; line-height:608px; z-index:3; background:#000; }
+  #pip { position:absolute; left:180px; top:100px; width:720px; height:405px; border:0; display:none; color:var(--muted);
+         font-size:20px; text-align:center; line-height:405px; z-index:3; background:#000; }   /* a window, not the full width (owner 2026-12-03: 'zoom him out') */
   .pip #pip { display:block; }
   #cap { position:absolute; left:48px; right:48px; top:640px; font-size:46px; font-weight:600; letter-spacing:-.01em; line-height:1.15; z-index:3; }
   #cap em { font-style:normal; color:var(--accent); }
@@ -43,7 +43,7 @@
   <div id="fade"></div>
 </div>
 <script>
-const BUILD = 's01a-1';
+const BUILD = 's01a-2';
 console.log('[s01a] build', BUILD);
 // Overdub twin of s01: Ken's audio sta 3502.4→3546.6; t is seconds after the in-point.
 // Beat times read from the VTT cues on 2026-12-03 (tools/cutroom/market-weather-v2-short/transcript-sta.json).
