@@ -1,0 +1,277 @@
+{
+  "schema": "coursecraft-plan-v2",
+  "course": "market-weather-v2-sales",
+  "cutroom": "market-weather-v2-sales",
+  "revision": 1,
+  "revised": "2026-12-03",
+  "status": "DRAFT rev1: a sales clip of market-weather-v2, ~120 s; the owner edits it in the cutroom",
+  "title": "Market Weather: sales clip",
+  "topic_class": "sales clip",
+  "store_sku": "market-weather",
+  "replaces": null,
+  "notes": "Owner 2026-12-03: 'create the sales page 2 min video.' Six bites, every edge on a full sentence from faster-whisper word times on the original audio (scratch words 2026-12-03). Open on his own split (on camera), the line the course is named for in the middle (the market is worth half of every return), the number a buyer remembers (minus six percent against four 50 percent losses), and close on 'solved half the problem'. Each twin starts the parent's scene at the bite's offset, so the captions stay on his words.",
+  "media_base": "https://storage.googleapis.com/courses.owlgrouptrading.com/_cutroom/market-weather/",
+  "sources": [
+    {
+      "id": "s2937",
+      "label": "Strategies 29-37 (2020): the nine-box, Risk Z, the mosaic approach",
+      "file": "youtube-muuwye8ozpQ-strategies-29-37.mp4",
+      "proxy": "youtube-muuwye8ozpQ-strategies-29-37.proxy.mp4",
+      "url": "https://www.youtube.com/watch?v=muuwye8ozpQ",
+      "pip": {
+        "still": "_shared/ken-still.jpg",
+        "note": "a Word document share with his pen; no camera tile in the frame (frames 1110-1950 s): his still stands in"
+      }
+    },
+    {
+      "id": "wr2",
+      "label": "ETF2: the weekend report explained (2 h)",
+      "file": "youtube-kr6pU_EbCqs-weekend-report-2-hr-explanation.mp4",
+      "proxy": "youtube-kr6pU_EbCqs-weekend-report-2-hr-explanation.proxy.mp4",
+      "url": "https://www.youtube.com/watch?v=kr6pU_EbCqs",
+      "pip": {
+        "still": "_shared/ken-still.jpg",
+        "note": "the weekend report PDF full screen with a strip of gallery tiles top-right about 30 px tall (frames 2480-3160 s): no usable tile, his still stands in"
+      }
+    },
+    {
+      "id": "sta",
+      "label": "STA interview (face to camera, chart-free): the 20/40/40 split, Kansas cornfields",
+      "file": "youtube--i6j5xPw1OU-sta-interview.mp4",
+      "proxy": "youtube--i6j5xPw1OU-sta-interview.proxy.mp4",
+      "url": "https://www.youtube.com/watch?v=-i6j5xPw1OU",
+      "pip": {
+        "crop": "iw*0.497:ih*0.497:0:ih*0.258",
+        "note": "Ken full-size in the left gallery tile the whole interview (frames 3000, 3480, 3550, 3600 s): his live tile, the same crop ken-shorts-v1 uses on this file"
+      }
+    }
+  ],
+  "voices": [
+    {
+      "id": "onyx",
+      "label": "Onyx (US, male; the Edge S2 voice)",
+      "sample": "vo-onyx.mp3"
+    },
+    {
+      "id": "shimmer",
+      "label": "Shimmer (US, female; the Edge S2 voice)",
+      "sample": "vo-shimmer.mp3"
+    },
+    {
+      "id": "ava",
+      "label": "Ava (US, female, edge-tts)",
+      "sample": "vo-ava.mp3"
+    },
+    {
+      "id": "andrew",
+      "label": "Andrew (US, male, edge-tts)",
+      "sample": "vo-andrew.mp3"
+    }
+  ],
+  "segments": [
+    {
+      "id": "s00",
+      "type": "slide",
+      "include": true,
+      "label": "Title card",
+      "slide_id": "title",
+      "duration": 4,
+      "layout": "title",
+      "text": {
+        "kicker": "",
+        "title": "**Market Weather**",
+        "subtitle": "A simple model of the investing climate",
+        "body": "with Dr. Ken Long"
+      }
+    },
+    {
+      "id": "s01",
+      "type": "cut",
+      "include": false,
+      "label": "Ken's split: from 90 percent core to 20 core, 40 swing, 40 intraday, and why (a smoother equity curve, heat off the engine)",
+      "source": "sta",
+      "in": 3502.4,
+      "out": 3530.3,
+      "why": "the hook, on camera: I'm probably 20 percent core ... 40 percent of capital in the swing trade ... and then 40 percent purely intraday",
+      "status": "bite of market-weather-v2 s11 (+36.4..+64.3 s); the twin s01a carries it"
+    },
+    {
+      "id": "s01a",
+      "type": "overdub",
+      "include": true,
+      "label": "ALT animated: Ken's split: from 90 percent core to 20 core, 40 swing, 40 intraday, and why (a smoother equity curve, heat off the engine)",
+      "source": "sta",
+      "in": 3502.4,
+      "out": 3530.3,
+      "why": "the hook, on camera: I'm probably 20 percent core ... 40 percent of capital in the swing trade ... and then 40 percent purely intraday",
+      "anim_of": {
+        "course": "market-weather-v2",
+        "scene": "s11"
+      },
+      "animation_brief": "the market-weather-v2 s11 scene, started at its +36.4 s",
+      "status": "sales bite: the parent's animation from this point; trim freely, rerun sales_clip.py",
+      "toc_title": "Twenty core, forty swing, forty day: Ken's split and why",
+      "pip": true
+    },
+    {
+      "id": "s02",
+      "type": "cut",
+      "include": false,
+      "label": "The mosaic approach: the market is worth half of all the returns",
+      "source": "s2937",
+      "in": 1916.7,
+      "out": 1950.3,
+      "why": "the line the course is named for: the first thing I look at every day ... the market is worth 50 percent of all the returns ... the sector 25 ... the company only 25 of its own",
+      "status": "bite of market-weather-v2 s23 (+19.7..+53.3 s); the twin s02a carries it"
+    },
+    {
+      "id": "s02a",
+      "type": "overdub",
+      "include": true,
+      "label": "ALT animated: The mosaic approach: the market is worth half of all the returns",
+      "source": "s2937",
+      "in": 1916.7,
+      "out": 1950.3,
+      "why": "the line the course is named for: the first thing I look at every day ... the market is worth 50 percent of all the returns ... the sector 25 ... the company only 25 of its own",
+      "anim_of": {
+        "course": "market-weather-v2",
+        "scene": "s23"
+      },
+      "animation_brief": "the market-weather-v2 s23 scene, started at its +19.7 s",
+      "status": "sales bite: the parent's animation from this point; trim freely, rerun sales_clip.py",
+      "toc_title": "Why the market comes first: half of every return",
+      "pip": true
+    },
+    {
+      "id": "s03",
+      "type": "cut",
+      "include": false,
+      "label": "The nine-box, part two: nine buckets, every bull good, sideways quiet good, every bear bad, and what that means for an overnight swing",
+      "source": "s2937",
+      "in": 1531.5,
+      "out": 1552.5,
+      "why": "the table: every bull was good, sideways quiet was good ... an advantage to holding swing positions overnight because the trend is in your favor",
+      "status": "bite of market-weather-v2 s22 (+63.5..+84.5 s); the twin s03a carries it"
+    },
+    {
+      "id": "s03a",
+      "type": "overdub",
+      "include": true,
+      "label": "ALT animated: The nine-box, part two: nine buckets, every bull good, sideways quiet good, every bear bad, and what that means for an overnight swing",
+      "source": "s2937",
+      "in": 1531.5,
+      "out": 1552.5,
+      "why": "the table: every bull was good, sideways quiet was good ... an advantage to holding swing positions overnight because the trend is in your favor",
+      "anim_of": {
+        "course": "market-weather-v2",
+        "scene": "s22"
+      },
+      "animation_brief": "the market-weather-v2 s22 scene, started at its +63.5 s",
+      "status": "sales bite: the parent's animation from this point; trim freely, rerun sales_clip.py",
+      "toc_title": "Nine buckets: which ones let a swing trade sleep overnight",
+      "pip": true
+    },
+    {
+      "id": "s04",
+      "type": "cut",
+      "include": false,
+      "label": "Risk Z read as seasons: swing in spring and summer, careful in fall, intraday in winter",
+      "source": "wr2",
+      "in": 2483.4,
+      "out": 2496.9,
+      "why": "the seasons: start swing trading in the spring through the summer, be careful in the fall, exploit the winter for short-term intraday trading",
+      "status": "bite of market-weather-v2 s27 (+13.4..+26.9 s); the twin s04a carries it"
+    },
+    {
+      "id": "s04a",
+      "type": "overdub",
+      "include": true,
+      "label": "ALT on his chart: Risk Z read as seasons: swing in spring and summer, careful in fall, intraday in winter",
+      "source": "wr2",
+      "in": 2483.4,
+      "out": 2496.9,
+      "why": "the seasons: start swing trading in the spring through the summer, be careful in the fall, exploit the winter for short-term intraday trading",
+      "anim_of": {
+        "course": "market-weather-v2",
+        "scene": "s27"
+      },
+      "animation_brief": "the market-weather-v2 s27 scene, started at its +13.4 s",
+      "status": "sales bite: the parent's animation from this point; trim freely, rerun sales_clip.py",
+      "toc_title": "Risk Z read as seasons: when to swing, when to stay intraday",
+      "pip": true
+    },
+    {
+      "id": "s05",
+      "type": "cut",
+      "include": false,
+      "label": "Page one of the weekend review: the posture of global market risk sets the week",
+      "source": "wr2",
+      "in": 3120.6,
+      "out": 3130.6,
+      "why": "the number a buyer remembers: the lowest it ever scored was minus 6 percent in a world in which four times in 23 years we've seen losses of more than 50 percent",
+      "status": "bite of market-weather-v2 s29 (+1.6..+11.6 s); the twin s05a carries it"
+    },
+    {
+      "id": "s05a",
+      "type": "overdub",
+      "include": true,
+      "label": "ALT on his chart: Page one of the weekend review: the posture of global market risk sets the week",
+      "source": "wr2",
+      "in": 3120.6,
+      "out": 3130.6,
+      "why": "the number a buyer remembers: the lowest it ever scored was minus 6 percent in a world in which four times in 23 years we've seen losses of more than 50 percent",
+      "anim_of": {
+        "course": "market-weather-v2",
+        "scene": "s29"
+      },
+      "animation_brief": "the market-weather-v2 s29 scene, started at its +1.6 s",
+      "status": "sales bite: the parent's animation from this point; trim freely, rerun sales_clip.py",
+      "toc_title": "Page one of the weekend review sets the week",
+      "pip": true
+    },
+    {
+      "id": "s06",
+      "type": "cut",
+      "include": false,
+      "label": "The mosaic approach: the market is worth half of all the returns",
+      "source": "s2937",
+      "in": 1958.9,
+      "out": 1964.6,
+      "why": "the close: so if you can get the market classification right, you've solved half the problem",
+      "status": "bite of market-weather-v2 s23 (+61.9..+67.6 s); the twin s06a carries it"
+    },
+    {
+      "id": "s06a",
+      "type": "overdub",
+      "include": true,
+      "label": "ALT animated: The mosaic approach: the market is worth half of all the returns",
+      "source": "s2937",
+      "in": 1958.9,
+      "out": 1964.6,
+      "why": "the close: so if you can get the market classification right, you've solved half the problem",
+      "anim_of": {
+        "course": "market-weather-v2",
+        "scene": "s23"
+      },
+      "animation_brief": "the market-weather-v2 s23 scene, started at its +61.9 s",
+      "status": "sales bite: the parent's animation from this point; trim freely, rerun sales_clip.py",
+      "toc_title": "Why the market comes first: half of every return",
+      "pip": true
+    },
+    {
+      "id": "s07",
+      "type": "slide",
+      "include": true,
+      "label": "End card",
+      "slide_id": "end",
+      "duration": 8,
+      "layout": "end",
+      "text": {
+        "kicker": "",
+        "title": "Market Weather",
+        "subtitle": "owlgrouptrading.com",
+        "body": "Four parts, about 30 minutes, with Dr. Ken Long."
+      }
+    }
+  ]
+}

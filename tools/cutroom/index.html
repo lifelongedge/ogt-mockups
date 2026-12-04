@@ -188,6 +188,12 @@
   .vstack.anim.win .winlayer { display:block; }
   /* ---- the Voice panel: an animation-only viewer (no source video), the prompter, the recorder ---- */
   .vstack.solo { width:100%; aspect-ratio:16/9; background:#000; border-radius:6px; overflow:hidden; }
+  /* cutroom-36: a portrait course (plan "frame": "portrait", the YouTube Short, 2026-12-03): the stack is 9:16, the twin's page is
+     1080x1920 and the tile spans the top (build_v2 FRAMES); the 16:9 source sits letterboxed inside it */
+  body.portrait video, body.portrait .vstack.solo, body.portrait .trstage, body.portrait .slideview { aspect-ratio:9/16; max-height:72vh; }
+  body.portrait .vstack { width:auto; max-width:calc(72vh * 9 / 16); margin:0 auto; }
+  body.portrait .animlayer { width:1080px; height:1920px; }
+  body.portrait .piplayer { width:1080px; height:608px; border:0; border-radius:0; }
   .vstack.solo .animlayer { display:block; }
   .prompter { font-size:1.08rem; line-height:1.65; max-height:34vh; overflow-y:auto; border:1px solid var(--border); border-radius:6px; padding:.75rem .95rem; background:var(--card); color:var(--fg); }
   .prompter u { text-decoration:none; border-bottom:2px solid var(--amber-dim); }
@@ -282,7 +288,7 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const BUILD = 'cutroom-35';
+const BUILD = 'cutroom-36';
 console.log('[cutroom] build', BUILD);
 window.__edgeBuild = BUILD;
 
@@ -428,6 +434,7 @@ let TRSEL = -1;
 function renderMeta() {
   const total = filmTotal();
   const inc = plan.segments.filter(s=>s.include).length;
+  applyFrame();
   $('cmeta').textContent = `rev ${plan.revision} · ${inc}/${plan.segments.length} segments · est ${fmt(total)} · ${MEDIA_OVERRIDE?'LOCAL media':'GCS media'}`;
 }
 
@@ -618,8 +625,8 @@ function fitAnim() {
   if (!f || !v) return;
   const w = v.clientWidth, h = v.clientHeight;
   if (!w || !h) return;
-  const k = Math.min(w / 1280, h / 720);
-  const dx = (w - 1280 * k) / 2, dy = (h - 720 * k) / 2;
+  const k = Math.min(w / FRAME.w, h / FRAME.h);
+  const dx = (w - FRAME.w * k) / 2, dy = (h - FRAME.h * k) / 2;
   f.style.transform = `translate(${dx}px, ${dy}px) scale(${k})`;
   const pl = $('pipLayer');
   if (pl) pl.style.transform = `translate(${dx + PIP.x * k}px, ${dy + PIP.y * k}px) scale(${k})`;
@@ -636,7 +643,14 @@ function paintWin(s) {
 
 // ---------- picture-in-picture (cutroom-17) ----------
 // Mirrors build_v2 PIP_W/PIP_X/PIP_Y. The crop is the source's ffmpeg string (w:h:x:y in iw/ih terms).
-const PIP = { x: 950, y: 22, w: 300, h: 169 };
+let PIP = { x: 950, y: 22, w: 300, h: 169 };          // the tile's place on the page (build_v2 PIP_X/Y/W); portrait: across the top
+let FRAME = { w: 1280, h: 720 };                        // the twin page's intrinsic size (cutroom-36)
+function applyFrame() {
+  const portrait = plan && plan.frame === 'portrait';
+  document.body.classList.toggle('portrait', !!portrait);
+  FRAME = portrait ? { w: 1080, h: 1920 } : { w: 1280, h: 720 };
+  PIP = portrait ? { x: 0, y: 0, w: 1080, h: 608 } : { x: 950, y: 22, w: 300, h: 169 };
+}
 function pipCrop(s) {
   if (!s.pip) return null;
   if (s.pip_still) return 'still';   // cutroom-33: this window shows his chart, not his tile; his still stands in (owner 2026-11-22)

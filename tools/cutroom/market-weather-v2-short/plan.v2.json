@@ -1,0 +1,97 @@
+{
+  "schema": "coursecraft-plan-v2",
+  "course": "market-weather-v2-short",
+  "cutroom": "market-weather-v2-short",
+  "revision": 1,
+  "revised": "2026-12-03",
+  "status": "DRAFT rev1: a sales clip of market-weather-v2, ~50 s; the owner edits it in the cutroom",
+  "title": "Market Weather: the Short",
+  "topic_class": "sales clip",
+  "store_sku": "market-weather",
+  "replaces": null,
+  "notes": "Owner 2026-12-03: 'make a youtube short suitable for posting to draw people to this course.' One bite, Ken on camera (the STA interview tile across the top): his own split, 20 core, 40 swing, 40 intraday, and what the intraday 40 is for (core and turbo). Edges on full sentences from faster-whisper word times on the original audio. Portrait 1080x1920, under 60 s; the end card carries the address.",
+  "media_base": "https://storage.googleapis.com/courses.owlgrouptrading.com/_cutroom/market-weather/",
+  "sources": [
+    {
+      "id": "sta",
+      "label": "STA interview (face to camera, chart-free): the 20/40/40 split, Kansas cornfields",
+      "file": "youtube--i6j5xPw1OU-sta-interview.mp4",
+      "proxy": "youtube--i6j5xPw1OU-sta-interview.proxy.mp4",
+      "url": "https://www.youtube.com/watch?v=-i6j5xPw1OU",
+      "pip": {
+        "crop": "iw*0.497:ih*0.497:0:ih*0.258",
+        "note": "Ken full-size in the left gallery tile the whole interview (frames 3000, 3480, 3550, 3600 s): his live tile, the same crop ken-shorts-v1 uses on this file"
+      }
+    }
+  ],
+  "voices": [
+    {
+      "id": "onyx",
+      "label": "Onyx (US, male; the Edge S2 voice)",
+      "sample": "vo-onyx.mp3"
+    },
+    {
+      "id": "shimmer",
+      "label": "Shimmer (US, female; the Edge S2 voice)",
+      "sample": "vo-shimmer.mp3"
+    },
+    {
+      "id": "ava",
+      "label": "Ava (US, female, edge-tts)",
+      "sample": "vo-ava.mp3"
+    },
+    {
+      "id": "andrew",
+      "label": "Andrew (US, male, edge-tts)",
+      "sample": "vo-andrew.mp3"
+    }
+  ],
+  "frame": "portrait",
+  "brand": "<b>Market Weather</b> · with Dr. Ken Long · owlgrouptrading.com",
+  "segments": [
+    {
+      "id": "s01",
+      "type": "cut",
+      "include": false,
+      "label": "Ken's split: from 90 percent core to 20 core, 40 swing, 40 intraday, and why (a smoother equity curve, heat off the engine)",
+      "source": "sta",
+      "in": 3502.4,
+      "out": 3546.6,
+      "why": "on camera: I'm probably 20 percent core ... 40 percent of capital in the swing trade ... 40 percent purely intraday, and what that 40 percent allows me to do ... we call that core and turbo",
+      "status": "bite of market-weather-v2 s11 (+36.4..+80.6 s); the twin s01a carries it"
+    },
+    {
+      "id": "s01a",
+      "type": "overdub",
+      "include": true,
+      "label": "ALT animated: Ken's split: from 90 percent core to 20 core, 40 swing, 40 intraday, and why (a smoother equity curve, heat off the engine)",
+      "source": "sta",
+      "in": 3502.4,
+      "out": 3546.6,
+      "why": "on camera: I'm probably 20 percent core ... 40 percent of capital in the swing trade ... 40 percent purely intraday, and what that 40 percent allows me to do ... we call that core and turbo",
+      "anim_of": {
+        "course": "market-weather-v2",
+        "scene": "s11"
+      },
+      "animation_brief": "the market-weather-v2 s11 scene, started at its +36.4 s",
+      "status": "sales bite: the parent's animation from this point; trim freely, rerun sales_clip.py",
+      "toc_title": "Twenty core, forty swing, forty day: Ken's split and why",
+      "pip": true
+    },
+    {
+      "id": "s02",
+      "type": "slide",
+      "include": true,
+      "label": "End card",
+      "slide_id": "end",
+      "duration": 4,
+      "layout": "end",
+      "text": {
+        "kicker": "",
+        "title": "Market Weather",
+        "subtitle": "owlgrouptrading.com",
+        "body": "A simple model of the investing climate, with Dr. Ken Long."
+      }
+    }
+  ]
+}
