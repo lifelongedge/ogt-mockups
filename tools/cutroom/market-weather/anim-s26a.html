@@ -41,9 +41,9 @@
 <script>
 const BUILD = 's26a-1';
 console.log('[s26a] build', BUILD);
-// Overdub twin of s26: Ken's audio mcm 3439.8→3582.0; t is seconds after the in-point.
+// Overdub twin of s26: Ken's audio mcm 3436.2→3585.6; t is seconds after the in-point.
 // Beat times read from the VTT cues on 2026-12-03 (tools/cutroom/market-weather-v2/transcript-mcm.json).
-window.ANIM_DURATION = 142.2;
+window.ANIM_DURATION = 149.4;
 const ACC='#F2D06B', FG='#f2f5f7', MUT='#9aa7b0', OK='#4ade80', DN='#f87171', BLUE='#7baad4', BRD='rgba(255,255,255,.18)', CARD='#000', TXS=1.1, WRAP=['',''];
 const W=1160, H=530;
 const $ = id => document.getElementById(id);
@@ -72,7 +72,7 @@ const type=(s,t,t0,cps)=>s.slice(0,Math.max(0,Math.floor((t-t0)*(cps||28))));
 // a list that reveals one row per step seconds from t0
 // --- the lesson helpers (2026-11-21, read from the Stanford "Probability for AI" screens) ---
 // the question the window answers, top-left of the scene, serif, amber
-const headY=(o={})=>{const capH=($('cap')||{}).offsetHeight||0;return Math.max(o.y||44,(capH-68)/1.1034+32);};
+const headY=(o={})=>{if(typeof CAPFREE!=='undefined'&&CAPFREE)return o.y||44;const capH=($('cap')||{}).offsetHeight||0;return Math.max(o.y||44,(capH-68)/1.1034+32);};
 const head=(t,t0,q,o={})=>{const a=op(t,t0,.5);if(a<=0)return '';return txt(o.x||40,headY(o),q,{sz:o.sz||30,c:o.c||ACC,w:600,o:a,cls:'serif'});};
 const bridge=(t,t0,s,o={})=>{const a=op(t,t0+.4,.6);if(a<=0)return '';const x=o.x||40,y=headY(o)+(o.dy||33);return txt(x,y,'in trading:',{sz:o.sz||24,c:MUT,o:a,cls:'hand'})+txt(x+(o.gap||128),y,s,{sz:o.sz||24,c:o.c||FG,o:a*.92,cls:'hand'});};   // the metaphor named as the trade, under the head, for the whole scene (lesson rule 8)   // under a three-line caption the question steps down
 // where to look: a soft ring that glides to the element of the beat. pts=[[t0,x,y],...]; it holds for o.hold s (default 5) after each beat
@@ -89,7 +89,7 @@ function recall(t,t0,x,y,w,h,label,inner,o={}){const a=op(t,t0,.5)*(o.until&&t>o
   return rect(x,y,w,h,{r:8,s:MUT,sw:1.5,f:'rgba(255,255,255,.03)',o:a,dash:'4 4'})+txt(x+12,y+20,label,{sz:14,c:MUT,o:a})+`<g opacity="${a}" transform="translate(${x} ${y+28}) scale(${o.sc||.5})">${inner}</g>`;}
 function list(t,t0,step,items,x,y,o={}){let out='';items.forEach((s,i)=>{const o1=op(t,t0+i*step,0.4);if(o1>0)out+=txt(x,y+i*(o.lh||34),s,{sz:o.sz||22,c:o.c||FG,o:o1,w:o.w||400});});return out;}
 
-const BEATS = [[5.2, "The MACD and the 10-day give me a <em>directional bias, and not a signal</em>", "the market classification session (student question on screen)"], [14.5, "If that's the <em>zero line</em> in MACD", ""], [21.8, "and the <em>signal line</em> is looking like red, and this <em>rolls over</em>", ""], [51.0, "it'll roll into the <em>fall</em>: this general region", ""], [57.8, "This gives me a bias and an <em>urgency to be buying</em>", ""], [63.8, "because there was something really <em>powerful about the winter</em>", ""], [71.4, "As long as it's the winter and this is falling: <em>I want to be in that so bad</em>", ""], [77.3, "especially if the <em>Red River</em> was here: falling so fast it leaves the 30 and its bands far behind", ""], [99.4, "When it stops falling and starts becoming like the spring, I'm really interested in <em>spring planting</em>", ""], [105.9, "It <em>crosses the spine</em> and comes out of the Red River: the optimal planting season", ""], [116.5, "If it <em>continues on into the summer</em>, those planted are going to be your best winning positions", ""], [134.8, "Just because it moved into that area, it is <em>not a signal to enter</em>", "it still has to be framed, according to its own rules"]];
+const BEATS = [[5.2, "The MACD and the 10-day give me a <em>directional bias, and not a signal</em>", "the market classification session (student question on screen)"], [14.5, "If that's the <em>zero line</em> in MACD", ""], [21.8, "and the <em>signal line</em> is looking like red, and this <em>rolls over</em>", ""], [51.0, "it'll roll into the <em>fall</em>: this general region", ""], [57.8, "This gives me a bias and an <em>urgency to be buying</em>", ""], [63.8, "because there was something really <em>powerful about the winter</em>", ""], [71.4, "As long as it's the winter and this is falling: <em>I want to be in that so bad</em>", ""], [77.3, "especially with the <em>Red River</em> here: the MACD falling so fast it leaves its 30 and its bands behind", "the Red River: a Bollinger band, 30 periods, 1 sd, on the MACD line"], [99.4, "When it stops falling and starts becoming like the spring, I'm really interested in <em>spring planting</em>", ""], [105.9, "It <em>crosses the spine</em> and comes out of the Red River: the optimal planting season", ""], [116.5, "If it <em>continues on into the summer</em>, those planted are going to be your best winning positions", ""], [134.8, "Just because it moved into that area, it is <em>not a signal to enter</em>", "it still has to be framed, according to its own rules"]];
 // WARP (optional): [[t_voice, t_authored], …] knots from the voice-over's words; the scene was authored on an estimate
 const WARP = null;
 const warpT = t => { if (!WARP) return t; for (let i = 1; i < WARP.length; i++) if (t <= WARP[i][0]) {
@@ -162,32 +162,39 @@ function knots(t,K){ if(t<=K[0][0]) return K[0][1]; for(let i=1;i<K.length;i++) 
 // the season legend, four rows
 function seasons(t,k,x,y,o={}){ const rows=[['spring',SP],['summer',SU],['fall',FA],['winter',WI]]; let s=''; rows.forEach((r,i)=>{ s+=rc(t,k,y+i*26,'—',{x,c:r[1],w:700,sz:24,d:i*.2})+rc(t,k,y+i*26,r[0],{x:x+30,c:r[1],sz:19,d:i*.2}); }); return s; }
 
-const F1=fr(60,125,660,185,0,1), F2=fr(60,335,660,170,-1,1);
-const ma=u=>0.55-0.25*Math.sin(u*Math.PI*0.9);                       // the 30-period average, falling then turning
+// rev 9 (beta feedback 2026-12-07, Juan: "the red river is based on the macd line, not on price"): the Red River is
+// drawn on the MACD pane, the MACD line's own 30-period average with its 1-sd Bollinger band (his report legend,
+// edge-apprentice rules/r012: "MACD compared to BB(30,1)"; Ken here: "this thing is falling so fast it's leaving its
+// 30 period moving average and Bollinger bands far behind"). The price pane is price alone. The MACD line is one
+// smooth curve: fall above zero and falling, winter below and falling, spring below and rising, summer above and rising.
+const F1=fr(60,125,660,150,0,1), F2=fr(60,315,660,200,-1,1);
+function cr(keys){ return u=>{u=clamp(u,0,1);let k=0;while(k<keys.length-2&&u>keys[k+1][0])k++;const p0=keys[Math.max(0,k-1)][1],p1=keys[k][1],p2=keys[k+1][1],p3=keys[Math.min(keys.length-1,k+2)][1];const w=clamp((u-keys[k][0])/(keys[k+1][0]-keys[k][0]),0,1),w2=w*w,w3=w2*w;return 0.5*(2*p1+(-p0+p2)*w+(2*p0-5*p1+4*p2-p3)*w2+(-p0+3*p1-3*p2+p3)*w3);};}
 const px=walk([[0,.8],[.2,.72],[.35,.4],[.5,.18],[.62,.2],[.75,.45],[.9,.75],[1,.85]],5,.012);
-const mc=u=>u<.25?0.5-u*1.2:(u<.55?-0.2-Math.sin((u-.25)*Math.PI/.3)*0.75:(u<.72?-0.2+(u-.55)/.17*0.2:(0+Math.sin((u-.72)*Math.PI/.56)*0.8)));
-const K=()=>[[T(1),.05],[T(3),.25],[T(6),.5],[T(8),.65],[T(9),.74],[T(10),.95]];
+const mc=cr([[0,.55],[.1,.42],[.2,0],[.3,-.4],[.4,-.75],[.47,-.85],[.55,-.68],[.63,-.35],[.72,0],[.82,.38],[.92,.62],[1,.72]]);
+const rv=cr([[0,.5],[.15,.42],[.3,.12],[.45,-.25],[.55,-.42],[.65,-.38],[.75,-.15],[.85,.15],[1,.45]]);   // the river's middle: lags the line
+const RB=.16;                                                                                              // its 1-sd half width
+const K=()=>[[T(1),.05],[T(3),.2],[T(6),.42],[T(8),.6],[T(9),.74],[T(10),.95]];
 function seg(u0,u1,c){ return plot(F2,mc,u0,u1,{s:c,sw:3.5}); }
 function draw(t){
   let s=GDEF;
   s += head(t,0.2,'Is a season a signal?') + bridge(t,0.2,'a bias and an urgency, not an entry; the rules still frame it');
   const u=knots(t,K());
   const a0=op(t,T(0),.5), a1=op(t,T(1),.5);
-  s += txt(F1.x,F1.y-8,'price, the 30 and its bands',{sz:17,c:MUT,o:a0}); s += txt(F2.x,F2.y-8,'MACD',{sz:17,c:MUT,o:a0});
-  // the Red River: the 30-period average with its band
-  if (t>=T(1)){ let d=''; const n=60; for(let i=0;i<=n;i++){const v=i/n; d+=(i?'L':'M')+F1.X(v).toFixed(1)+' '+F1.Y(ma(v)+.07).toFixed(1);} for(let i=n;i>=0;i--){const v=i/n; d+='L'+F1.X(v).toFixed(1)+' '+F1.Y(ma(v)-.07).toFixed(1);} s += path(d+'Z',{f:fa(RISK,after(t,7)?.22:.10),s:'none',o:a1}); s += plot(F1,ma,0,1,{s:RISK,sw:2,o:a1*.8}); }
-  if (after(t,7)) s += tag(F1.X(.5)+10,F1.Y(ma(.5)-.07)+22,'the Red River',RISK,op(t,T(7),.5));
+  s += txt(F1.x,F1.y-8,'price',{sz:17,c:MUT,o:a0}); s += txt(F2.x,F2.y-8,'MACD, with the Red River: its 30-period average and 1-sd bands',{sz:17,c:MUT,o:a0});
   if (t>=T(1)) s += plot(F1,px,0,u,{s:FG,sw:3});
+  // the Red River on the MACD pane
+  if (t>=T(1)){ let d=''; const n=80; for(let i=0;i<=n;i++){const v=i/n; d+=(i?'L':'M')+F2.X(v).toFixed(1)+' '+F2.Y(rv(v)+RB).toFixed(1);} for(let i=n;i>=0;i--){const v=i/n; d+='L'+F2.X(v).toFixed(1)+' '+F2.Y(rv(v)-RB).toFixed(1);} s += path(d+'Z',{f:fa(RISK,after(t,7)?.26:.12),s:'none',o:a1}); s += plot(F2,rv,0,1,{s:RISK,sw:1.6,o:a1*.7,dash:'5 4'}); }
   // the zero line: the spine
-  s += lvl(F2,0,'the spine (zero)',{s:KEY,sw:2.5,dash:'',o:a1,sz:17});
-  // the MACD by season: fall (rolling over), winter, spring, crossing, summer
-  if (t>=T(1)){ s += seg(0,Math.min(u,.25),FA); if(u>.25) s += seg(.25,Math.min(u,.55),WI); if(u>.55) s += seg(.55,Math.min(u,.72),SP); if(u>.72) s += seg(.72,u,SU); }
-  if (after(t,3)) s += txt(F2.X(.12),F2.Y(.6),'fall',{a:'middle',sz:20,c:FA,w:600,o:op(t,T(3),.5)});
-  if (after(t,5)) s += txt(F2.X(.4),F2.Y(-.98)+2,'winter',{a:'middle',sz:20,c:WI,w:600,o:op(t,T(5),.5)});
-  if (after(t,6)){ const o=op(t,T(6),.5); s += glow(arrow(F1.X(.3),F1.Y(px(.3))-10,F1.X(.46),F1.Y(px(.46))-10,{s:WI,sw:3,o})); s += tag(F1.X(.3),F1.Y(px(.3))-34,'falling fast',WI,o); }
-  if (after(t,8)){ const o=op(t,T(8),.5); s += circ(F2.X(.62),F2.Y(mc(.62)),8,{f:SP,o}); s += txt(F2.X(.62),F2.Y(-.98)+2,'spring planting',{a:'middle',sz:20,c:SP,w:600,o}); }
-  if (after(t,9)){ const o=op(t,T(9),.5); s += ring(F2.X(.72),F2.Y(0),16,KEY,o); s += tag(F2.X(.72)-24,F2.Y(0)+30,'crosses the spine: optimal planting',KEY,o,'end'); }
-  if (after(t,10)) s += txt(F2.X(.9),F2.Y(.72),'summer',{a:'middle',sz:20,c:SU,w:600,o:op(t,T(10),.5)});
+  s += lvl(F2,0,'',{s:KEY,sw:2.5,dash:'',o:a1,sz:17}); s += txt(F2.X(.4),F2.Y(0)-8,'the spine (zero)',{a:'middle',sz:17,c:KEY,o:a1});
+  // the MACD by season: fall (rolling over), winter, spring, crossing the spine, summer
+  if (t>=T(1)){ s += seg(0,Math.min(u,.2),FA); if(u>.2) s += seg(.2,Math.min(u,.47),WI); if(u>.47) s += seg(.47,Math.min(u,.72),SP); if(u>.72) s += seg(.72,u,SU); }
+  if (after(t,7)) s += tag(F2.X(.5),F2.Y(rv(.5)),'the Red River',RISK,op(t,T(7),.5),'middle');
+  if (after(t,3)) s += txt(F2.X(.06),F2.Y(.85),'fall',{a:'middle',sz:20,c:FA,w:600,o:op(t,T(3),.5)});
+  if (after(t,5)) s += txt(F2.X(.3),F2.Y(-.98)+2,'winter',{a:'middle',sz:20,c:WI,w:600,o:op(t,T(5),.5)});
+  if (after(t,6)){ const o=op(t,T(6),.5); s += glow(arrow(F2.X(.25)-14,F2.Y(mc(.25)),F2.X(.4)-14,F2.Y(mc(.4)),{s:WI,sw:3,o})); s += tag(F2.X(.25)-20,F2.Y(mc(.4))+6,'falling fast',WI,o,'end'); }
+  if (after(t,8)){ const o=op(t,T(8),.5); s += circ(F2.X(.6),F2.Y(mc(.6)),8,{f:SP,o}); s += txt(F2.X(.62),F2.Y(-.98)+2,'spring planting',{a:'middle',sz:20,c:SP,w:600,o}); }
+  if (after(t,9)){ const o=op(t,T(9),.5); s += ring(F2.X(.72),F2.Y(0),16,KEY,o); s += tag(F2.X(.72)-20,F2.Y(0)-75,'crosses the spine, out of the river',KEY,o,'end'); }
+  if (after(t,10)) s += txt(F2.X(.9),F2.Y(.86),'summer',{a:'middle',sz:20,c:SU,w:600,o:op(t,T(10),.5)});
   // right column
   s += rc(t,0,165,'a directional bias, not a signal',{c:KEY,sz:19,w:600});
   s += seasons(t,3,RX,200);
@@ -195,7 +202,7 @@ function draw(t){
   s += aside(t,T(6),RX,352,'I want to be in that so bad',{sz:23});
   s += rc(t,10,384,'summer: the best winning positions',{c:SU,sz:17});
   s += defn(t,T(11),RX,400,330,'Not a signal',['a bias, an urgency','the entry still has to be framed','by its own rules'],{lh:23,pad:11,lsz:17,sz:22});
-  s += focus(t,[[T(1),F2.X(.1),F2.Y(0)],[T(2),F2.X(.15),F2.Y(mc(.15))],[T(3),F2.X(.12),F2.Y(.5)],[T(5),F2.X(.4),F2.Y(mc(.4))],[T(6),F1.X(.4),F1.Y(px(.4))],[T(7),F1.X(.5),F1.Y(ma(.5))],[T(8),F2.X(.62),F2.Y(mc(.62))],[T(9),F2.X(.72),F2.Y(0)],[T(10),F2.X(.88),F2.Y(mc(.88))],[T(11),RX+150,470]]);
+  s += focus(t,[[T(1),F2.X(.1),F2.Y(0)],[T(2),F2.X(.08),F2.Y(mc(.08))],[T(3),F2.X(.08),F2.Y(.6)],[T(5),F2.X(.4),F2.Y(mc(.4))],[T(6),F2.X(.33),F2.Y(mc(.33))],[T(7),F2.X(.5),F2.Y(rv(.5))],[T(8),F2.X(.6),F2.Y(mc(.6))],[T(9),F2.X(.72),F2.Y(0)],[T(10),F2.X(.88),F2.Y(mc(.88))],[T(11),RX+150,470]]);
   return s;
 }
 

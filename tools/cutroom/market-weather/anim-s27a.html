@@ -41,9 +41,9 @@
 <script>
 const BUILD = 's27a-1';
 console.log('[s27a] build', BUILD);
-// Overdub twin of s27: Ken's audio wr2 2470.0→2550.0; t is seconds after the in-point.
+// Overdub twin of s27: Ken's audio wr2 2460.2→2550.0; t is seconds after the in-point.
 // Beat times read from the VTT cues on 2026-12-03 (tools/cutroom/market-weather-v2/transcript-wr2.json).
-window.ANIM_DURATION = 80.0;
+window.ANIM_DURATION = 89.8;
 const ACC='#F2D06B', FG='#f2f5f7', MUT='#9aa7b0', OK='#4ade80', DN='#f87171', BLUE='#7baad4', BRD='rgba(255,255,255,.18)', CARD='#000', TXS=1.1, WRAP=['',''];
 const W=1160, H=530;
 const $ = id => document.getElementById(id);
@@ -72,7 +72,7 @@ const type=(s,t,t0,cps)=>s.slice(0,Math.max(0,Math.floor((t-t0)*(cps||28))));
 // a list that reveals one row per step seconds from t0
 // --- the lesson helpers (2026-11-21, read from the Stanford "Probability for AI" screens) ---
 // the question the window answers, top-left of the scene, serif, amber
-const headY=(o={})=>{const capH=($('cap')||{}).offsetHeight||0;return Math.max(o.y||44,(capH-68)/1.1034+32);};
+const headY=(o={})=>{if(typeof CAPFREE!=='undefined'&&CAPFREE)return o.y||44;const capH=($('cap')||{}).offsetHeight||0;return Math.max(o.y||44,(capH-68)/1.1034+32);};
 const head=(t,t0,q,o={})=>{const a=op(t,t0,.5);if(a<=0)return '';return txt(o.x||40,headY(o),q,{sz:o.sz||30,c:o.c||ACC,w:600,o:a,cls:'serif'});};
 const bridge=(t,t0,s,o={})=>{const a=op(t,t0+.4,.6);if(a<=0)return '';const x=o.x||40,y=headY(o)+(o.dy||33);return txt(x,y,'in trading:',{sz:o.sz||24,c:MUT,o:a,cls:'hand'})+txt(x+(o.gap||128),y,s,{sz:o.sz||24,c:o.c||FG,o:a*.92,cls:'hand'});};   // the metaphor named as the trade, under the head, for the whole scene (lesson rule 8)   // under a three-line caption the question steps down
 // where to look: a soft ring that glides to the element of the beat. pts=[[t0,x,y],...]; it holds for o.hold s (default 5) after each beat
@@ -170,8 +170,12 @@ const NINE=[5,72,150,132], NDX=[172,52,352,132], CMT=[370,68,818,145], RZ=[432,1
 const ZY=z=>PYX(264-z*61.3);           // the Risk Z axis on his chart: 0 at crop y 264, one unit = 61.3 px
 const mid=b=>[PX((b[0]+b[2])/2),PYX((b[1]+b[3])/2)];
 
-// our reading of his chart by the rule he gives (sign and slope, like the MACD histogram): crop x ranges per season
-const BANDS=[[432,470,SU],[470,482,FA],[482,515,WI],[515,565,SP],[565,620,SU],[620,625,FA],[625,645,WI],[645,665,SP],[665,700,SU],[700,712,FA],[712,750,WI],[750,775,SP]];
+// our reading of his chart by the rule he gives (sign and slope, like the MACD histogram): crop x ranges per season.
+// rev 9 (beta feedback 2026-12-07, Juan: "winter above 0 where it should be fall"): MEASURED from the still, not placed
+// by eye: the bar height per crop column (green above the zero at y 264, brown below, 61.3 px a unit), smoothed ±6,
+// slope over ±6; above zero rising = summer, above falling = fall, below falling = winter, below rising = spring;
+// slivers under 8 px folded. Script: rz_bands.py (beside this file). Winter never sits on a bar above zero.
+const BANDS=[[433,468,SU],[468,485,FA],[485,502,WI],[502,511,SP],[511,533,WI],[533,566,SP],[566,608,SU],[608,632,FA],[632,656,WI],[656,664,SP],[664,687,SU],[687,708,FA],[708,724,WI],[724,733,SP],[733,751,WI],[751,765,SP],[765,775,SU]];
 function draw(t){
   let s=GDEF+base(.95);
   s += head(t,0.2,'What does Risk Z tell the swing portfolio?') + bridge(t,0.2,'read like the MACD histogram: swing in spring and summer, not in winter');
@@ -184,8 +188,8 @@ function draw(t){
   if (after(t,5)){ const o=op(t,T(5),.5); s += hl(...LOOK,FG,o); s += tag(PX(LOOK[0])-6,PYX((LOOK[1]+LOOK[3])/2),'the 20-year table',FG,o,'end'); }
   s += rc(t,6,340,'read like the MACD histogram',{c:MUT,sz:17});
   s += defn(t,T(7),RX,356,330,'His posture rule',['spring: start swing trading','summer: best; swing on','fall: careful','winter: intraday'],{lh:23,pad:11,lsz:17,sz:22});
-  if (after(t,9)){ const o=op(t,T(9),.5); s += ring(PX(655),ZY(-0.15),22,WI,o); s += tag(PX(655),ZY(-1.5)+26,'winter, spring, winter: the short side',WI,o,'middle'); }
-  s += focus(t,[[T(0),PX(600),ZY(1)],[T(1),PX(600),ZY(-1)],[T(2),PX(540),ZY(0)],[T(3),PX(705),ZY(.3)],[T(4),PX(730),ZY(-.6)],[T(5),...mid(LOOK)],[T(6),RX+120,334],[T(7),RX+150,430],[T(9),PX(655),ZY(-0.15)]]);
+  if (after(t,9)){ const o=op(t,T(9),.5); s += ring(PX(729),ZY(-0.45),26,WI,o); s += tag(PX(700),ZY(-1.5)+26,'winter, spring, winter: the short side',WI,o,'middle'); }
+  s += focus(t,[[T(0),PX(600),ZY(1)],[T(1),PX(600),ZY(-1)],[T(2),PX(540),ZY(0)],[T(3),PX(705),ZY(.3)],[T(4),PX(730),ZY(-.6)],[T(5),...mid(LOOK)],[T(6),RX+120,334],[T(7),RX+150,430],[T(9),PX(729),ZY(-0.45)]]);
   return s;
 }
 
