@@ -1,15 +1,15 @@
 {
  "schema": "coursecraft-plan-v2",
  "course": "market-weather-v2",
- "revision": 9,
- "revised": "2026-12-07",
- "status": "DRAFT rev6 (2026-12-03): animated twins for every spoken window (anim-overdub, stage): drawn from scratch where his screen is under pen (Strategies 29-37, cohort 6, the MACD doc, the STA interview face to camera), drawn ON his report page where it is clean (weekend report), his live tile on the STA windows and his still elsewhere; the clean-chart cuts (wsp, s24, s29) stay ON with their twins OFF; s28 trimmed to 51:59 (it overlapped s29). Student text says 'readings' and 'portfolio'. Every rule spoken is Ken's. Nothing built; outcome segment NOT COMPUTED and off",
+ "revision": 10,
+ "revised": "2026-12-14",
+ "status": "DRAFT rev10 (2026-12-14, beta feedback Erik Moe): ch3 swing section gains what to trade (the tactical trading set, wsp; his standard symbols, vrb) and core and turbo on an open swing (his definition, sdr; his own PBW 2023-02-15 turbo funding the swing adds, two cuts); two cards in his words; AAPL member case as an OFF alt; PBW outcome NOT COMPUTED, off. New cuts have no twins yet; listen pass owed on every new in/out. | DRAFT rev6 (2026-12-03): animated twins for every spoken window (anim-overdub, stage): drawn from scratch where his screen is under pen (Strategies 29-37, cohort 6, the MACD doc, the STA interview face to camera), drawn ON his report page where it is clean (weekend report), his live tile on the STA windows and his still elsewhere; the clean-chart cuts (wsp, s24, s29) stay ON with their twins OFF; s28 trimmed to 51:59 (it overlapped s29). Student text says 'readings' and 'portfolio'. Every rule spoken is Ken's. Nothing built; outcome segment NOT COMPUTED and off",
  "title": "Market Weather: A Simple Model of the Investing Climate",
  "topic_class": "regime_lens: Ken Long's market mosaic (the nine-box classification, the MACD seasons, Risk Z) and the ETF2 theoretical exposure count, read together on one page (mosaic.app, the desk sheet MA-005 and the Signals tab MA-006), so an active investor knows the season, how much of the world is above trend, and how to posture a core, a swing and a day-trading portfolio",
  "store_sku": "market-weather",
  "audience": "the active investor with three portfolios: a core (long-term) portfolio, a swing portfolio, a day-trading portfolio",
  "notes": "Owner 2026-12-03 (student charts, decision 1): Ken's weekend report page and the mosaic.app desk sheet ship as downloads beside the video: @market-mosaic-weekend-report-page (stills/wr2-report-2556.jpg; PROVISIONAL 720p-derived 1660x1000, the 2160p stream is refused on winstream, regrab from the original or render the page from the report PDF before it ships) and @mosaic-app-desk-sheet-2026-12-01 (1280x1225, regions today/month/ribbons; the app shows only the latest close, so this capture is the one that matches the video). Handed to growogtx's Downloads at ship (ogt-course-ship). Owner 2026-12-03: 'punchlist - change colours to american spelling.' Rev 8: American spelling in every surface (color, favor, gray, recognize) in the plan, the captions and the scripts; the gates student_text.py and anim_check.py now flag British spellings. Owner 2026-12-03: 'i like it. make the custom explainers. I don't want ava. don't we have more polished voices we ship with s2desktop? why not use one of those.' Rev 7: the seven explainers (s03, s15, s2x, s31-s34) are drawn on the stage, each keyed to the sentence starts of its own voice-over; the narrator is onyx, one of the two OpenAI gpt-4o-mini-tts voices Edge S2 Desktop ships for the Owl (edge-s2desktop P279: onyx, shimmer), rendered by scripts/openai_voice.py (build_v2 vo) and timed by faster-whisper; shimmer is in the Voice panel beside it, Ava and Andrew kept as edge-tts fallbacks. est_duration of each explainer = its onyx render. s03's last two sentences joined (the voice dropped a trailing 'It does not forecast.' twice). The opener s000 made (opener.py, 8 s). The desk sheet (mosaic.app 2026-12-01 close) is on screen in s03, s15, s2x, s34 from stills/mosaic-today.png, mosaic-month.png, mosaic-ribbons.png. | Owner 2026-12-03: 'create the alt animated twins from the latest rules we have used previously. I'd prefer to use Ken's charts where we can if they are clean. If there are a lot of scribbles they become difficult to read and an animation explaining it is great. Remember, we can also have still images in the course as artifacts if those help.' Rev 6: see status; stills/wr2-report-2556.jpg is the clean page (a student-chart candidate). | Owner 2026-12-03: 'use the word portfolio instead of book everywhere. Make that a rule.' Rev 5: every 'book' in the plan is 'portfolio'; the rule is in CLAUDE.md and student_text.py. | Owner 2026-12-02 (rev 4): 'First, make it clear that we are presenting a simple but powerful model for getting a sense for the climate for investing for the active investor. Ken's active model has three portfolios with three time horizons. Second: the mosaic we present has 4 main components: 1) the 9 box market classification 2) the Risk Z 3) the macd season and 4) the ETF exposure model. These 4 together form our reading of the climate for investing.' Rev 4: the title, agenda and opening say so in those terms; chapter 2 is the four components in that order, each behind its own card (s20a..s20d), opened by Ken's 'market worth half' and 'weather in the climate'; the page explainer names the four. The MACD-season component uses the two windows on this box (sta 'winter until it isn't', mcm 'a bias, not a signal'); the definitional walk from Strategies 13-22 (topical-macd-seasons s04, 49:10-50:56) is not in this inbox and would need a source-grab. Every rule spoken is still Ken's. | Owner 2026-12-02: 'stick to what ken says instead of me.' Rev 3 removes the owner's framings from the voice and the cards: the swing rule is Ken's table (every bull box and sideways quiet good, the two other sideways flat, every bear bad) plus his Risk Z seasons and his hedge move; the core portfolio is his (always invested, BMR monthly, the ten-region count as risk manager), with no rule of ours; 'the wind' is gone (the count is 'the posture of global market risk', his words); the close is 'look one day ahead for the market tendencies' and 'solved half the problem'. 'Market Weather' stays as the title from his 'weather in the climate' (weekend report 42:55). Owner arc 2026-12-02: 'an active investor should have 3 portfolios split across 3 time horizons: a core portfolio mostly invested, a swing portfolio invested for short periods, a day trading portfolio purely for day trading. Dr. Long typically has 20% core, 40% swing, 40% day. The mosaic indicators give you the color, the season, the wind of the market; knowing that you can position yourself. Day trading is an all-weather system: be aware, change your stance. Swing: not in volatile markets; trade in normal / bull quiet markets. Core: invested during bull quiet, bull normal; anything else is up to you (emergency funds, leave it, go to cash). The system gives a sense for where the markets are, not where they are going; to the extent tomorrow is like today, you at least know what today is.' CORPUS CHECK: the 20/40/40 split is Ken's own (STA interview 59:34 'the way to get a smoother equity curve is to be about 20 percent long-term buy and hold 40 swing forty percent intraday'; cohort 6 1:45:35 'right now I am 20% core, 40% swing and 40% day'). 'All-weather' is his word for how his systems must be built (swing-trading-qa-2, 41 %, no file on this box) and 'something to do in every kind of market' (strategies 05-06, no file). The swing rule in the arc ('bull quiet / bull normal, not volatile') is STRICTER than Ken's measured table (strategies 25:17: every bull box good, sideways quiet good); s32 says so in the voice and states the course's rule as the course's. 'Tomorrow like today' is the owner's sentence; Ken's nearest is 'look one day ahead for the market tendencies' (strategies 20:33). Owner ask 2026-12-02 (as ogtcoursecraft): 'mosaic.app in edge-mobile blends concepts from Ken Long's market mosaic and the ETF theoretical asset allocation model to give signals… find sections in our corpus that explain these concepts in simple terms… a video aimed at the active investor on using these systems to be aware of the seasons in the market, the direction of the wind and to position their core vs swing vs day trade portfolios.' CORPUS: 'market mosaic' is Ken's phrase (strategies 29-37 at 31:54, weekend report at 42:35 and 52:22, daily report at 10:00); the nine-box and Risk Z are his; the four seasons are his (MACD and Risk Z read the same way); core / swing / day and hybrid are his (weekend report 43:19, 2022-10-01 swing patterns 26:56, cohort 6 1:46:35). 'THE DIRECTION OF THE WIND' IS THE OWNER'S FRAMING: no corpus passage says wind, headwind or tailwind about the market; Ken's nearest words are 'when you're looking at the weather in the climate you don't just look at one thing' (weekend report 42:55) and 'the trend is in your favor' (strategies 25:46). The explainers say 'the wind' as our word for the ETF2 count and say so. PICTURE: mosaic.app (edge-mobile apps/mosaic): the desk sheet (today's three words: nine-box, season, % invested, with held-for; the Risk Z dial; week tiles; month ribbons; two years) and the Signals tab (Bull 1/2, Bear 1/2 in cash terms; chart; calendar; after-the-event table). The app classifies nothing: edge-gyre's mosaic engine and edge-sysscq SCQ-013 do; this course quotes what the app shows and computes nothing new. REUSED VERIFIED WINDOWS: wr2 2599-2913, 2913-3155, 4872-4990 (etf2-signal-v2 s24/s11/s12, MAPPED-VERIFIED 2026-11-21); sta 2990-3023 (topical-macd-seasons s01). SPEAKER CHECK DONE (owner by ear, 2026-12-03, the 1:45:18-1:47:58 excerpt: 'all are Ken'): every line of the c6i Q&A the course uses is Ken's own: the 20/40/40 split, core always invested with the BMR, swing employed only when justified, half the swing money to day as a hedge, never below 10 of the 20, always day trading when swing money is on, any volatile and any quiet. Sibling courses: etf2-signal-v2 (the line in depth), topical-macd-seasons (the seasons in depth); this one is the one-page read across all of it. · rev 9 2026-12-07 (beta tester Juan's three notes): (1) ten windows snapped to sentence boundaries; (2) s27a season bands measured from the Risk Z histogram (rz_bands.py), winter no longer over bars above zero; (3) s26a Red River moved to the MACD pane as BB(30,1) on the MACD line.",
- "media_base": "https://storage.googleapis.com/courses.owlgrouptrading.com/_cutroom/market-weather/",
+ "media_base": "https://storage.googleapis.com/ogt-courses-paid/_cutroom/market-weather/",
  "voices": [
   {
    "id": "onyx",
@@ -99,6 +99,50 @@
     "still": "_shared/ken-still.jpg",
     "note": "his camera is a thumbnail about 40 px wide top-right of the whiteboard share (frames 6330, 6400, 6460 s): no croppable tile, his still stands in"
    }
+  },
+  {
+   "id": "vrb",
+   "label": "2022-11-27 special session on reading the daily report",
+   "file": "youtube-vrbNrsRDijE-2022-11-27-special-session-on-reading-the-daily-report.mp4",
+   "proxy": "youtube-vrbNrsRDijE-2022-11-27-special-session-on-reading-the-daily-report.proxy.mp4",
+   "url": "https://www.youtube.com/watch?v=vrbNrsRDijE",
+   "pip": {
+    "still": "_shared/ken-still.jpg",
+    "note": "camera tile not yet checked in this source's windows: his still stands in (owner rule 2026-11-22: 'if the slide has no Ken video, substitute his image')"
+   }
+  },
+  {
+   "id": "sdr",
+   "label": "Swing details and Risk Z: the hybrid swing, the turbo on an open swing",
+   "file": "youtube-QQiLZW_B46c-swing-details-riskz.mp4",
+   "proxy": "youtube-QQiLZW_B46c-swing-details-riskz.proxy.mp4",
+   "url": "https://www.youtube.com/watch?v=QQiLZW_B46c",
+   "pip": {
+    "still": "_shared/ken-still.jpg",
+    "note": "camera tile not yet checked in this source's windows: his still stands in (owner rule 2026-11-22: 'if the slide has no Ken video, substitute his image')"
+   }
+  },
+  {
+   "id": "pbw",
+   "label": "2023-02-15 swing and sniper: the turbo on PBW funds the swing adds",
+   "file": "youtube-VogskAO7Fe4-2023-02-15-swing-and-sniper-pbw.mp4",
+   "proxy": "youtube-VogskAO7Fe4-2023-02-15-swing-and-sniper-pbw.proxy.mp4",
+   "url": "https://www.youtube.com/watch?v=VogskAO7Fe4",
+   "pip": {
+    "still": "_shared/ken-still.jpg",
+    "note": "camera tile not yet checked in this source's windows: his still stands in (owner rule 2026-11-22: 'if the slide has no Ken video, substitute his image')"
+   }
+  },
+  {
+   "id": "3wu",
+   "label": "2023-01-03 STOD lesson, turbo trading in AAPL",
+   "file": "youtube-3WUJTysI1LQ-2023-01-03-s-stod-lesson-on-turbo-trading-in-aapl.mp4",
+   "proxy": "youtube-3WUJTysI1LQ-2023-01-03-s-stod-lesson-on-turbo-trading-in-aapl.proxy.mp4",
+   "url": "https://www.youtube.com/watch?v=3WUJTysI1LQ",
+   "pip": {
+    "still": "_shared/ken-still.jpg",
+    "note": "camera tile not yet checked in this source's windows: his still stands in (owner rule 2026-11-22: 'if the slide has no Ken video, substitute his image')"
+   }
   }
  ],
  "segments": [
@@ -146,7 +190,7 @@
     "kicker": "In this course",
     "title": "Four parts, about 30 minutes",
     "subtitle": "",
-    "body": "Three portfolios | Ken's active model: core, swing, day, on three time horizons, and how he splits his capital\nThe mosaic, four readings | the nine-box market classification, Risk Z, the MACD season, the ETF exposure model: together, the reading of the climate\nEach portfolio and the page | what Ken says each portfolio does with the classification\nOne day ahead | the classification looks one day ahead; it describes today, it does not forecast"
+    "body": "Three portfolios | Ken's active model: core, swing, day, on three time horizons, and how he splits his capital\nThe mosaic, four readings | the nine-box market classification, Risk Z, the MACD season, the ETF exposure model: together, the reading of the climate\nEach portfolio and the page | what each portfolio does with it, what to swing, a turbo on a swing\nOne day ahead | the classification looks one day ahead; it describes today, it does not forecast"
    }
   },
   {
@@ -687,7 +731,7 @@
     "kicker": "Chapter 3",
     "title": "**Each portfolio and the page**",
     "subtitle": "",
-    "body": "What Ken says each portfolio does with the classification: the day portfolio works in every kind of market, the swing portfolio sleeps when the trend is in its favor, the core portfolio stays invested and lets the count manage its risk."
+    "body": "What Ken says each portfolio does with the classification: the day portfolio works in every kind of market, the swing portfolio sleeps when the trend is in its favor, the core portfolio stays invested and lets the count manage its risk. Then what he swings, and a turbo on a swing."
    }
   },
   {
@@ -713,6 +757,142 @@
    "animation_brief": "the 3x3 grid with the swing portfolio's cells in his colors: the three bull cells and sideways-quiet green, the two other sideways gray, the bear row red; the Risk Z seasons strip beside it with 'swing' over spring and summer, 'careful' over fall, 'intraday' over winter; the hedge move as half a bar sliding to the day band; the hand-off arrow to the core",
    "status": "rev 7: drawn (stage), narrator onyx, beats = the VO's sentence starts (anim_gen.py explainer()); the nine-box in the table's verdicts (green up, gray flat, red bad) as said; Risk Z as four season bands; the hedge split; the hand-off under the grid. | every line is Ken's: the table (s22 25:17–26:10), the Risk Z seasons (s27 41:23), the hedge move (s12 1:46:14), the hand-off (s13 27:22). No rule of ours",
    "toc_title": "The swing portfolio: when the trend is in your favor overnight"
+  },
+  {
+   "id": "s32s",
+   "type": "slide",
+   "include": true,
+   "label": "Card: what the swing portfolio trades (rev 10, Erik)",
+   "slide_id": "swingset",
+   "duration": 7,
+   "layout": "chapter",
+   "text": {
+    "kicker": "The swing portfolio · what to trade",
+    "title": "**Ken's tactical trading set**",
+    "subtitle": "",
+    "body": "The symbols he trades again and again. In 2022 he named them: the thirty Dow stocks, a few specials like Tesla, and thirty large-cap ETFs, the S&P sectors among them. Every day his auto framer sorts the set by reward to risk."
+   },
+   "status": "rev 10 (beta feedback 2026-12-14, Erik Moe: 'for swing and turbo there was just a reference that you need to use your trade frame on the symbol ... I wonder if there should be some reference of what symbol set to use or start with for swing and turbo. And maybe an example of a swing trade and when a turbo was added and covered'): every clause is Ken's, s32b (vrb 19:54-20:15) and s32a (wsp 21:22-22:47). OWNER: name where a student gets the CURRENT list (Erik uses 'Ken's tactical list'); not stated here until you say"
+  },
+  {
+   "id": "s32a",
+   "type": "cut",
+   "include": true,
+   "label": "The tactical trading set: the auto framer sorts it by reward to risk; a symbol you specialize in",
+   "source": "wsp",
+   "in": 1281.6,
+   "out": 1367.9,
+   "status": "MAPPED (VTT word stamps 2026-12-14): 'some of these standard fractal patterns uh like the auto framer in which we simply evaluate all our symbols in our tactical trading set every day' 21:22; 'the daily range as a risk, the move to the 10-day high as the standard reward' 21:34; 'that reward to risk ratio itself is the primary sort mechanism' 22:01; 'what's better is if you get a symbol that you trade a lot, that you specialize in, that has one of these swing patterns on them' 22:28; out on 'two separate reasons to really love that swing trade' 22:47 (next word 'So' 22:48). rev 10 (beta feedback 2026-12-14, Erik Moe: 'for swing and turbo there was just a reference that you need to use your trade frame on the symbol ... I wonder if there should be some reference of what symbol set to use or start with for swing and turbo. And maybe an example of a swing trade and when a turbo was added and covered'). Listen pass on the cut owed (rev 9 rule: sentence boundary, tail for the dip)",
+   "quote_anchor": "all our symbols in our tactical trading set every day",
+   "toc_title": "What to swing: the tactical trading set",
+   "transition": {
+    "type": "dip",
+    "dur": 0.6
+   }
+  },
+  {
+   "id": "s32b",
+   "type": "cut",
+   "include": true,
+   "label": "His standard symbols: the Dow 30, specials like Tesla, 30 large-cap ETFs",
+   "source": "vrb",
+   "in": 1193.9,
+   "out": 1215.6,
+   "status": "MAPPED (VTT word stamps 2026-12-14): 'I've taken the standard symbols that I like to trade the 30 elements of the dial [Dow] plus some specials I teased in some specials like Tesla because I'm interested in that one and then 30 large cap ETFs including all the S&P sector' 19:54-20:15; out before 'uh and then this is just measuring' (FailStat, not this course). Caption 'dial' = Dow: card says Dow. rev 10 (beta feedback 2026-12-14, Erik Moe: 'for swing and turbo there was just a reference that you need to use your trade frame on the symbol ... I wonder if there should be some reference of what symbol set to use or start with for swing and turbo. And maybe an example of a swing trade and when a turbo was added and covered'). Short (22 s); listen pass owed",
+   "quote_anchor": "the standard symbols that I like to trade",
+   "toc_title": "Ken's standard symbols",
+   "transition": {
+    "type": "dip",
+    "dur": 0.6
+   }
+  },
+  {
+   "id": "s32t",
+   "type": "slide",
+   "include": true,
+   "label": "Card: core and turbo, in Ken's phrase (rev 10, Erik)",
+   "slide_id": "turbo",
+   "duration": 8,
+   "layout": "chapter",
+   "text": {
+    "kicker": "The swing portfolio · core and turbo",
+    "title": "**A swing, and a turbo on it**",
+    "subtitle": "",
+    "body": "In Ken's phrase core and turbo, the core is the position held overnight, here the swing trade. The turbo is an intraday add in the swing's direction, taken off before the close. Its money buys more swing or offsets the overnight risk. This core is not the core portfolio."
+   },
+   "status": "rev 10 (beta feedback 2026-12-14, Erik Moe: 'for swing and turbo there was just a reference that you need to use your trade frame on the symbol ... I wonder if there should be some reference of what symbol set to use or start with for swing and turbo. And maybe an example of a swing trade and when a turbo was added and covered'): Ken's definition is s32d (sdr 26:01-27:51) and s11 (STA 'add to a swing trade position that's already open and working intraday ... we call that core and turbo'); the last sentence is ours, to keep his two uses of 'core' apart"
+  },
+  {
+   "id": "s32d",
+   "type": "cut",
+   "include": true,
+   "label": "The turbo on an open swing: add intraday in its direction, take it off before the exit",
+   "source": "sdr",
+   "in": 1561.1,
+   "out": 1671.1,
+   "status": "MAPPED (VTT word stamps 2026-12-14): 'the hybrid swing ... connects the swing trade belief systems and how to find good candidates for swing trading' 26:04; 'as long as it's moving on that pathway and hasn't hit the swing trade exit it's an open valid hypothesis and I can add turbo position intraday in the direction of the swing trade and then take that money out before the exit so I'm not carrying additional risk overnight' 26:46-27:07; 'use that either to buy more swing positions or to offset the risk of the overnight risk on the swing trade' 27:17; 'keep adding the turbo back on until such time as the swing trade exit is hit' 27:29; out on 'no more turbo on a closed trade on a closed swing trade' 27:51 ('so in conclusion' 27:51.2: tail is tight, listen pass owed). Opens on 'well uh the hybrid swing which I think is also described in that book' (his book): trim by ear. rev 10 (beta feedback 2026-12-14, Erik Moe: 'for swing and turbo there was just a reference that you need to use your trade frame on the symbol ... I wonder if there should be some reference of what symbol set to use or start with for swing and turbo. And maybe an example of a swing trade and when a turbo was added and covered')",
+   "quote_anchor": "I can add turbo position intraday in the direction of the swing trade",
+   "toc_title": "The turbo on an open swing",
+   "transition": {
+    "type": "dip",
+    "dur": 0.6
+   }
+  },
+  {
+   "id": "s32e",
+   "type": "cut",
+   "include": true,
+   "label": "PBW 2023-02-15 (1 of 2): the swing was on; a turbo, a re-entry, about 6R intraday",
+   "source": "pbw",
+   "in": 810.6,
+   "out": 859.3,
+   "status": "MAPPED (VTT word stamps 2026-12-14): 'this is the turbo on PBW because so you saw that we had the swing position in and then I was just noticing this thing was not failing at all so I said well this could be a chance for a turbo position' 13:31; 'a couple R to start funding the swing position that I wanted to add' 13:50; 'those two trades there generate about 6R intraday and that gives me the risk capital to fund the two additional swing positions that I elected to hold overnight' 14:04-14:19. HIS FIGURES (6R), his own trade as he reports it: glossed on screen as his, not computed here (outcome rule). Cut at 14:19 before 'so if you remember back from the original swing 30 minute Devon energy' (he misnames, then corrects to PBW, 14:21-14:53). rev 10 (beta feedback 2026-12-14, Erik Moe: 'for swing and turbo there was just a reference that you need to use your trade frame on the symbol ... I wonder if there should be some reference of what symbol set to use or start with for swing and turbo. And maybe an example of a swing trade and when a turbo was added and covered')",
+   "quote_anchor": "we had the swing position in",
+   "toc_title": "A swing on PBW, and a turbo on it",
+   "transition": {
+    "type": "dip",
+    "dur": 0.6
+   }
+  },
+  {
+   "id": "s32e2",
+   "type": "cut",
+   "include": true,
+   "label": "PBW 2023-02-15 (2 of 2): the turbo comes off, 20 percent funds the overnight adds",
+   "source": "pbw",
+   "in": 893.4,
+   "out": 935.5,
+   "status": "MAPPED (VTT word stamps 2026-12-14): 'these two positions got funded by the six R on the intraday' 14:53; 'turbo allows me to raise the capital when I take off the intraday position it allows me to keep twenty percent and now both of these additions which I'm holding overnight were funded by the intraday money so that's an example of core and turbo trading' 15:02-15:24; out on 'funded the overnight holds by keeping 20 percent' 15:35 ('and then finally' 15:35.6, tail tight, listen pass owed). rev 10 (beta feedback 2026-12-14, Erik Moe: 'for swing and turbo there was just a reference that you need to use your trade frame on the symbol ... I wonder if there should be some reference of what symbol set to use or start with for swing and turbo. And maybe an example of a swing trade and when a turbo was added and covered')",
+   "quote_anchor": "that's an example of core and turbo trading",
+   "toc_title": "The turbo comes off and pays for the swing",
+   "transition": {
+    "type": "dip",
+    "dur": 0.6
+   }
+  },
+  {
+   "id": "s32f",
+   "type": "cut",
+   "include": false,
+   "label": "ALT (OFF): AAPL 2023-01-03, a member's swing frame funded by an intraday turbo short (the whole case, 8:22)",
+   "source": "3wu",
+   "in": 12.5,
+   "out": 516.0,
+   "status": "MAPPED (VTT word stamps 2026-12-14), OFF: 'I want to start off with a case study that shows the connection between our weekend strategy podcast where we're looking at swing trade frames and intraday trading as a way to really highlight what we mean by core and turbo' 0:13; Charles's daily + 65-minute frame, MMRB at 129, targets 136/123; the intraday short, adds, 'harvest 80 percent of it to make bank and then keep twenty percent as a way to get well started in a swing trade' 2:52; 'that illustrates the idea of core being the swing position that is set up by the 65-minute and the daily chart and then the turbo' 8:04; out on 'that's a quick look at core and turbo' 8:35. A MEMBER'S frame (Charles), carded as such if used. Turbo first, then the swing: the other direction from PBW. intraday-decision-tree-2-v2 s36/s36a already carry 4:00-8:00. Owner picks",
+   "quote_anchor": "what we mean by core and turbo",
+   "toc_title": "A swing frame funded by a turbo: AAPL"
+  },
+  {
+   "id": "s32o",
+   "type": "outcome",
+   "include": false,
+   "mode": "frame_replay",
+   "label": "OUTCOME (NOT COMPUTED, OFF): the PBW swing after 2023-02-15, frame vs price",
+   "voice": "onyx",
+   "vo_script": "",
+   "est_duration": 30,
+   "status": "NOT COMPUTED. Outcome rule: publish the outcome for every featured frame. Needs the swing frame's levels read off his chart in s32e (entry, stop, target), then PBW split-adjusted daily bars from 2023-02-15 until the stop or target: frame vs price only, never his P&L. Off until computed",
+   "toc_title": "What PBW did next"
   },
   {
    "id": "s33",
