@@ -1,9 +1,9 @@
 {
  "schema": "coursecraft-plan-v2",
  "course": "market-weather-v2",
- "revision": 10,
+ "revision": 11,
  "revised": "2026-12-14",
- "status": "DRAFT rev10 (2026-12-14, beta feedback Erik Moe): ch3 swing section gains what to trade (the tactical trading set, wsp; his standard symbols, vrb) and core and turbo on an open swing (his definition, sdr; his own PBW 2023-02-15 turbo funding the swing adds, two cuts); two cards in his words; AAPL member case as an OFF alt; PBW outcome NOT COMPUTED, off. New cuts have no twins yet; listen pass owed on every new in/out. | DRAFT rev6 (2026-12-03): animated twins for every spoken window (anim-overdub, stage): drawn from scratch where his screen is under pen (Strategies 29-37, cohort 6, the MACD doc, the STA interview face to camera), drawn ON his report page where it is clean (weekend report), his live tile on the STA windows and his still elsewhere; the clean-chart cuts (wsp, s24, s29) stay ON with their twins OFF; s28 trimmed to 51:59 (it overlapped s29). Student text says 'readings' and 'portfolio'. Every rule spoken is Ken's. Nothing built; outcome segment NOT COMPUTED and off",
+ "status": "DRAFT rev11 (2026-12-14): animated twins for the five new windows (s41a-s45a, stage); s41-s43 twin ON / cut OFF (whiteboard, spreadsheet, face to camera), s44-s45 cut ON / twin OFF (his PBW charts readable); new segments renumbered s40-s47; s40 card names Ken's daily report as the source of the current set. | DRAFT rev10 (2026-12-14, beta feedback Erik Moe): ch3 swing section gains what to trade (the tactical trading set, wsp; his standard symbols, vrb) and core and turbo on an open swing (his definition, sdr; his own PBW 2023-02-15 turbo funding the swing adds, two cuts); two cards in his words; AAPL member case as an OFF alt; PBW outcome NOT COMPUTED, off. New cuts have no twins yet; listen pass owed on every new in/out. | DRAFT rev6 (2026-12-03): animated twins for every spoken window (anim-overdub, stage): drawn from scratch where his screen is under pen (Strategies 29-37, cohort 6, the MACD doc, the STA interview face to camera), drawn ON his report page where it is clean (weekend report), his live tile on the STA windows and his still elsewhere; the clean-chart cuts (wsp, s24, s29) stay ON with their twins OFF; s28 trimmed to 51:59 (it overlapped s29). Student text says 'readings' and 'portfolio'. Every rule spoken is Ken's. Nothing built; outcome segment NOT COMPUTED and off",
  "title": "Market Weather: A Simple Model of the Investing Climate",
  "topic_class": "regime_lens: Ken Long's market mosaic (the nine-box classification, the MACD seasons, Risk Z) and the ETF2 theoretical exposure count, read together on one page (mosaic.app, the desk sheet MA-005 and the Signals tab MA-006), so an active investor knows the season, how much of the world is above trend, and how to posture a core, a swing and a day-trading portfolio",
  "store_sku": "market-weather",
@@ -118,8 +118,8 @@
    "proxy": "youtube-QQiLZW_B46c-swing-details-riskz.proxy.mp4",
    "url": "https://www.youtube.com/watch?v=QQiLZW_B46c",
    "pip": {
-    "still": "_shared/ken-still.jpg",
-    "note": "camera tile not yet checked in this source's windows: his still stands in (owner rule 2026-11-22: 'if the slide has no Ken video, substitute his image')"
+    "crop": "iw*0.33:ih*0.33:iw*0.515:ih*0.17",
+    "note": "Ken in the top-right gallery tile (red shirt, headset), full-size, speaking with his hands (frames 1565, 1600, 1640, 1650 s at 1280x720; tile content x 659-1081, y 122-360): his live tile. Speaker by sight and by his 'that book ... my description of reasonable swing trade strategies'; confirm by ear in the cutroom"
    }
   },
   {
@@ -759,7 +759,7 @@
    "toc_title": "The swing portfolio: when the trend is in your favor overnight"
   },
   {
-   "id": "s32s",
+   "id": "s40",
    "type": "slide",
    "include": true,
    "label": "Card: what the swing portfolio trades (rev 10, Erik)",
@@ -770,14 +770,14 @@
     "kicker": "The swing portfolio · what to trade",
     "title": "**Ken's tactical trading set**",
     "subtitle": "",
-    "body": "The symbols he trades again and again. In 2022 he named them: the thirty Dow stocks, a few specials like Tesla, and thirty large-cap ETFs, the S&P sectors among them. Every day his auto framer sorts the set by reward to risk."
+    "body": "The symbols he trades again and again. In 2022 he named them: the thirty Dow stocks, a few specials like Tesla, and thirty large-cap ETFs, the S&P sectors among them. Every day his auto framer sorts the set by reward to risk. Today's set is in Ken's daily report."
    },
-   "status": "rev 10 (beta feedback 2026-12-14, Erik Moe: 'for swing and turbo there was just a reference that you need to use your trade frame on the symbol ... I wonder if there should be some reference of what symbol set to use or start with for swing and turbo. And maybe an example of a swing trade and when a turbo was added and covered'): every clause is Ken's, s32b (vrb 19:54-20:15) and s32a (wsp 21:22-22:47). OWNER: name where a student gets the CURRENT list (Erik uses 'Ken's tactical list'); not stated here until you say"
+   "status": "rev 10 (beta feedback 2026-12-14, Erik Moe: 'for swing and turbo there was just a reference that you need to use your trade frame on the symbol ... I wonder if there should be some reference of what symbol set to use or start with for swing and turbo. And maybe an example of a swing trade and when a turbo was added and covered'): every clause is Ken's, s42 (vrb 19:54-20:15) and s41 (wsp 21:22-22:47). · rev 11: the current set is in Ken's daily report (owner, 2026-12-14: \"Ken's daily report is the source\")"
   },
   {
-   "id": "s32a",
+   "id": "s41",
    "type": "cut",
-   "include": true,
+   "include": false,
    "label": "The tactical trading set: the auto framer sorts it by reward to risk; a symbol you specialize in",
    "source": "wsp",
    "in": 1281.6,
@@ -791,9 +791,27 @@
    }
   },
   {
-   "id": "s32b",
-   "type": "cut",
+   "id": "s41a",
+   "type": "overdub",
    "include": true,
+   "label": "ALT animated: The tactical trading set: the auto framer sorts it by reward to risk; a symbol you specialize in",
+   "source": "wsp",
+   "in": 1281.6,
+   "out": 1367.9,
+   "animation_brief": "his tactical trading set as a list of rows, each with its risk (the daily range) and reward (the move to the 10-day high); the rows re-sort by reward to risk; the top one rides its trend; a star on a symbol he trades a lot; Two reasons boxed",
+   "status": "rev 11 (owner 2026-12-14: \"give me animated twins\"): stage under the lesson rules, beats on his words (anim_gen.py); his whiteboard under pen (21:22-22:47): twin ON, cut OFF by the course rule; pick per segment in the cutroom",
+   "pip": true,
+   "toc_title": "What to swing: the tactical trading set",
+   "transition": {
+    "type": "dip",
+    "dur": 0.6
+   },
+   "quote_anchor": "all our symbols in our tactical trading set every day"
+  },
+  {
+   "id": "s42",
+   "type": "cut",
+   "include": false,
    "label": "His standard symbols: the Dow 30, specials like Tesla, 30 large-cap ETFs",
    "source": "vrb",
    "in": 1193.9,
@@ -807,7 +825,25 @@
    }
   },
   {
-   "id": "s32t",
+   "id": "s42a",
+   "type": "overdub",
+   "include": true,
+   "label": "ALT animated: His standard symbols: the Dow 30, specials like Tesla, 30 large-cap ETFs",
+   "source": "vrb",
+   "in": 1193.9,
+   "out": 1215.6,
+   "animation_brief": "three groups drawn as counted marks: the Dow 30 (30), specials like Tesla (one named chip), 30 large-cap ETFs (30), the S&P sectors among them as a label (no count: he gives none)",
+   "status": "rev 11 (owner 2026-12-14: \"give me animated twins\"): stage under the lesson rules, beats on his words (anim_gen.py); his FailStat spreadsheet on screen (the list is not the picture): twin ON, cut OFF; pick per segment in the cutroom",
+   "pip": true,
+   "toc_title": "Ken's standard symbols",
+   "transition": {
+    "type": "dip",
+    "dur": 0.6
+   },
+   "quote_anchor": "the standard symbols that I like to trade"
+  },
+  {
+   "id": "s40b",
    "type": "slide",
    "include": true,
    "label": "Card: core and turbo, in Ken's phrase (rev 10, Erik)",
@@ -820,12 +856,12 @@
     "subtitle": "",
     "body": "In Ken's phrase core and turbo, the core is the position held overnight, here the swing trade. The turbo is an intraday add in the swing's direction, taken off before the close. Its money buys more swing or offsets the overnight risk. This core is not the core portfolio."
    },
-   "status": "rev 10 (beta feedback 2026-12-14, Erik Moe: 'for swing and turbo there was just a reference that you need to use your trade frame on the symbol ... I wonder if there should be some reference of what symbol set to use or start with for swing and turbo. And maybe an example of a swing trade and when a turbo was added and covered'): Ken's definition is s32d (sdr 26:01-27:51) and s11 (STA 'add to a swing trade position that's already open and working intraday ... we call that core and turbo'); the last sentence is ours, to keep his two uses of 'core' apart"
+   "status": "rev 10 (beta feedback 2026-12-14, Erik Moe: 'for swing and turbo there was just a reference that you need to use your trade frame on the symbol ... I wonder if there should be some reference of what symbol set to use or start with for swing and turbo. And maybe an example of a swing trade and when a turbo was added and covered'): Ken's definition is s43 (sdr 26:01-27:51) and s11 (STA 'add to a swing trade position that's already open and working intraday ... we call that core and turbo'); the last sentence is ours, to keep his two uses of 'core' apart"
   },
   {
-   "id": "s32d",
+   "id": "s43",
    "type": "cut",
-   "include": true,
+   "include": false,
    "label": "The turbo on an open swing: add intraday in its direction, take it off before the exit",
    "source": "sdr",
    "in": 1561.1,
@@ -839,7 +875,25 @@
    }
   },
   {
-   "id": "s32e",
+   "id": "s43a",
+   "type": "overdub",
+   "include": true,
+   "label": "ALT animated: The turbo on an open swing: add intraday in its direction, take it off before the exit",
+   "source": "sdr",
+   "in": 1561.1,
+   "out": 1671.1,
+   "animation_brief": "a swing trade on a few days: entry, the swing exit below, the target above; each day the move holds an intraday turbo goes on in its direction and comes off before the close; the money goes to more swing or offsets its overnight risk; the exit is hit and the chapter closes, no more turbo",
+   "status": "rev 11 (owner 2026-12-14: \"give me animated twins\"): stage under the lesson rules, beats on his words (anim_gen.py); face to camera (a Zoom gallery, no chart): twin ON, cut OFF, his live tile top-right (as the STA twins); pick per segment in the cutroom",
+   "pip": true,
+   "toc_title": "The turbo on an open swing",
+   "transition": {
+    "type": "dip",
+    "dur": 0.6
+   },
+   "quote_anchor": "I can add turbo position intraday in the direction of the swing trade"
+  },
+  {
+   "id": "s44",
    "type": "cut",
    "include": true,
    "label": "PBW 2023-02-15 (1 of 2): the swing was on; a turbo, a re-entry, about 6R intraday",
@@ -855,7 +909,25 @@
    }
   },
   {
-   "id": "s32e2",
+   "id": "s44a",
+   "type": "overdub",
+   "include": false,
+   "label": "ALT animated: PBW 2023-02-15 (1 of 2): the swing was on; a turbo, a re-entry, about 6R intraday",
+   "source": "pbw",
+   "in": 810.6,
+   "out": 859.3,
+   "animation_brief": "the swing position held (daily band) above an intraday path that does not fail: the turbo entry, a re-entry second position (about 4R), about 6R for the day in the right column as HIS figure; two swing chips appear funded",
+   "status": "rev 11 (owner 2026-12-14: \"give me animated twins\"): stage under the lesson rules, beats on his words (anim_gen.py); his PBW charts are readable with a few pen marks (13:31-14:19): cut ON, twin OFF by the course rule; the owner picks; pick per segment in the cutroom",
+   "pip": true,
+   "toc_title": "A swing on PBW, and a turbo on it",
+   "transition": {
+    "type": "dip",
+    "dur": 0.6
+   },
+   "quote_anchor": "we had the swing position in"
+  },
+  {
+   "id": "s45",
    "type": "cut",
    "include": true,
    "label": "PBW 2023-02-15 (2 of 2): the turbo comes off, 20 percent funds the overnight adds",
@@ -871,7 +943,25 @@
    }
   },
   {
-   "id": "s32f",
+   "id": "s45a",
+   "type": "overdub",
+   "include": false,
+   "label": "ALT animated: PBW 2023-02-15 (2 of 2): the turbo comes off, 20 percent funds the overnight adds",
+   "source": "pbw",
+   "in": 893.4,
+   "out": 935.5,
+   "animation_brief": "the turbo position taken off: 80 percent banked, 20 percent kept; the kept 20 becomes the two overnight additions; Core and turbo boxed in his words",
+   "status": "rev 11 (owner 2026-12-14: \"give me animated twins\"): stage under the lesson rules, beats on his words (anim_gen.py); his PBW chart (14:53-15:35): cut ON, twin OFF by the course rule; the owner picks; pick per segment in the cutroom",
+   "pip": true,
+   "toc_title": "The turbo comes off and pays for the swing",
+   "transition": {
+    "type": "dip",
+    "dur": 0.6
+   },
+   "quote_anchor": "that's an example of core and turbo trading"
+  },
+  {
+   "id": "s46",
    "type": "cut",
    "include": false,
    "label": "ALT (OFF): AAPL 2023-01-03, a member's swing frame funded by an intraday turbo short (the whole case, 8:22)",
@@ -883,7 +973,7 @@
    "toc_title": "A swing frame funded by a turbo: AAPL"
   },
   {
-   "id": "s32o",
+   "id": "s47",
    "type": "outcome",
    "include": false,
    "mode": "frame_replay",
@@ -891,7 +981,7 @@
    "voice": "onyx",
    "vo_script": "",
    "est_duration": 30,
-   "status": "NOT COMPUTED. Outcome rule: publish the outcome for every featured frame. Needs the swing frame's levels read off his chart in s32e (entry, stop, target), then PBW split-adjusted daily bars from 2023-02-15 until the stop or target: frame vs price only, never his P&L. Off until computed",
+   "status": "NOT COMPUTED. Outcome rule: publish the outcome for every featured frame. Needs the swing frame's levels read off his chart in s44 (entry, stop, target), then PBW split-adjusted daily bars from 2023-02-15 until the stop or target: frame vs price only, never his P&L. Off until computed",
    "toc_title": "What PBW did next"
   },
   {
