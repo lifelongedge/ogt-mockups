@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>s018a · the daily shape: prep before, review after, the time between</title>
+<style>
+  :root { --bg:#000; --fg:#f2f5f7; --muted:#9aa7b0; --border:rgba(255,255,255,0.12); --accent:#F2D06B;
+          --ok:#4ade80; --dn:#f87171; --card:#000; --blue:#7baad4; }
+  html, body { margin:0; background:var(--bg); overflow:hidden; }
+  #stage { position:relative; width:1280px; height:720px; background:var(--bg); color:var(--fg);
+           font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif; overflow:hidden; }
+  #cap { position:absolute; left:40px; right:40px; top:22px; font-size:34px; font-weight:600; letter-spacing:-.01em; line-height:1.15; z-index:3; }
+  #cap em { font-style:normal; color:var(--accent); }
+  #sub { position:absolute; left:40px; width:1000px; top:686px; font-size:17px; color:var(--muted); line-height:1.3; z-index:3; }
+  #scene { position:absolute; left:0; top:96px; width:1160px; height:530px; overflow:visible; transform:scale(1.1034); transform-origin:0 0; }
+  #svg { position:absolute; inset:0; }
+  #fade { position:absolute; inset:0; background:var(--bg); pointer-events:none; opacity:0; z-index:4; }
+  #pip { position:absolute; left:950px; top:22px; width:300px; height:169px; border:1px solid rgba(255,255,255,0.35); border-radius:4px;
+         display:none; color:var(--muted); font-size:13px; text-align:center; line-height:169px; z-index:3; background:#000; }
+  .pip #pip { display:block; } .pip #cap { right:360px; font-size:31px; }
+  text { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif; } svg { fill:#f2f5f7; }
+  .mono { font-family:ui-monospace,Menlo,Consolas,monospace; }
+  .serif { font-family:Georgia,"DejaVu Serif","Times New Roman",serif; }
+  .hand { font-family:Caveat,cursive; font-weight:600; }
+  @font-face { font-family:"Caveat"; font-weight:400 700; src:local("Caveat"), url(https://fonts.gstatic.com/s/caveat/v23/Wnz6HAc5bAfYB2Q7ZjYY.woff2) format("woff2"); }
+  /* the seal slot: the chapter counter bottom-right (the brand mark joins it when the owner picks one) */
+  #seal { position:absolute; right:40px; top:688px; font-size:15px; letter-spacing:.08em; color:var(--muted); z-index:3; font-family:ui-monospace,Menlo,Consolas,monospace; }
+  #third { display:none; }
+</style>
+</head>
+<body>
+<div id="stage" class="pip">
+  <div id="cap"></div>
+  <div id="pip">Ken on camera, composited at render</div>
+  <div id="scene"><svg id="svg" width="1160" height="530" viewBox="0 0 1160 530"></svg></div>
+  <div id="third"></div>
+  <div id="sub"></div>
+  <div id="seal">chapter 2 of 7</div>
+  <div id="fade"></div>
+</div>
+<script>
+const BUILD = 's018a-1';
+console.log('[s018a] build', BUILD);
+// Overdub twin of s018: Ken's audio strat0104 398.0→532.0; t is seconds after the in-point.
+// Beat times read from the VTT cues on 2026-12-16 (tools/cutroom/37-strategies-v2/transcript-strat0104.json).
+window.ANIM_DURATION = 134.0;
+const ACC='#F2D06B', FG='#f2f5f7', MUT='#9aa7b0', OK='#4ade80', DN='#f87171', BLUE='#7baad4', BRD='rgba(255,255,255,.18)', CARD='#000', TXS=1.1, WRAP=['',''];
+const W=1160, H=530;
+const $ = id => document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const ease=u=>{u=clamp(u,0,1);return u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;};
+const lerp=(a,b,u)=>a+(b-a)*u;
+const pr=(t,t0,d)=>ease((t-t0)/(d||0.6));          // eased progress 0..1 from t0 over d seconds
+const on=(t,t0)=>t>=t0;
+const op=(t,t0,d)=>clamp((t-t0)/(d||0.5),0,1);      // linear opacity ramp
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const txt=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${(o.sz||20)*TXS}" fill="${o.c||FG}" opacity="${o.o==null?1:o.o}" text-anchor="${o.a||'start'}" font-weight="${o.w||400}" class="${o.cls||''}" ${o.extra||''}>${esc(s)}</text>`;
+const rect=(x,y,w,h,o={})=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r==null?6:o.r}" fill="${o.f||'none'}" stroke="${o.s||'none'}" stroke-width="${o.sw||1.5}" opacity="${o.o==null?1:o.o}" ${o.dash?`stroke-dasharray="${o.dash}"`:''} ${o.extra||''}/>`;
+const circ=(x,y,r,o={})=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${o.f||FG}" stroke="${o.s||'none'}" stroke-width="${o.sw||1.5}" opacity="${o.o==null?1:o.o}"/>`;
+const line=(x1,y1,x2,y2,o={})=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${o.s||MUT}" stroke-width="${o.sw||2}" opacity="${o.o==null?1:o.o}" ${o.dash?`stroke-dasharray="${o.dash}"`:''} stroke-linecap="round"/>`;
+const path=(d,o={})=>`<path d="${d}" fill="${o.f||'none'}" stroke="${o.s||FG}" stroke-width="${o.sw||2}" opacity="${o.o==null?1:o.o}" stroke-linecap="round" stroke-linejoin="round" ${o.dash?`stroke-dasharray="${o.dash}"`:''}/>`;
+const arrow=(x1,y1,x2,y2,o={})=>{const a=Math.atan2(y2-y1,x2-x1),h=10;return line(x1,y1,x2,y2,o)+path(`M${x2} ${y2} L${x2-h*Math.cos(a-0.5)} ${y2-h*Math.sin(a-0.5)} M${x2} ${y2} L${x2-h*Math.cos(a+0.5)} ${y2-h*Math.sin(a+0.5)}`,{s:o.s||MUT,sw:o.sw||2,o:o.o});};
+// a labelled box that grows in from t0
+const box=(t,t0,x,y,w,h,label,o={})=>{const u=pr(t,t0,0.5);if(u<=0)return '';const ww=w*u,hh=h;return rect(x+(w-ww)/2,y,ww,hh,{s:o.s||BRD,f:o.f||'rgba(255,255,255,.02)',sw:o.sw||1.5,o:u})+(u>.6?txt(x+w/2,y+h/2+(o.sz||20)/3,label,{a:'middle',sz:o.sz||20,c:o.c||FG,o:op(t,t0+.3,.3),w:o.w||500}):'');};
+// deterministic pseudo-random
+function rng(seed){let s=seed*9301+49297;return()=>{s=(s*9301+49297)%233280;return s/233280;};}
+// a herd of dots in a region; drift is a slow deterministic wander
+function herd(n,seed,x,y,w,h){const r=rng(seed);const pts=[];for(let i=0;i<n;i++)pts.push({x:x+r()*w,y:y+r()*h,p:r()*6.28,q:r()*6.28});return pts;}
+const wander=(p,t,amp)=>[p.x+Math.sin(t*0.9+p.p)*amp,p.y+Math.cos(t*0.7+p.q)*amp];
+// typewriter: the first k chars of s by time
+const type=(s,t,t0,cps)=>s.slice(0,Math.max(0,Math.floor((t-t0)*(cps||28))));
+// a list that reveals one row per step seconds from t0
+// --- the lesson helpers (2026-11-21, read from the Stanford "Probability for AI" screens) ---
+// the question the window answers, top-left of the scene, serif, amber
+const headY=(o={})=>{if(typeof CAPFREE!=='undefined'&&CAPFREE)return o.y||44;const capH=($('cap')||{}).offsetHeight||0;return Math.max(o.y||44,(capH-68)/1.1034+32);};
+const head=(t,t0,q,o={})=>{const a=op(t,t0,.5);if(a<=0)return '';return txt(o.x||40,headY(o),q,{sz:o.sz||30,c:o.c||ACC,w:600,o:a,cls:'serif'});};
+const bridge=(t,t0,s,o={})=>{const a=op(t,t0+.4,.6);if(a<=0)return '';const x=o.x||40,y=headY(o)+(o.dy||33);return txt(x,y,'in trading:',{sz:o.sz||24,c:MUT,o:a,cls:'hand'})+txt(x+(o.gap||128),y,s,{sz:o.sz||24,c:o.c||FG,o:a*.92,cls:'hand'});};   // the metaphor named as the trade, under the head, for the whole scene (lesson rule 8)   // under a three-line caption the question steps down
+// where to look: a soft ring that glides to the element of the beat. pts=[[t0,x,y],...]; it holds for o.hold s (default 5) after each beat
+function focus(t,pts,o={}){let cur=null,prev=null;for(const p of pts){if(t>=p[0]){prev=cur;cur=p;}}if(!cur)return '';const age=t-cur[0];if(age>(o.hold||5))return '';
+  const u=prev?pr(t,cur[0],.6):1;const x=prev?lerp(prev[1],cur[1],u):cur[1],y=prev?lerp(prev[2],cur[2],u):cur[2];const r=(o.r||22)+Math.sin(t*4)*2;const a=op(t,cur[0],.3)*(age>(o.hold||5)-.6?((o.hold||5)-age)/.6:1);
+  return circ(x,y,r,{f:'none',s:o.c||ACC,sw:2.5,o:a*.9})+circ(x,y,4,{f:o.c||ACC,o:a});}
+// the boxed definition, once the intuition has landed: a serif title and his words under it
+function defn(t,t0,x,y,w,title,lines,o={}){const u=pr(t,t0,.6);if(u<=0)return '';const lh=o.lh||28,h=(o.pad||22)*2+34+lines.length*lh;let s=rect(x,y,w,h,{r:8,s:o.s||FG,sw:2,f:o.f||'rgba(255,255,255,.03)',o:u});
+  if(u>.5){const a=op(t,t0+.3,.4);s+=txt(x+(o.pad||22),y+(o.pad||22)+22,title,{sz:o.sz||26,c:o.c||FG,w:600,o:a,cls:'serif'});lines.forEach((ln,i)=>{s+=txt(x+(o.pad||22),y+(o.pad||22)+34+22+i*lh,ln,{sz:o.lsz||20,c:o.lc||FG,o:op(t,t0+.5+i*.25,.4)});});}return s;}
+// the aside, in a second register: handwritten, amber, a little tilted (sparingly: his aside, not the framework)
+const aside=(t,t0,x,y,s,o={})=>{const a=op(t,t0,.5);return a<=0?'':`<g transform="rotate(${o.rot==null?-2:o.rot} ${x} ${y})">`+txt(x,y,s,{sz:o.sz||24,c:o.c||ACC,o:a*(o.o==null?1:o.o),a:o.a||'start',cls:'hand'})+'</g>';};
+// the recall box: an earlier figure back, small, in a corner, for a few seconds (draw the figure with its own helper inside g)
+function recall(t,t0,x,y,w,h,label,inner,o={}){const a=op(t,t0,.5)*(o.until&&t>o.until?clamp(1-(t-o.until)/.6,0,1):1);if(a<=0)return '';
+  return rect(x,y,w,h,{r:8,s:MUT,sw:1.5,f:'rgba(255,255,255,.03)',o:a,dash:'4 4'})+txt(x+12,y+20,label,{sz:14,c:MUT,o:a})+`<g opacity="${a}" transform="translate(${x} ${y+28}) scale(${o.sc||.5})">${inner}</g>`;}
+function list(t,t0,step,items,x,y,o={}){let out='';items.forEach((s,i)=>{const o1=op(t,t0+i*step,0.4);if(o1>0)out+=txt(x,y+i*(o.lh||34),s,{sz:o.sz||22,c:o.c||FG,o:o1,w:o.w||400});});return out;}
+
+const BEATS = [[0.2, "<em>Daily preparation</em>: the process of mental, emotional and physical preparation", ""], [7.6, "that <em>supports your execution</em> and sets you up for the daily after-action review", ""], [20.2, "the energy, the will, the discipline and the <em>accountability partner</em>", ""], [41.4, "you're not done until you've <em>put your tools away</em> and cleaned your workspace", ""], [58.2, "re-packing and <em>getting set for the next day</em> before you're done today", ""], [63.0, "<em>Daily time management</em>, number four", ""], [65.4, "that <em>rigorous and ruthless budgeting</em> of your time", ""], [70.1, "doing those things that <em>add value</em>, eliminating those that don't", ""], [74.8, "it's that <em>value chain analysis</em>: what is making a difference", ""], [85.2, "time is that only <em>non-recoverable resource</em>", ""], [89.7, "you can pay for everything else, but you <em>can't buy back the time</em> that's gone", ""], [100.0, "that's the next form; five, six and seven tomorrow", "The strategies text on his screen."]];
+// WARP (optional): [[t_voice, t_authored], …] knots from the voice-over's words; the scene was authored on an estimate
+const WARP = null;
+const warpT = t => { if (!WARP) return t; for (let i = 1; i < WARP.length; i++) if (t <= WARP[i][0]) {
+  const [a0, b0] = WARP[i - 1], [a1, b1] = WARP[i]; return b0 + (b1 - b0) * (t - a0) / Math.max(1e-6, a1 - a0); }
+  return WARP[WARP.length - 1][1]; };
+
+// one colour per quantity, for the whole course
+const KEY=ACC, RISK=DN, RULE=OK, MIND=BLUE, COST=MUT;
+const lab=(t,t0,x,y,s,o={})=>{const a=op(t,t0,o.d||.5);return a<=0?'':txt(x,y,s,{...o,o:a*(o.o==null?1:o.o)});};
+const pill=(x,y,s,o={})=>{const w=(o.w||s.length*12+28);return rect(x-w/2,y-19,w,38,{r:19,s:o.s||BRD,f:o.f||'rgba(255,255,255,.03)',sw:2,o:o.o==null?1:o.o})+txt(x,y+7,s,{a:'middle',sz:o.sz||20,c:o.c||FG,o:o.o==null?1:o.o,w:o.wt||500});};
+const lpill=(t,t0,x,y,s,o={})=>{const a=op(t,t0,.5);return a<=0?'':pill(x,y,s,{...o,o:a*(o.o==null?1:o.o)});};
+const person=(x,y,o={})=>circ(x,y-14,9,{f:'none',s:o.c||FG,sw:2.5,o:o.o==null?1:o.o})+path(`M${x-16} ${y+22} C${x-16} ${y} ${x+16} ${y} ${x+16} ${y+22}`,{s:o.c||FG,sw:2.5,o:o.o==null?1:o.o});
+const tick=(x,y,o={})=>path(`M${x-9} ${y} L${x-3} ${y+7} L${x+10} ${y-9}`,{s:o.c||RULE,sw:3,o:o.o==null?1:o.o});
+const cross=(x,y,o={})=>line(x-8,y-8,x+8,y+8,{s:o.c||RISK,sw:3,o:o.o==null?1:o.o})+line(x-8,y+8,x+8,y-8,{s:o.c||RISK,sw:3,o:o.o==null?1:o.o});
+const brick=(x,y,o={})=>rect(x,y,64,30,{r:3,f:o.f||'rgba(248,180,110,.18)',s:o.c||ACC,sw:2,o:o.o==null?1:o.o});
+// a small histogram: bars over -1R..+3R, heights given
+function hist(x,y,w,h,bars,o={}){const a=o.o==null?1:o.o;let s=line(x,y+h,x+w,y+h,{s:MUT,sw:2,o:a});const bw=w/bars.length;bars.forEach((b,i)=>{s+=rect(x+i*bw+3,y+h-b*h,bw-6,b*h,{r:2,f:i===0?'rgba(248,113,113,.6)':(i<3?'rgba(255,255,255,.35)':'rgba(74,222,128,.55)'),o:a});});s+=txt(x,y+h+22,'-1R',{sz:17,c:MUT,o:a})+txt(x+w,y+h+22,'+3R',{sz:17,c:MUT,o:a,a:'end'});return s;}
+// a radar: ring, sweep by t, a blip after t0
+function radar(t,x,y,r,blipT,o={}){const a=o.o==null?1:o.o;let s=circ(x,y,r,{f:'rgba(255,255,255,.02)',s:BRD,sw:2,o:a})+circ(x,y,r*.5,{f:'none',s:BRD,sw:1.5,o:a*.7});const ang=t*1.2;s+=line(x,y,x+r*Math.cos(ang),y+r*Math.sin(ang),{s:RULE,sw:2.5,o:a*.8});if(blipT!=null&&t>=blipT){const b=op(t,blipT,.3);s+=circ(x+r*.55,y-r*.35,7+Math.sin(t*6)*2,{f:KEY,o:b});}return s;}
+
+function draw(t){
+  let s='';
+  s += head(t,0.2,'What surrounds the trade each day?')+bridge(t,0.2,"prepare before the open, review after the close");
+  const x0=40, y=250, w=700, h=70; const parts=[['prepare',0.2,MIND],['execute',7.6,FG],['assess',10.7,RULE],['tools away',41.4,KEY]];
+  const pw=w/4;
+  parts.forEach((p,i)=>{const a=op(t,p[1],.5); if(a<=0) return; s+=rect(x0+i*pw,y,pw-6,h,{r:8,f:'rgba(255,255,255,.04)',s:p[2],sw:2.5,o:a}); s+=txt(x0+i*pw+pw/2-3,y+44,p[0],{a:'middle',sz:24,c:p[2],o:a});});
+  s += lab(t,0.2,x0,y-18,'',{sz:20,c:MUT}); s += lab(t,0.2,x0+w,y+h+28,'one trading day',{sz:18,c:MUT,a:'end'});
+  s += lab(t,2.7,x0,y+h+40,'mental · emotional · physical',{sz:22,c:MIND});
+  s += lab(t,20.2,x0,y+h+76,'the energy, the will, the discipline, the accountability partner',{sz:20,c:FG});
+  if (t>=58.2){ const a=op(t,58.2,.5); s+=path(`M${x0+w-20} ${y-8} C ${x0+w+30} ${y-80}, ${x0-30} ${y-80}, ${x0+10} ${y-8}`,{s:KEY,sw:2.5,o:a,f:'none'}); s+=txt(x0+w/2,y-56,'set for the next day before today is done',{a:'middle',sz:20,c:KEY,o:a}); }
+  s += lab(t,0.2,1120,150,'No. 3  daily preparation',{a:'end',sz:24,c:FG});
+  s += lab(t,63.0,1120,190,'No. 4  daily time management',{a:'end',sz:24,c:FG});
+  if (t>=65.4) s += defn(t,65.4,780,215,350,'Daily time management',['a rigorous and ruthless budget','keep what adds value','cut what does not'],{lsz:19,lh:26,s:KEY,sz:24,pad:16});
+  s += lab(t,74.8,790,420,'value chain analysis',{sz:19,c:MUT});
+  if (t>=85.2) s += aside(t,85.2,790,470,"time: non-recoverable",{sz:23});
+  s += focus(t,[[0.2,x0+pw/2,y+35],[7.6,x0+pw*1.5,y+35],[10.7,x0+pw*2.5,y+35],[41.4,x0+pw*3.5,y+35],[58.2,x0+w/2,y-50],[65.4,950,260],[85.2,950,465]]);
+  return s;
+}
+
+window.renderFrame = function (t) {
+  t = clamp(t, 0, ANIM_DURATION);
+  const tv = t; t = warpT(t);
+  let cap = '', sub = '';
+  for (const b of BEATS) if (t >= b[0]) { cap = b[1]; sub = b[2] || ''; }
+  $('cap').innerHTML = cap; $('sub').textContent = sub;
+  $('svg').innerHTML = WRAP[0] + draw(t) + WRAP[1];
+  const f = $('fade');
+  f.style.opacity = tv < 0.5 ? 1 - tv / 0.5 : (ANIM_DURATION - tv < 0.6 ? 1 - (ANIM_DURATION - tv) / 0.6 : 0);
+};
+renderFrame(0);
+</script>
+</body>
+</html>

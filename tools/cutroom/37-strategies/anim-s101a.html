@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>s101a · inside execute: detect, decide, deliver, assess</title>
+<style>
+  :root { --bg:#000; --fg:#f2f5f7; --muted:#9aa7b0; --border:rgba(255,255,255,0.12); --accent:#F2D06B;
+          --ok:#4ade80; --dn:#f87171; --card:#000; --blue:#7baad4; }
+  html, body { margin:0; background:var(--bg); overflow:hidden; }
+  #stage { position:relative; width:1280px; height:720px; background:var(--bg); color:var(--fg);
+           font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif; overflow:hidden; }
+  #cap { position:absolute; left:40px; right:40px; top:22px; font-size:34px; font-weight:600; letter-spacing:-.01em; line-height:1.15; z-index:3; }
+  #cap em { font-style:normal; color:var(--accent); }
+  #sub { position:absolute; left:40px; width:1000px; top:686px; font-size:17px; color:var(--muted); line-height:1.3; z-index:3; }
+  #scene { position:absolute; left:0; top:96px; width:1160px; height:530px; overflow:visible; transform:scale(1.1034); transform-origin:0 0; }
+  #svg { position:absolute; inset:0; }
+  #fade { position:absolute; inset:0; background:var(--bg); pointer-events:none; opacity:0; z-index:4; }
+  #pip { position:absolute; left:950px; top:22px; width:300px; height:169px; border:1px solid rgba(255,255,255,0.35); border-radius:4px;
+         display:none; color:var(--muted); font-size:13px; text-align:center; line-height:169px; z-index:3; background:#000; }
+  .pip #pip { display:block; } .pip #cap { right:360px; font-size:31px; }
+  text { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif; } svg { fill:#f2f5f7; }
+  .mono { font-family:ui-monospace,Menlo,Consolas,monospace; }
+  .serif { font-family:Georgia,"DejaVu Serif","Times New Roman",serif; }
+  .hand { font-family:Caveat,cursive; font-weight:600; }
+  @font-face { font-family:"Caveat"; font-weight:400 700; src:local("Caveat"), url(https://fonts.gstatic.com/s/caveat/v23/Wnz6HAc5bAfYB2Q7ZjYY.woff2) format("woff2"); }
+  /* the seal slot: the chapter counter bottom-right (the brand mark joins it when the owner picks one) */
+  #seal { position:absolute; right:40px; top:688px; font-size:15px; letter-spacing:.08em; color:var(--muted); z-index:3; font-family:ui-monospace,Menlo,Consolas,monospace; }
+  #third { display:none; }
+</style>
+</head>
+<body>
+<div id="stage" class="pip">
+  <div id="cap"></div>
+  <div id="pip">Ken on camera, composited at render</div>
+  <div id="scene"><svg id="svg" width="1160" height="530" viewBox="0 0 1160 530"></svg></div>
+  <div id="third"></div>
+  <div id="sub"></div>
+  <div id="seal">chapter 7 of 7</div>
+  <div id="fade"></div>
+</div>
+<script>
+const BUILD = 's101a-1';
+console.log('[s101a] build', BUILD);
+// Overdub twin of s101: Ken's audio strat2946 5638.0→5789.0; t is seconds after the in-point.
+// Beat times read from the VTT cues on 2026-12-16 (tools/cutroom/37-strategies-v2/transcript-strat2946.json).
+window.ANIM_DURATION = 151.0;
+const ACC='#F2D06B', FG='#f2f5f7', MUT='#9aa7b0', OK='#4ade80', DN='#f87171', BLUE='#7baad4', BRD='rgba(255,255,255,.18)', CARD='#000', TXS=1.1, WRAP=['',''];
+const W=1160, H=530;
+const $ = id => document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const ease=u=>{u=clamp(u,0,1);return u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;};
+const lerp=(a,b,u)=>a+(b-a)*u;
+const pr=(t,t0,d)=>ease((t-t0)/(d||0.6));          // eased progress 0..1 from t0 over d seconds
+const on=(t,t0)=>t>=t0;
+const op=(t,t0,d)=>clamp((t-t0)/(d||0.5),0,1);      // linear opacity ramp
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const txt=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${(o.sz||20)*TXS}" fill="${o.c||FG}" opacity="${o.o==null?1:o.o}" text-anchor="${o.a||'start'}" font-weight="${o.w||400}" class="${o.cls||''}" ${o.extra||''}>${esc(s)}</text>`;
+const rect=(x,y,w,h,o={})=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r==null?6:o.r}" fill="${o.f||'none'}" stroke="${o.s||'none'}" stroke-width="${o.sw||1.5}" opacity="${o.o==null?1:o.o}" ${o.dash?`stroke-dasharray="${o.dash}"`:''} ${o.extra||''}/>`;
+const circ=(x,y,r,o={})=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${o.f||FG}" stroke="${o.s||'none'}" stroke-width="${o.sw||1.5}" opacity="${o.o==null?1:o.o}"/>`;
+const line=(x1,y1,x2,y2,o={})=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${o.s||MUT}" stroke-width="${o.sw||2}" opacity="${o.o==null?1:o.o}" ${o.dash?`stroke-dasharray="${o.dash}"`:''} stroke-linecap="round"/>`;
+const path=(d,o={})=>`<path d="${d}" fill="${o.f||'none'}" stroke="${o.s||FG}" stroke-width="${o.sw||2}" opacity="${o.o==null?1:o.o}" stroke-linecap="round" stroke-linejoin="round" ${o.dash?`stroke-dasharray="${o.dash}"`:''}/>`;
+const arrow=(x1,y1,x2,y2,o={})=>{const a=Math.atan2(y2-y1,x2-x1),h=10;return line(x1,y1,x2,y2,o)+path(`M${x2} ${y2} L${x2-h*Math.cos(a-0.5)} ${y2-h*Math.sin(a-0.5)} M${x2} ${y2} L${x2-h*Math.cos(a+0.5)} ${y2-h*Math.sin(a+0.5)}`,{s:o.s||MUT,sw:o.sw||2,o:o.o});};
+// a labelled box that grows in from t0
+const box=(t,t0,x,y,w,h,label,o={})=>{const u=pr(t,t0,0.5);if(u<=0)return '';const ww=w*u,hh=h;return rect(x+(w-ww)/2,y,ww,hh,{s:o.s||BRD,f:o.f||'rgba(255,255,255,.02)',sw:o.sw||1.5,o:u})+(u>.6?txt(x+w/2,y+h/2+(o.sz||20)/3,label,{a:'middle',sz:o.sz||20,c:o.c||FG,o:op(t,t0+.3,.3),w:o.w||500}):'');};
+// deterministic pseudo-random
+function rng(seed){let s=seed*9301+49297;return()=>{s=(s*9301+49297)%233280;return s/233280;};}
+// a herd of dots in a region; drift is a slow deterministic wander
+function herd(n,seed,x,y,w,h){const r=rng(seed);const pts=[];for(let i=0;i<n;i++)pts.push({x:x+r()*w,y:y+r()*h,p:r()*6.28,q:r()*6.28});return pts;}
+const wander=(p,t,amp)=>[p.x+Math.sin(t*0.9+p.p)*amp,p.y+Math.cos(t*0.7+p.q)*amp];
+// typewriter: the first k chars of s by time
+const type=(s,t,t0,cps)=>s.slice(0,Math.max(0,Math.floor((t-t0)*(cps||28))));
+// a list that reveals one row per step seconds from t0
+// --- the lesson helpers (2026-11-21, read from the Stanford "Probability for AI" screens) ---
+// the question the window answers, top-left of the scene, serif, amber
+const headY=(o={})=>{if(typeof CAPFREE!=='undefined'&&CAPFREE)return o.y||44;const capH=($('cap')||{}).offsetHeight||0;return Math.max(o.y||44,(capH-68)/1.1034+32);};
+const head=(t,t0,q,o={})=>{const a=op(t,t0,.5);if(a<=0)return '';return txt(o.x||40,headY(o),q,{sz:o.sz||30,c:o.c||ACC,w:600,o:a,cls:'serif'});};
+const bridge=(t,t0,s,o={})=>{const a=op(t,t0+.4,.6);if(a<=0)return '';const x=o.x||40,y=headY(o)+(o.dy||33);return txt(x,y,'in trading:',{sz:o.sz||24,c:MUT,o:a,cls:'hand'})+txt(x+(o.gap||128),y,s,{sz:o.sz||24,c:o.c||FG,o:a*.92,cls:'hand'});};   // the metaphor named as the trade, under the head, for the whole scene (lesson rule 8)   // under a three-line caption the question steps down
+// where to look: a soft ring that glides to the element of the beat. pts=[[t0,x,y],...]; it holds for o.hold s (default 5) after each beat
+function focus(t,pts,o={}){let cur=null,prev=null;for(const p of pts){if(t>=p[0]){prev=cur;cur=p;}}if(!cur)return '';const age=t-cur[0];if(age>(o.hold||5))return '';
+  const u=prev?pr(t,cur[0],.6):1;const x=prev?lerp(prev[1],cur[1],u):cur[1],y=prev?lerp(prev[2],cur[2],u):cur[2];const r=(o.r||22)+Math.sin(t*4)*2;const a=op(t,cur[0],.3)*(age>(o.hold||5)-.6?((o.hold||5)-age)/.6:1);
+  return circ(x,y,r,{f:'none',s:o.c||ACC,sw:2.5,o:a*.9})+circ(x,y,4,{f:o.c||ACC,o:a});}
+// the boxed definition, once the intuition has landed: a serif title and his words under it
+function defn(t,t0,x,y,w,title,lines,o={}){const u=pr(t,t0,.6);if(u<=0)return '';const lh=o.lh||28,h=(o.pad||22)*2+34+lines.length*lh;let s=rect(x,y,w,h,{r:8,s:o.s||FG,sw:2,f:o.f||'rgba(255,255,255,.03)',o:u});
+  if(u>.5){const a=op(t,t0+.3,.4);s+=txt(x+(o.pad||22),y+(o.pad||22)+22,title,{sz:o.sz||26,c:o.c||FG,w:600,o:a,cls:'serif'});lines.forEach((ln,i)=>{s+=txt(x+(o.pad||22),y+(o.pad||22)+34+22+i*lh,ln,{sz:o.lsz||20,c:o.lc||FG,o:op(t,t0+.5+i*.25,.4)});});}return s;}
+// the aside, in a second register: handwritten, amber, a little tilted (sparingly: his aside, not the framework)
+const aside=(t,t0,x,y,s,o={})=>{const a=op(t,t0,.5);return a<=0?'':`<g transform="rotate(${o.rot==null?-2:o.rot} ${x} ${y})">`+txt(x,y,s,{sz:o.sz||24,c:o.c||ACC,o:a*(o.o==null?1:o.o),a:o.a||'start',cls:'hand'})+'</g>';};
+// the recall box: an earlier figure back, small, in a corner, for a few seconds (draw the figure with its own helper inside g)
+function recall(t,t0,x,y,w,h,label,inner,o={}){const a=op(t,t0,.5)*(o.until&&t>o.until?clamp(1-(t-o.until)/.6,0,1):1);if(a<=0)return '';
+  return rect(x,y,w,h,{r:8,s:MUT,sw:1.5,f:'rgba(255,255,255,.03)',o:a,dash:'4 4'})+txt(x+12,y+20,label,{sz:14,c:MUT,o:a})+`<g opacity="${a}" transform="translate(${x} ${y+28}) scale(${o.sc||.5})">${inner}</g>`;}
+function list(t,t0,step,items,x,y,o={}){let out='';items.forEach((s,i)=>{const o1=op(t,t0+i*step,0.4);if(o1>0)out+=txt(x,y+i*(o.lh||34),s,{sz:o.sz||22,c:o.c||FG,o:o1,w:o.w||400});});return out;}
+
+const BEATS = [[0.3, "so <em>decide, detect, deliver</em> is really part of the intraday getting your mind right", ""], [17.7, "when you're in that <em>perfect zero state</em> for trading, wherever that is for you", ""], [30.3, "I've <em>done my planning</em>, I've done my preparing, and now I'm in the <em>execution mode</em>", ""], [38.9, "I've got my little prepared <em>playbook</em> and template of all the things that I'm ready to do", ""], [46.6, "so I'm that little guy <em>walking point</em>", ""], [56.9, "these signals come in, bang, it <em>hits my radar screen</em>: got it, I <em>detect</em> a target", ""], [63.1, "I <em>decide</em> on a method, system, strategy or technique: I go to my battle drill", ""], [75.5, "so I <em>deliver</em> the technique with good execution", ""], [82.0, "when that trade is done I get the results, put it in the <em>trade log</em>, analyze it later, move on", ""], [92.0, "this is really the inside mental process of the trader in the middle of execution", ""], [99.4, "if I had <em>plan, prepare, execute, assess</em>, and I broke out the execution", ""], [113.0, "I would say detect, decide, deliver, assess: the <em>drill down process</em> for the execution", ""], [121.9, "to be able to do that I have to <em>eliminate everything else</em>: that's why the zero state is so important", ""], [131.8, "all I have to be able to do is <em>sense and respond</em>", ""], [137.0, "I've already prepared my responses to the expected signals", ""], [143.8, "and if it's a signal that I wasn't prepared for, I <em>don't do anything</em>", ""]];
+// WARP (optional): [[t_voice, t_authored], …] knots from the voice-over's words; the scene was authored on an estimate
+const WARP = null;
+const warpT = t => { if (!WARP) return t; for (let i = 1; i < WARP.length; i++) if (t <= WARP[i][0]) {
+  const [a0, b0] = WARP[i - 1], [a1, b1] = WARP[i]; return b0 + (b1 - b0) * (t - a0) / Math.max(1e-6, a1 - a0); }
+  return WARP[WARP.length - 1][1]; };
+
+// one colour per quantity, for the whole course
+const KEY=ACC, RISK=DN, RULE=OK, MIND=BLUE, COST=MUT;
+const lab=(t,t0,x,y,s,o={})=>{const a=op(t,t0,o.d||.5);return a<=0?'':txt(x,y,s,{...o,o:a*(o.o==null?1:o.o)});};
+const pill=(x,y,s,o={})=>{const w=(o.w||s.length*12+28);return rect(x-w/2,y-19,w,38,{r:19,s:o.s||BRD,f:o.f||'rgba(255,255,255,.03)',sw:2,o:o.o==null?1:o.o})+txt(x,y+7,s,{a:'middle',sz:o.sz||20,c:o.c||FG,o:o.o==null?1:o.o,w:o.wt||500});};
+const lpill=(t,t0,x,y,s,o={})=>{const a=op(t,t0,.5);return a<=0?'':pill(x,y,s,{...o,o:a*(o.o==null?1:o.o)});};
+const person=(x,y,o={})=>circ(x,y-14,9,{f:'none',s:o.c||FG,sw:2.5,o:o.o==null?1:o.o})+path(`M${x-16} ${y+22} C${x-16} ${y} ${x+16} ${y} ${x+16} ${y+22}`,{s:o.c||FG,sw:2.5,o:o.o==null?1:o.o});
+const tick=(x,y,o={})=>path(`M${x-9} ${y} L${x-3} ${y+7} L${x+10} ${y-9}`,{s:o.c||RULE,sw:3,o:o.o==null?1:o.o});
+const cross=(x,y,o={})=>line(x-8,y-8,x+8,y+8,{s:o.c||RISK,sw:3,o:o.o==null?1:o.o})+line(x-8,y+8,x+8,y-8,{s:o.c||RISK,sw:3,o:o.o==null?1:o.o});
+const brick=(x,y,o={})=>rect(x,y,64,30,{r:3,f:o.f||'rgba(248,180,110,.18)',s:o.c||ACC,sw:2,o:o.o==null?1:o.o});
+// a small histogram: bars over -1R..+3R, heights given
+function hist(x,y,w,h,bars,o={}){const a=o.o==null?1:o.o;let s=line(x,y+h,x+w,y+h,{s:MUT,sw:2,o:a});const bw=w/bars.length;bars.forEach((b,i)=>{s+=rect(x+i*bw+3,y+h-b*h,bw-6,b*h,{r:2,f:i===0?'rgba(248,113,113,.6)':(i<3?'rgba(255,255,255,.35)':'rgba(74,222,128,.55)'),o:a});});s+=txt(x,y+h+22,'-1R',{sz:17,c:MUT,o:a})+txt(x+w,y+h+22,'+3R',{sz:17,c:MUT,o:a,a:'end'});return s;}
+// a radar: ring, sweep by t, a blip after t0
+function radar(t,x,y,r,blipT,o={}){const a=o.o==null?1:o.o;let s=circ(x,y,r,{f:'rgba(255,255,255,.02)',s:BRD,sw:2,o:a})+circ(x,y,r*.5,{f:'none',s:BRD,sw:1.5,o:a*.7});const ang=t*1.2;s+=line(x,y,x+r*Math.cos(ang),y+r*Math.sin(ang),{s:RULE,sw:2.5,o:a*.8});if(blipT!=null&&t>=blipT){const b=op(t,blipT,.3);s+=circ(x+r*.55,y-r*.35,7+Math.sin(t*6)*2,{f:KEY,o:b});}return s;}
+
+function draw(t){
+  let s='';
+  s += head(t,0.3,'What happens inside execute?')+bridge(t,0.3,"detect the signal, decide the drill, deliver, assess later");
+  // the outer loop, recalled when he names it
+  const outer=[['plan',30.3],['prepare',31.5],['execute',33.5],['assess',99.4]];
+  outer.forEach((w,i)=>{const a=op(t,w[1],.5); if(a<=0) return; const on=(i===2); s+=rect(40+i*172,150,160,44,{r:22,f:on?'rgba(248,180,110,.15)':'rgba(255,255,255,.02)',s:on?KEY:BRD,sw:2,o:a}); s+=txt(120+i*172,179,w[0],{a:'middle',sz:21,c:on?KEY:MUT,o:a}); });
+  s += radar(t,180,380,100,56.9,{o:op(t,46.6,.6)});
+  s += person(180,380,{c:KEY,o:op(t,46.6,.5)});
+  s += lab(t,38.9,330,252,'the playbook, prepared',{sz:19,c:MUT});
+  // the chain inside execute
+  const chain=[['detect',59.5],['decide',63.1],['deliver',75.5],['assess',82.0]];
+  chain.forEach((w,i)=>{const a=op(t,w[1],.5); if(a<=0) return; const x=330+i*108; s+=rect(x,350,96,60,{r:8,f:'rgba(255,255,255,.03)',s:KEY,sw:2.5,o:a}); s+=txt(x+48,387,w[0],{a:'middle',sz:21,c:FG,o:a}); if(i) s+=line(x-12,380,x,380,{s:KEY,sw:2.5,o:a}); });
+  s += lab(t,69.4,438,440,'the battle drill',{sz:18,c:MUT,a:'middle'});
+  s += lab(t,83.4,654,440,'the trade log, later',{sz:18,c:MUT,a:'middle'});
+  if (t>=113.0){ const a=op(t,113.0,.5); s+=path('M 384 194 C 384 260, 378 300, 378 350',{s:KEY,sw:2,o:a*.7,f:'none',dash:'5 5'}); s+=txt(400,322,'the drill down',{sz:17,c:KEY,o:a}); }
+  if (t>=17.7) s += lab(t,17.7,790,170,'from the zero state',{sz:21,c:MIND});
+  if (t>=121.9) s += defn(t,121.9,780,210,350,'Sense and respond',['eliminate everything else','responses ready for the expected signals','a signal not prepared for: do nothing'],{lsz:17,lh:25,s:KEY,sz:24,pad:14});
+  s += focus(t,[[30.3,120,172],[33.5,464,172],[46.6,180,366],[56.9,235,345],[59.5,378,380],[63.1,486,380],[75.5,594,380],[82.0,702,380],[99.4,636,172],[121.9,950,270],[143.8,950,330]]);
+  return s;
+}
+
+window.renderFrame = function (t) {
+  t = clamp(t, 0, ANIM_DURATION);
+  const tv = t; t = warpT(t);
+  let cap = '', sub = '';
+  for (const b of BEATS) if (t >= b[0]) { cap = b[1]; sub = b[2] || ''; }
+  $('cap').innerHTML = cap; $('sub').textContent = sub;
+  $('svg').innerHTML = WRAP[0] + draw(t) + WRAP[1];
+  const f = $('fade');
+  f.style.opacity = tv < 0.5 ? 1 - tv / 0.5 : (ANIM_DURATION - tv < 0.6 ? 1 - (ANIM_DURATION - tv) / 0.6 : 0);
+};
+renderFrame(0);
+</script>
+</body>
+</html>
