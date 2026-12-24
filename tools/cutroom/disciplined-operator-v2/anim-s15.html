@@ -18,7 +18,7 @@
   #pip { position:absolute; left:950px; top:22px; width:300px; height:169px; border:1px solid rgba(255,255,255,0.35); border-radius:4px;
          display:none; color:var(--muted); font-size:13px; text-align:center; line-height:169px; z-index:3; background:#000; }
   .pip #pip { display:block; } .pip #cap { right:360px; font-size:31px; }
-  text { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif; fill:#f2f5f7; }
+  text { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif; } svg { fill:#f2f5f7; }
   .mono { font-family:ui-monospace,Menlo,Consolas,monospace; }
   .serif { font-family:Georgia,"DejaVu Serif","Times New Roman",serif; }
   .hand { font-family:Caveat,cursive; font-weight:600; }
@@ -72,7 +72,7 @@ const type=(s,t,t0,cps)=>s.slice(0,Math.max(0,Math.floor((t-t0)*(cps||28))));
 // a list that reveals one row per step seconds from t0
 // --- the lesson helpers (2026-11-21, read from the Stanford "Probability for AI" screens) ---
 // the question the window answers, top-left of the scene, serif, amber
-const headY=(o={})=>{const capH=($('cap')||{}).offsetHeight||0;return Math.max(o.y||44,(capH-68)/1.1034+32);};
+const headY=(o={})=>{if(typeof CAPFREE!=='undefined'&&CAPFREE)return o.y||44;const capH=($('cap')||{}).offsetHeight||0;return Math.max(o.y||44,(capH-68)/1.1034+32);};
 const head=(t,t0,q,o={})=>{const a=op(t,t0,.5);if(a<=0)return '';return txt(o.x||40,headY(o),q,{sz:o.sz||30,c:o.c||ACC,w:600,o:a,cls:'serif'});};
 const bridge=(t,t0,s,o={})=>{const a=op(t,t0+.4,.6);if(a<=0)return '';const x=o.x||40,y=headY(o)+(o.dy||33);return txt(x,y,'in trading:',{sz:o.sz||24,c:MUT,o:a,cls:'hand'})+txt(x+(o.gap||128),y,s,{sz:o.sz||24,c:o.c||FG,o:a*.92,cls:'hand'});};   // the metaphor named as the trade, under the head, for the whole scene (lesson rule 8)   // under a three-line caption the question steps down
 // where to look: a soft ring that glides to the element of the beat. pts=[[t0,x,y],...]; it holds for o.hold s (default 5) after each beat
@@ -90,6 +90,11 @@ function recall(t,t0,x,y,w,h,label,inner,o={}){const a=op(t,t0,.5)*(o.until&&t>o
 function list(t,t0,step,items,x,y,o={}){let out='';items.forEach((s,i)=>{const o1=op(t,t0+i*step,0.4);if(o1>0)out+=txt(x,y+i*(o.lh||34),s,{sz:o.sz||22,c:o.c||FG,o:o1,w:o.w||400});});return out;}
 
 const BEATS = [[1.3, "I like that you have the <em>A and the C at plus and minus two</em>", ""], [5.6, "because now you have a <em>full standard deviation</em> on either side", ""], [9.4, "and the normal game, the <em>B game</em>, is zero plus or minus one", ""], [16.0, "What I would do, I would <em>shade</em> that", ""], [22.4, "the boundary between the C game and the B game is at <em>minus one sigma</em>", ""], [37.1, "now I want you to look carefully. Look at Z minus one and Z plus one", ""], [46.9, "Z minus one is the boundary between C and B", ""], [50.6, "the <em>zero state</em> in your B game is a solid B", ""], [57.8, "and then it gets a little bit better, but at Z plus one: that's where the <em>A game begins</em>", ""], [68.6, "and you are center of mass rock solid on A and C when you're at two sigma", ""], [78.4, "two sigma is the center point of A", ""], [81.8, "the boundary between A and B is plus one, and between B and C is minus one", ""], [89.4, "So I would suggest that you <em>color code</em> that", ""], [94.2, "and then <em>put a little mark where you are</em>", ""]];
+// WARP (optional): [[t_voice, t_authored], …] knots from the voice-over's words; the scene was authored on an estimate
+const WARP = null;
+const warpT = t => { if (!WARP) return t; for (let i = 1; i < WARP.length; i++) if (t <= WARP[i][0]) {
+  const [a0, b0] = WARP[i - 1], [a1, b1] = WARP[i]; return b0 + (b1 - b0) * (t - a0) / Math.max(1e-6, a1 - a0); }
+  return WARP[WARP.length - 1][1]; };
 
 // one colour per quantity, for the whole course
 const RISK=DN, COST=MUT, GUT=BLUE, RULE=OK, SIN=DN, KEY=ACC;
@@ -130,11 +135,11 @@ function draw(t){
   if (t>=22.4){ const a=op(t,22.4,.6); s += line(X(-1),y-220,X(-1),y,{s:SIN,sw:2.5,dash:'6 5',o:a}); s += txt(X(-1),y-232,'C | B at −1σ',{a:'middle',sz:18,c:SIN,o:a}); }
   if (t>=57.8){ const a=op(t,57.8,.6); s += line(X(1),y-220,X(1),y,{s:RULE,sw:2.5,dash:'6 5',o:a}); s += txt(X(1),y-232,'A begins at +1σ',{a:'middle',sz:18,c:RULE,o:a}); }
   if (t>=50.6) s += lab(t,50.6,X(0),y+70,'the zero state: a solid B',{sz:20,c:FG,a:'middle'});
-  if (t>=68.6) s += lab(t,68.6,X(2),y+70,'centre of mass of A: 2σ',{sz:18,c:RULE,a:'middle'});
-  if (t>=68.6) s += lab(t,68.6,X(-2),y+70,'centre of C: −2σ',{sz:18,c:SIN,a:'middle'});
+  if (t>=68.6) s += lab(t,68.6,X(2),y+70,'center of mass of A: 2σ',{sz:18,c:RULE,a:'middle'});
+  if (t>=68.6) s += lab(t,68.6,X(-2),y+70,'center of C: −2σ',{sz:18,c:SIN,a:'middle'});
   if (t>=81.8) s += defn(t,81.8,60,428,520,'the boundaries',['A | B at +1σ  ·  B | C at −1σ'],{lsz:20,lh:26,pad:14,sz:22});
   // colour code, then the mark
-  if (t>=89.4) s += aside(t,89.4,640,512,'colour code it',{sz:26});
+  if (t>=89.4) s += aside(t,89.4,640,512,'color code it',{sz:26});
   if (t>=94.2){ const a=op(t,94.2,.6); const mx=X(0.6); s += line(mx,y-16,mx,y+16,{s:KEY,sw:5,o:a}); s += path(`M${mx} ${y-26} L${mx-10} ${y-44} L${mx+10} ${y-44} Z`,{f:KEY,o:a}); s += txt(mx+20,y+110,'where you are today',{sz:20,c:KEY,o:a}); }
   s += focus(t,[[1.3,X(2),y-70],[9.4,X(0),y-70],[22.4,X(-1),y-110],[50.6,X(0),y-70],[57.8,X(1),y-110],[81.8,320,480],[94.2,X(0.6),y]]);
   return s;
@@ -142,12 +147,13 @@ function draw(t){
 
 window.renderFrame = function (t) {
   t = clamp(t, 0, ANIM_DURATION);
+  const tv = t; t = warpT(t);
   let cap = '', sub = '';
   for (const b of BEATS) if (t >= b[0]) { cap = b[1]; sub = b[2] || ''; }
   $('cap').innerHTML = cap; $('sub').textContent = sub;
   $('svg').innerHTML = WRAP[0] + draw(t) + WRAP[1];
   const f = $('fade');
-  f.style.opacity = t < 0.5 ? 1 - t / 0.5 : (ANIM_DURATION - t < 0.6 ? 1 - (ANIM_DURATION - t) / 0.6 : 0);
+  f.style.opacity = tv < 0.5 ? 1 - tv / 0.5 : (ANIM_DURATION - tv < 0.6 ? 1 - (ANIM_DURATION - tv) / 0.6 : 0);
 };
 renderFrame(0);
 </script>

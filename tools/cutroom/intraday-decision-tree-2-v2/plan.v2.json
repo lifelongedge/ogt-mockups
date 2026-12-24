@@ -1,15 +1,15 @@
 {
  "schema": "coursecraft-plan-v2",
  "course": "intraday-decision-tree-2-v2",
- "revision": 8,
- "revised": "2026-11-22",
- "status": "rev8 (2026-11-22): every twin re-authored on the stage under the lesson rules, each headed by its question with the 'in trading:' bridge; Ken in the corner of every twin (his live tile on s13a and s29a, his still elsewhere; owner rule: 'if the slide has no Ken video, substitute his image'); chapter cards 1-7 and the end card carry the bridge; title card matches the store name; the ink build frozen in anim_gen_ink.py. rev 1 (2026-11-17): Part 2 After the Open of the two-part rebuild. Carries rev 1 of intraday-decision-tree-v2's chapters 1-4 (management, tomorrow's list) whole, plus the clock, entries, chop, timeframes and the close from the corpus scan. Style: Desk. Outcome slots OFF until their studies run (5DD on: computed). Walk dates from what is said in the session are checked against the bars before VERIFIED. · 2026-11-22: toc_title set; the label is the editor's, the student reads toc_title (scripts/student_text.py)",
+ "revision": 9,
+ "revised": "2026-12-24",
+ "status": "rev9 (2026-12-24): American spelling in the student's text (PD-7775; no change of cut or meaning). rev8 (2026-11-22): every twin re-authored on the stage under the lesson rules, each headed by its question with the 'in trading:' bridge; Ken in the corner of every twin (his live tile on s13a and s29a, his still elsewhere; owner rule: 'if the slide has no Ken video, substitute his image'); chapter cards 1-7 and the end card carry the bridge; title card matches the store name; the ink build frozen in anim_gen_ink.py. rev 1 (2026-11-17): Part 2 After the Open of the two-part rebuild. Carries rev 1 of intraday-decision-tree-v2's chapters 1-4 (management, tomorrow's list) whole, plus the clock, entries, chop, timeframes and the close from the corpus scan. Style: Desk. Outcome slots OFF until their studies run (5DD on: computed). Walk dates from what is said in the session are checked against the bars before VERIFIED. · 2026-11-22: toc_title set; the label is the editor's, the student reads toc_title (scripts/student_text.py)",
  "title": "The Intraday Decision Tree, Part 2: After the Open (v2)",
  "topic_class": "mechanical",
  "store_sku": "intraday-decision-tree-2",
  "replaces": null,
  "notes": "Corpus scan and outline in courses/intraday-decision-tree-v2/. The 2014 daily-structure video (vic) has no captions; its times are from a local faster-whisper transcript and are checked by ear. Transitions by the Module 1 rule.",
- "media_base": "https://storage.googleapis.com/courses.owlgrouptrading.com/_cutroom/intraday-decision-tree-2-v2/",
+ "media_base": "https://storage.googleapis.com/ogt-courses-paid/_cutroom/intraday-decision-tree-2-v2/",
  "sources": [
   {
    "id": "roz",

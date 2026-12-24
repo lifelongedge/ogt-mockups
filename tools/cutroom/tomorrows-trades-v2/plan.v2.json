@@ -1,15 +1,15 @@
 {
  "schema": "coursecraft-plan-v2",
  "course": "tomorrows-trades-v2",
- "revision": 6,
- "revised": "2026-12-01",
- "status": "BUILT rev6 (2026-12-01): Ken's still in the corner of every twin (house rule, PD-7496); the stage reflows around it; 54:36, -16.0 LUFS, store c-mka2 → tomorrows-trades-v2-rev6.mp4. DRAFT rev3 (2026-11-22): the animated twins. Every one of the 23 windows has a stage twin (anim_gen.py), drawn from scratch, beats on his phrases; twins ON where the cut was ON, cuts kept OFF behind them. the recut under the current grammar. The whole hour mapped into 23 windows in seven chapters from start/stop phrases on the word-stamped VTT (make_rev2.py), source order, the cold open lifted from 42:39. Seventeen minutes rev 1 never used are in (14:53-21:04, 26:00-29:35, 38:00-41:03, 43:24-44:55, 56:56-1:00:35). Opener, title, seven chapter cards and the end card carry text. Every window is a plain cut: no twins yet (the owner asks for them next); the four outcome slots and the yellow-zone explainer are OFF until their study or script exists.",
+ "revision": 7,
+ "revised": "2026-12-24",
+ "status": "rev7 (2026-12-24): American spelling in the student's text (PD-7775; no change of cut or meaning). BUILT rev6 (2026-12-01): Ken's still in the corner of every twin (house rule, PD-7496); the stage reflows around it; 54:36, -16.0 LUFS, store c-mka2 → tomorrows-trades-v2-rev6.mp4. DRAFT rev3 (2026-11-22): the animated twins. Every one of the 23 windows has a stage twin (anim_gen.py), drawn from scratch, beats on his phrases; twins ON where the cut was ON, cuts kept OFF behind them. the recut under the current grammar. The whole hour mapped into 23 windows in seven chapters from start/stop phrases on the word-stamped VTT (make_rev2.py), source order, the cold open lifted from 42:39. Seventeen minutes rev 1 never used are in (14:53-21:04, 26:00-29:35, 38:00-41:03, 43:24-44:55, 56:56-1:00:35). Opener, title, seven chapter cards and the end card carry text. Every window is a plain cut: no twins yet (the owner asks for them next); the four outcome slots and the yellow-zone explainer are OFF until their study or script exists.",
  "title": "Where Tomorrow's Trades Come From (v2)",
  "topic_class": "chartable process (flagship backtest course)",
  "store_sku": "tomorrows-trades",
  "replaces": "c-mka",
  "notes": "Cut track: docs/store-v2-cut-tracks.md §4. Mapping findings folded in: (1) session identity on tape ('small group coaching... January 22nd, 2024' @0:19) — provenance caption; (2) the personal-log expectancy claim is at 8:03-8:20 WITH Ken's own 'this is not tested' disclaimer — v2 KEEPS his disclaimer (it is the honesty) and follows with the rule-based aggregate; (3) scene-13 recovery and scene-18 WMBB3 singles are NOT satisfiable from footage (no symbol/date) — WMBB3 outcome self-selects an instance and DISCLOSES that on screen; (4) uncut gold restored: full RL270-vs-RL10 fair-value explanation 21:04-23:51 (never made the course) and the literal credo 'that's the essence of that sniper trading' 56:24 (past the old out-point); (5) only symbols named in the hour: DIA, DVN, CLF, AA, AI, HD roster (30:25-30:40) + EWW/EWZ (39:43) — no dates attached. Studies to run BEFORE VO: buyer evidence (flagship), 10-day-high runway, level-reaction frequency. | rev2: rev 1's ids are not reused for different windows; rev 1's overdub briefs live on as 'Twin candidate' notes in each cut's status.",
- "media_base": "https://storage.googleapis.com/courses.owlgrouptrading.com/_cutroom/tomorrows-trades-v2/",
+ "media_base": "https://storage.googleapis.com/ogt-courses-paid/_cutroom/tomorrows-trades-v2/",
  "sources": [
   {
    "id": "mkt",

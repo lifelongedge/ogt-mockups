@@ -72,7 +72,7 @@ const type=(s,t,t0,cps)=>s.slice(0,Math.max(0,Math.floor((t-t0)*(cps||28))));
 // a list that reveals one row per step seconds from t0
 // --- the lesson helpers (2026-11-21, read from the Stanford "Probability for AI" screens) ---
 // the question the window answers, top-left of the scene, serif, amber
-const headY=(o={})=>{const capH=($('cap')||{}).offsetHeight||0;return Math.max(o.y||44,(capH-68)/1.1034+32);};
+const headY=(o={})=>{if(typeof CAPFREE!=='undefined'&&CAPFREE)return o.y||44;const capH=($('cap')||{}).offsetHeight||0;return Math.max(o.y||44,(capH-68)/1.1034+32);};
 const head=(t,t0,q,o={})=>{const a=op(t,t0,.5);if(a<=0)return '';return txt(o.x||40,headY(o),q,{sz:o.sz||30,c:o.c||ACC,w:600,o:a,cls:'serif'});};
 const bridge=(t,t0,s,o={})=>{const a=op(t,t0+.4,.6);if(a<=0)return '';const x=o.x||40,y=headY(o)+(o.dy||33);return txt(x,y,'in trading:',{sz:o.sz||24,c:MUT,o:a,cls:'hand'})+txt(x+(o.gap||128),y,s,{sz:o.sz||24,c:o.c||FG,o:a*.92,cls:'hand'});};   // the metaphor named as the trade, under the head, for the whole scene (lesson rule 8)   // under a three-line caption the question steps down
 // where to look: a soft ring that glides to the element of the beat. pts=[[t0,x,y],...]; it holds for o.hold s (default 5) after each beat
@@ -127,7 +127,7 @@ function draw(t){
   // the radar: a signal hits
   if (t>=45.3 && t<62.9){ const a=fade(t,45.3,62.3,.5), sw=t*2; s += circ(130,430,60,{f:'none',s:MUT,sw:2,o:a}); s += line(130,430,130+Math.cos(sw)*60,430+Math.sin(sw)*60,{s:REWARD,sw:3,o:a}); s += circ(160,410,7,{f:KEY,o:a*op(t,50,.3)}); s += aside(t,50,220,440,'bang: on my radar',{sz:26}); }
   if (t>=62.9) s += aside(t,62.9,60,450,'I see that signal, I apply that action',{sz:26});
-  if (t>=80.3) s += lab(t,80.3,60,500,'into the trade log; analyse later; move on',{c:MUT,sz:20});
+  if (t>=80.3) s += lab(t,80.3,60,500,'into the trade log; analyze later; move on',{c:MUT,sz:20});
   // right column
   s += lab(t,16.1,790,180,'the Zero State:',{c:KEY,sz:24,w:600}); s += lab(t,16.8,790,214,'planning done,',{c:FG,sz:22}); s += lab(t,17.3,790,246,'preparing done',{c:FG,sz:22});
   s += lab(t,39.8,790,300,'a prepared playbook',{c:RULE,sz:22});

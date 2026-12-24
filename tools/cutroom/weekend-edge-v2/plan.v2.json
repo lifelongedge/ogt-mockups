@@ -1,14 +1,14 @@
 {
  "schema": "coursecraft-plan-v2",
  "course": "weekend-edge-v2",
- "revision": 2,
- "revised": "2026-11-22",
- "status": "DRAFT rev1 (2026-11-21): the first cut from the brief (Griff's 2026-11-20 email; Ken: four hours in one to two weeks; owner: 3x3 = market type, ETF2 rules from edge-sysscq, no commercial cards, internal arc + cutroom with animated twins). Seven modules authored from modules/m*.py: 44 Ken cuts (177 min) each with an animated twin ON and the cut OFF, 6 Ava explainers, 9 cards (s00 the internal arc, OFF before the build). Every window VTT-verified; 50/50 animations pass anim_check; sheets eyeballed and the pile-ups fixed per module. Camera tiles: no source carries a croppable tile (all thumbnails or screen recordings), so the owner's still stands in on every twin except wsp (no tile). About 3 h 10 min against the four-hour ask: Modules 4 and 5 run short on tape (see modules/m4.py, m5.py headers); spare cut cdd 2552-2721 noted in m3. The owner picks cut vs twin and trims in the cutroom. · 2026-11-22: toc_title set; the label is the editor's, the student reads toc_title (scripts/student_text.py)",
+ "revision": 3,
+ "revised": "2026-12-24",
+ "status": "rev3 (2026-12-24): American spelling in the student's text and Ken's still in the corner of s45a and s48a (PD-7775; no change of cut or meaning). DRAFT rev1 (2026-11-21): the first cut from the brief (Griff's 2026-11-20 email; Ken: four hours in one to two weeks; owner: 3x3 = market type, ETF2 rules from edge-sysscq, no commercial cards, internal arc + cutroom with animated twins). Seven modules authored from modules/m*.py: 44 Ken cuts (177 min) each with an animated twin ON and the cut OFF, 6 Ava explainers, 9 cards (s00 the internal arc, OFF before the build). Every window VTT-verified; 50/50 animations pass anim_check; sheets eyeballed and the pile-ups fixed per module. Camera tiles: no source carries a croppable tile (all thumbnails or screen recordings), so the owner's still stands in on every twin except wsp (no tile). About 3 h 10 min against the four-hour ask: Modules 4 and 5 run short on tape (see modules/m4.py, m5.py headers); spare cut cdd 2552-2721 noted in m3. The owner picks cut vs twin and trims in the cutroom. · 2026-11-22: toc_title set; the label is the editor's, the student reads toc_title (scripts/student_text.py)",
  "title": "The Weekend Edge (v2)",
  "topic_class": "three laconic tools on the 3x3 spine: regime matrix, ETF2 exposure, SPY daily PSAR flips + kata patterns; outcomes only where computed on bars (edge-sysscq)",
  "store_sku": "weekend-edge",
  "notes": "Brief: Griff Cooper's 2026-11-20 email to Ken and Phil (ETF2 Theoretical Exposure Model + SPY daily PSAR flips and kata patterns alongside the 3x3 matrix); Ken: a 4-hour course in one to two weeks. Owner 2026-11-21: 3x3 = the market-type matrix (direction x volatility); ETF2 rules come from edge-sysscq (contracts SCQ-002..006), reference never re-encode; no commercial design cards yet; internal story arc + cutroom with animated twins.",
- "media_base": "https://storage.googleapis.com/courses.owlgrouptrading.com/_cutroom/weekend-edge-v2/",
+ "media_base": "https://storage.googleapis.com/ogt-courses-paid/_cutroom/weekend-edge-v2/",
  "sources": [
   {
    "id": "wr2",
@@ -71,7 +71,10 @@
    "file": "youtube-rmfIYAVNQOA-2022-10-01-weekend-swing-patterns.mp4",
    "proxy": "youtube-rmfIYAVNQOA-2022-10-01-weekend-swing-patterns.proxy.mp4",
    "url": "https://www.youtube.com/watch?v=rmfIYAVNQOA",
-   "pip_note": "no camera tile (measured; see assemble.py NO_TILE)"
+   "pip": {
+    "still": "_shared/ken-still.jpg",
+    "note": "thumbnails under 50 px at 360p (1200, 1500, 1900, 4800 s): too small to crop; his still stands in (owner rule 2026-11-22: 'if the slide has no Ken video, substitute his image')"
+   }
   },
   {
    "id": "c6i",
@@ -566,7 +569,7 @@
    "id": "s25",
    "type": "cut",
    "include": false,
-   "label": "Strength, consistency, quality: three scores from 0 to 100, and the colour bands",
+   "label": "Strength, consistency, quality: three scores from 0 to 100, and the color bands",
    "source": "wr2",
    "in": 4530.0,
    "out": 4872.0,
@@ -577,7 +580,7 @@
    "id": "s25a",
    "type": "overdub",
    "include": true,
-   "label": "ALT animated: Strength, consistency, quality: three scores from 0 to 100, and the colour bands",
+   "label": "ALT animated: Strength, consistency, quality: three scores from 0 to 100, and the color bands",
    "source": "wr2",
    "in": 4530.0,
    "out": 4872.0,
@@ -1028,7 +1031,7 @@
    "include": true,
    "label": "Explainer: the chart from the brief (SPY daily to 2026-11-20)",
    "voice": "ava",
-   "vo_script": "This is SPY on daily bars through November 20, 2026: the chart Griff sent with the brief. The dots are the parabolic SAR Ken builds off the ten-bar regression line. Through October the dots sat under price. At the high near 781, the regression line turned down and the dots flipped above price. In Ken's words, a flip down is bearish. Wait for the flip up to initiate. The shaded band is the dragon, drawn around the regression line, and the coloured line is the RL10 itself. In mid November price rebounded for a few days, then broke back below the point where the regression line had turned. That is the collapsing dragon: Ken's preferred short entry, taken when price violates the first dot of the new stack, not when the regression line gets there. Below, the MACD red river. The line left the river in late October and has stayed red and below zero since. Flip down, collapsing dragon, winter: three reads, one direction. None of this is a forecast; it is what these tools said on that date.",
+   "vo_script": "This is SPY on daily bars through November 20, 2026: the chart Griff sent with the brief. The dots are the parabolic SAR Ken builds off the ten-bar regression line. Through October the dots sat under price. At the high near 781, the regression line turned down and the dots flipped above price. In Ken's words, a flip down is bearish. Wait for the flip up to initiate. The shaded band is the dragon, drawn around the regression line, and the colored line is the RL10 itself. In mid November price rebounded for a few days, then broke back below the point where the regression line had turned. That is the collapsing dragon: Ken's preferred short entry, taken when price violates the first dot of the new stack, not when the regression line gets there. Below, the MACD red river. The line left the river in late October and has stayed red and below zero since. Flip down, collapsing dragon, winter: three reads, one direction. None of this is a forecast; it is what these tools said on that date.",
    "est_duration": 80,
    "animation_brief": "schematic of @spy-psar-dragon-2026-11-20 (bitmap at intake): a daily line rising to the high, dots under then over, the band, the rebound that fails (the CD circled), a MACD panel with the river and the line below zero",
    "status": "facts limited to what the chart shows (781.62 high, 700.96 close, flip at the high, the band, the mid-November failure, the MACD line red below zero from late October); the rules named are Ken's from s34/s35; HARSHWINTER tags on the chart sit at 6/22 and 9/21 only, so November is called 'red and below zero', not a harsh winter",
@@ -1097,7 +1100,7 @@
    "out": 1995.0,
    "animation_brief": "a card of the two RLCO generations filling in as he names them; a time-frame ladder from 1-minute to monthly lighting up; three traders (core, swing, day) each at their own chart with a price level that fires",
    "status": "twin of s45: his audio, our picture; the owner picks one of the pair in the cutroom",
-   "pip": false,
+   "pip": true,
    "transition": {
     "type": "dip",
     "dur": 0.6
@@ -1232,7 +1235,7 @@
    "out": 4885.0,
    "animation_brief": "a daily chart drawn from his words: the 220-260 block, the breakout, the stair of higher lows each ringed as a Kata 2, the collapse back to 260, the 230 midpoint target and the 274 lid as level tags; the 35-dollar move against a 10 and a 5 risk as two bars",
    "status": "twin of s48: his audio, our picture; the owner picks one of the pair in the cutroom",
-   "pip": false,
+   "pip": true,
    "transition": {
     "type": "dip",
     "dur": 0.6
@@ -1547,7 +1550,7 @@
     "kicker": "",
     "title": "Three tools. One order. Every Sunday.",
     "subtitle": "owlgrouptrading.com",
-    "body": "Market type named. Exposure counted. Direction read. Turn recognised. Size decided."
+    "body": "Market type named. Exposure counted. Direction read. Turn recognized. Size decided."
    }
   }
  ]

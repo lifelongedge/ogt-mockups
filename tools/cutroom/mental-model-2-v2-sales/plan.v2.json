@@ -2,15 +2,15 @@
  "schema": "coursecraft-plan-v2",
  "course": "mental-model-2-v2-sales",
  "cutroom": "mental-model-2-v2-sales",
- "revision": 3,
- "revised": "2026-11-22",
- "status": "DRAFT rev1: a sales clip of mental-model-2-v2, ~120 s; the owner edits it in the cutroom · 2026-11-22: toc_title set; the label is the editor's, the student reads toc_title (scripts/student_text.py)",
+ "revision": 4,
+ "revised": "2026-12-24",
+ "status": "rev4 (2026-12-24): Ken in the corner of every twin (PD-7776; no change of cut). DRAFT rev1: a sales clip of mental-model-2-v2, ~120 s; the owner edits it in the cutroom · 2026-11-22: toc_title set; the label is the editor's, the student reads toc_title (scripts/student_text.py)",
  "title": "The Mental Model II: sales clip",
  "topic_class": "sales clip",
  "store_sku": "mental-model-2",
  "replaces": null,
  "notes": "2026-11-16 (cutroom-24): transitions by the Module 1 rule (owner: 'looks good, do it for module 2 sales clip'): dip 0.6 s between bites, crossfade 0.6 s out of the title card and 1.0 s into the end card.\n\nBites end on a full sentence (cues read 2026-11-16). Each twin starts the parent's scene at the bite's offset, so the captions stay on his words.",
- "media_base": "https://storage.googleapis.com/courses.owlgrouptrading.com/_cutroom/mental-model-2-v2/",
+ "media_base": "https://storage.googleapis.com/ogt-courses-paid/_cutroom/mental-model-2-v2/",
  "sources": [
   {
    "id": "t4n",
@@ -28,14 +28,22 @@
    "label": "systems-thinking-overview interview (Ch2)",
    "file": "youtube-YRQLU1w_77A-systems-thinking-overview.mp4",
    "url": "https://www.youtube.com/watch?v=YRQLU1w_77A",
-   "proxy": "youtube-YRQLU1w_77A-systems-thinking-overview.proxy.mp4"
+   "proxy": "youtube-YRQLU1w_77A-systems-thinking-overview.proxy.mp4",
+   "pip": {
+    "still": "_shared/ken-still.jpg",
+    "note": "no camera tile in this source: his still stands in (owner rule 2026-11-22: 'if the slide has no Ken video, substitute his image')"
+   }
   },
   {
    "id": "rjg",
    "label": "creativity-202 review, Celia (Ch3)",
    "file": "youtube-rJg6jv24s20-creativity-202-review.mp4",
    "url": "https://www.youtube.com/watch?v=rJg6jv24s20",
-   "proxy": "youtube-rJg6jv24s20-creativity-202-review.proxy.mp4"
+   "proxy": "youtube-rJg6jv24s20-creativity-202-review.proxy.mp4",
+   "pip": {
+    "still": "_shared/ken-still.jpg",
+    "note": "no camera tile in this source: his still stands in (owner rule 2026-11-22: 'if the slide has no Ken video, substitute his image')"
+   }
   }
  ],
  "voices": [
@@ -187,7 +195,8 @@
    "transition": {
     "type": "dip",
     "dur": 0.6
-   }
+   },
+   "pip": true
   },
   {
    "id": "s05",
@@ -218,7 +227,8 @@
    "transition": {
     "type": "dip",
     "dur": 0.6
-   }
+   },
+   "pip": true
   },
   {
    "id": "s06",

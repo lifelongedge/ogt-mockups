@@ -72,7 +72,7 @@ const type=(s,t,t0,cps)=>s.slice(0,Math.max(0,Math.floor((t-t0)*(cps||28))));
 // a list that reveals one row per step seconds from t0
 // --- the lesson helpers (2026-11-21, read from the Stanford "Probability for AI" screens) ---
 // the question the window answers, top-left of the scene, serif, amber
-const headY=(o={})=>{const capH=($('cap')||{}).offsetHeight||0;return Math.max(o.y||44,(capH-68)/1.1034+32);};
+const headY=(o={})=>{if(typeof CAPFREE!=='undefined'&&CAPFREE)return o.y||44;const capH=($('cap')||{}).offsetHeight||0;return Math.max(o.y||44,(capH-68)/1.1034+32);};
 const head=(t,t0,q,o={})=>{const a=op(t,t0,.5);if(a<=0)return '';return txt(o.x||40,headY(o),q,{sz:o.sz||30,c:o.c||ACC,w:600,o:a,cls:'serif'});};
 const bridge=(t,t0,s,o={})=>{const a=op(t,t0+.4,.6);if(a<=0)return '';const x=o.x||40,y=headY(o)+(o.dy||33);return txt(x,y,'in trading:',{sz:o.sz||24,c:MUT,o:a,cls:'hand'})+txt(x+(o.gap||128),y,s,{sz:o.sz||24,c:o.c||FG,o:a*.92,cls:'hand'});};   // the metaphor named as the trade, under the head, for the whole scene (lesson rule 8)   // under a three-line caption the question steps down
 // where to look: a soft ring that glides to the element of the beat. pts=[[t0,x,y],...]; it holds for o.hold s (default 5) after each beat
@@ -169,7 +169,7 @@ function draw(t){
   if (after(t,4)){ const o=op(t,T(4),.5); s += rect(X(0),160,X(10)-X(0),270,{f:fa(DRAG,.3),s:'none',r:0,o}) + mono(X(0),150,'10 MIN',{sz:15,c:DRAG,o}); }
   if (after(t,5)){ const o=op(t,T(5),.5); s += rect(X(0),160,X(30)-X(0),270,{f:fa(RISK,.10),s:RISK,sw:1.5,r:3,o,dash:'6 5'}) + mono(X(15),492,'FIRST 30',{a:'middle',sz:14,c:RISK,o}); }
   if (after(t,6)){ const o=op(t,T(6),.5); s += mono(X(375),492,'LAST 30',{a:'middle',sz:14,c:RISK,o}) + rect(X(330),446,X(360)-X(330),8,{f:fa(LUNCH,.5),s:'none',r:2,o}) + mono(X(320),492,'60: LESS SO',{a:'end',sz:14,c:MUT,o}); }
-  s += rc(t,5,296,'first 30 and last 30:',{sz:18}) + rc(t,5,322,'unusual behaviour',{sz:18,c:RISK});
+  s += rc(t,5,296,'first 30 and last 30:',{sz:18}) + rc(t,5,322,'unusual behavior',{sz:18,c:RISK});
   s += defn(t,T(7),RX,350,330,'Big intraday leverage',['used to deciding','right to the minute'],{pad:12,lsz:17,lh:24,sz:22});
   if (after(t,8)){ const o=op(t,T(8),.5); s += chip(RX,462,'Rydex funds',{o,s:DAILY,f:fa(DAILY,.12)}); }
   s += head(t,0.2,'Why is the close different?') + bridge(t,0.2,"leverage has to get out in the last 30 minutes");

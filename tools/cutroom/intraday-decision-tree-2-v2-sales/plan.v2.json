@@ -2,43 +2,59 @@
  "schema": "coursecraft-plan-v2",
  "course": "intraday-decision-tree-2-v2-sales",
  "cutroom": "intraday-decision-tree-2-v2-sales",
- "revision": 2,
- "revised": "2026-11-22",
- "status": "DRAFT rev1: a sales clip of intraday-decision-tree-2-v2, ~120 s; the owner edits it in the cutroom · 2026-11-22: toc_title set; the label is the editor's, the student reads toc_title (scripts/student_text.py)",
+ "revision": 3,
+ "revised": "2026-12-24",
+ "status": "rev3 (2026-12-24): Ken in the corner of every twin (PD-7776; no change of cut). DRAFT rev1: a sales clip of intraday-decision-tree-2-v2, ~120 s; the owner edits it in the cutroom · 2026-11-22: toc_title set; the label is the editor's, the student reads toc_title (scripts/student_text.py)",
  "title": "Intraday Decision Tree, Part 2: sales clip",
  "topic_class": "sales clip",
  "store_sku": "intraday-decision-tree-2",
  "replaces": null,
  "notes": "Bites resolved from Ken's word times (vtt_words, 2026-11-18); each starts and ends on a full sentence. Each twin starts the parent's Desk scene at the bite's offset, so the captions stay on his words. The owner asked for the video ('give me 2 min sales clip video for each'); built and rendered without a cutroom pass.",
- "media_base": "https://storage.googleapis.com/courses.owlgrouptrading.com/_cutroom/intraday-decision-tree-2-v2/",
+ "media_base": "https://storage.googleapis.com/ogt-courses-paid/_cutroom/intraday-decision-tree-2-v2/",
  "sources": [
   {
    "id": "roz",
    "label": "foundational lessons (RGTX day; 2025-10-13 from what is said, check against the bars)",
    "file": "youtube-ROZMqGhOOPU-foundational-lessons.mp4",
    "proxy": "youtube-ROZMqGhOOPU-foundational-lessons.proxy.mp4",
-   "url": "https://www.youtube.com/watch?v=ROZMqGhOOPU"
+   "url": "https://www.youtube.com/watch?v=ROZMqGhOOPU",
+   "pip": {
+    "still": "_shared/ken-still.jpg",
+    "note": "no camera tile of Ken in this source's windows: his still stands in (owner rule 2026-11-22: 'if the slide has no Ken video, substitute his image')"
+   }
   },
   {
    "id": "vic",
    "label": "2014-02-03 daily structure execution (no captions; local transcript)",
    "file": "youtube-VICogwFpKyc-2014-02-03-daily-structure-execution.mp4",
    "proxy": "youtube-VICogwFpKyc-2014-02-03-daily-structure-execution.proxy.mp4",
-   "url": "https://www.youtube.com/watch?v=VICogwFpKyc"
+   "url": "https://www.youtube.com/watch?v=VICogwFpKyc",
+   "pip": {
+    "still": "_shared/ken-still.jpg",
+    "note": "no camera tile of Ken in this source's windows: his still stands in (owner rule 2026-11-22: 'if the slide has no Ken video, substitute his image')"
+   }
   },
   {
    "id": "wlq",
    "label": "2024-05-23 cohort-2 OR3/gaps coaching",
    "file": "youtube-WlqQChOychs-or3-gaps-symbols.mp4",
    "proxy": "youtube-WlqQChOychs-or3-gaps-symbols.proxy.mp4",
-   "url": "https://www.youtube.com/watch?v=WlqQChOychs"
+   "url": "https://www.youtube.com/watch?v=WlqQChOychs",
+   "pip": {
+    "still": "_shared/ken-still.jpg",
+    "note": "no camera tile of Ken in this source's windows: his still stands in (owner rule 2026-11-22: 'if the slide has no Ken video, substitute his image')"
+   }
   },
   {
    "id": "xvc",
    "label": "cohort-6 intro overview (weekend of the 2026-01-17 report)",
    "file": "youtube-XvcsfWFFW20-cohort-6-intro-overview.mp4",
    "proxy": "youtube-XvcsfWFFW20-cohort-6-intro-overview.proxy.mp4",
-   "url": "https://www.youtube.com/watch?v=XvcsfWFFW20"
+   "url": "https://www.youtube.com/watch?v=XvcsfWFFW20",
+   "pip": {
+    "still": "_shared/ken-still.jpg",
+    "note": "no camera tile of Ken in this source's windows: his still stands in (owner rule 2026-11-22: 'if the slide has no Ken video, substitute his image')"
+   }
   }
  ],
  "voices": [
@@ -90,7 +106,8 @@
    },
    "animation_brief": "the intraday-decision-tree-2-v2 s01 scene, started at its +0.2 s",
    "status": "sales bite: the parent's animation from this point; trim freely, rerun sales_clip.py",
-   "toc_title": "Later in the day, 3 minutes is noise"
+   "toc_title": "Later in the day, 3 minutes is noise",
+   "pip": true
   },
   {
    "id": "s02",
@@ -117,7 +134,8 @@
     "scene": "s06"
    },
    "animation_brief": "the intraday-decision-tree-2-v2 s06 scene, started at its +6.4 s",
-   "status": "sales bite: the parent's animation from this point; trim freely, rerun sales_clip.py"
+   "status": "sales bite: the parent's animation from this point; trim freely, rerun sales_clip.py",
+   "pip": true
   },
   {
    "id": "s03",
@@ -144,7 +162,8 @@
     "scene": "s21"
    },
    "animation_brief": "the intraday-decision-tree-2-v2 s21 scene, started at its +31.3 s",
-   "status": "sales bite: the parent's animation from this point; trim freely, rerun sales_clip.py"
+   "status": "sales bite: the parent's animation from this point; trim freely, rerun sales_clip.py",
+   "pip": true
   },
   {
    "id": "s04",
@@ -171,7 +190,8 @@
     "scene": "s24"
    },
    "animation_brief": "the intraday-decision-tree-2-v2 s24 scene, started at its +119.8 s",
-   "status": "sales bite: the parent's animation from this point; trim freely, rerun sales_clip.py"
+   "status": "sales bite: the parent's animation from this point; trim freely, rerun sales_clip.py",
+   "pip": true
   },
   {
    "id": "s05",
@@ -198,7 +218,8 @@
     "scene": "s22"
    },
    "animation_brief": "the intraday-decision-tree-2-v2 s22 scene, started at its +76.1 s",
-   "status": "sales bite: the parent's animation from this point; trim freely, rerun sales_clip.py"
+   "status": "sales bite: the parent's animation from this point; trim freely, rerun sales_clip.py",
+   "pip": true
   },
   {
    "id": "s06",
@@ -225,7 +246,8 @@
     "scene": "s42"
    },
    "animation_brief": "the intraday-decision-tree-2-v2 s42 scene, started at its +176.0 s",
-   "status": "sales bite: the parent's animation from this point; trim freely, rerun sales_clip.py"
+   "status": "sales bite: the parent's animation from this point; trim freely, rerun sales_clip.py",
+   "pip": true
   },
   {
    "id": "s07",

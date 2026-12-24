@@ -29,7 +29,7 @@
 </style>
 </head>
 <body>
-<div id="stage" class="">
+<div id="stage" class="pip">
   <div id="cap"></div>
   <div id="pip">Ken on camera, composited at render</div>
   <div id="scene"><svg id="svg" width="1160" height="530" viewBox="0 0 1160 530"></svg></div>
@@ -39,10 +39,10 @@
   <div id="fade"></div>
 </div>
 <script>
-const BUILD = 's02a-2';
+const BUILD = 's02a-3';
 console.log('[s02a] build', BUILD);
 // Overdub twin of s02: Ken's audio fom 4908.5→4921.0; t is seconds after the in-point.
-// Beat times read from the VTT cues on 2026-11-22 (tools/cutroom/intraday-decision-tree-v2-sales/transcript-fom.json).
+// Beat times read from the VTT cues on 2026-12-24 (tools/cutroom/intraday-decision-tree-v2-sales/transcript-fom.json).
 window.ANIM_DURATION = 12.5;
 const ACC='#F2D06B', FG='#f2f5f7', MUT='#9aa7b0', OK='#4ade80', DN='#f87171', BLUE='#7baad4', BRD='rgba(255,255,255,.18)', CARD='#000', TXS=1.1, WRAP=['',''];
 const W=1160, H=530;
@@ -135,22 +135,36 @@ function noise(x,y,w,h,seed,k,c,o){const r=rng(seed);let d='';for(let i=0;i<k;i+
 // a tag box on a chart still (dark pill, coloured border)
 function tag(x,y,s,c,o,a){const w=s.length*8.8+16;const x0=a==='end'?x-w:x;return rect(x0,y-13,w,24,{f:'rgba(5,7,11,.9)',s:c,sw:1,r:5,o})+txt(x0+w/2,y+5,s,{a:'middle',c:'#fff',sz:14,o,w:600});}
 
+// the stage floor for this figure's scale: every helper that draws text uses at least Z
+const Z=16;
+function tag(x,y,s,c,o,a){const w=s.length*Z*.64+18;const x0=a==='end'?x-w:x;return rect(x0,y-Z*1.0,w,Z*1.75,{f:'rgba(0,0,0,.88)',s:c,sw:1,r:5,o})+txt(x0+w/2,y+Z*.38,s,{a:'middle',c:'#fff',sz:Z,o,w:600});}
+function readout(x,y,label,val,o={},c){return mono(x,y,label.toUpperCase(),{sz:Z,c:MUT,o:o.o,extra:'letter-spacing=".06em"'})+mono(x,y+42,val,{sz:o.sz||36,c:c||ACC,o:o.o,w:600});}
+function card(x,y,w,h,label,o){return rect(x,y,w,h,{s:BRD,f:CARD,o:o,r:8})+(label?mono(x+14,y+26,label.toUpperCase(),{c:MUT,sz:Z,o:o}):'');}
+function lvl(F,v,label,o={}){const y=F.Y(v),x0=o.x0==null?F.x:F.X(o.x0),x1=o.x1==null?F.x+F.w:F.X(o.x1);
+  return line(x0,y,x1,y,{s:o.s||MUT,sw:o.sw||1.5,dash:o.dash===undefined?'6 5':o.dash,o:o.o})+(label?txt(o.left?x0-8:x1+8,y+6,label,{a:o.left?'end':'start',c:o.s||MUT,sz:Math.max(o.sz||15,Z),o:o.o,w:o.w||500}):'');}
+function vbr(x,y0,y1,label,o={}){const c=o.s||ACC,d=o.left?-8:8;return path(`M${x+d} ${y0} L${x} ${y0} L${x} ${y1} L${x+d} ${y1}`,{s:c,sw:o.sw||2,o:o.o})+(label?txt(x+(o.left?-14:14),(y0+y1)/2+6,label,{a:o.left?'end':'start',c,sz:Math.max(o.sz||16,Z),o:o.o,w:600}):'');}
+function chip(x,y,s,o={}){const sz=Math.max(o.sz||17,Z);const w=o.w||Math.max(60,s.length*sz*.64+26);return rect(x,y,w,o.h||34,{f:o.f||'rgba(242,208,107,.10)',s:o.s||ACC,sw:1.2,r:17,o:o.o})+txt(x+w/2,y+(o.h||34)/2+6,s,{a:'middle',c:o.c||FG,sz,o:o.o,w:500});}
+
 const F=fr(60,40,520,440,0,100);
-function draw(t){
-  let s=kick('big gap');
-  s += tick(F.X(.1),F.Y(30),50,FG) + txt(F.X(.1),F.Y(30)+26,'close',{a:'middle',c:MUT,sz:12});
-  s += glow(line(F.X(.2),F.Y(30),F.X(.2),F.Y(70),{s:DN,sw:4})) + tick(F.X(.2),F.Y(70),40,ACC) + txt(F.X(.2),F.Y(70)-14,'open',{a:'middle',c:MUT,sz:12});
-  if (t>=0.5){ const o=op(t,.5,.5); for(let i=0;i<2;i++){ const u=((t)*0.8+i/2)%1; s += arrow(F.X(.3),F.Y(70),F.X(.3),F.Y(70)-u*60,{s:OK,sw:2,o:o*(1-u)}) + arrow(F.X(.36),F.Y(70),F.X(.36),F.Y(70)+u*60,{s:DN,sw:2,o:o*(1-u)}); } s += txt(F.X(.33),F.Y(92),'direction unknown',{a:'middle',c:MUT,sz:13,o}); }
-  if (after(t,1)){ const o=op(t,T(1),.5); s += rect(F.X(.05),F.Y(42),F.X(.15)-F.X(.05),F.Y(18)-F.Y(42),{f:'rgba(139,152,165,.12)',s:MUT,sw:1,r:3,o,extra:'stroke-dasharray="4 4"'}) + txt(F.X(.1),F.Y(14),'± 1 SD',{a:'middle',c:MUT,sz:12,o}); }
+function body(t){
+  let s='';
+  s += tick(F.X(.1),F.Y(30),50,FG) + txt(F.X(.1),F.Y(30)+26,'close',{a:'middle',c:MUT,sz:16});
+  s += glow(line(F.X(.2),F.Y(30),F.X(.2),F.Y(70),{s:DN,sw:4})) + tick(F.X(.2),F.Y(70),40,ACC) + txt(F.X(.2),F.Y(70)-14,'open',{a:'middle',c:MUT,sz:16});
+  if (t>=0.5){ const o=op(t,.5,.5); for(let i=0;i<2;i++){ const u=((t)*0.8+i/2)%1; s += arrow(F.X(.3),F.Y(70),F.X(.3),F.Y(70)-u*60,{s:OK,sw:2,o:o*(1-u)}) + arrow(F.X(.36),F.Y(70),F.X(.36),F.Y(70)+u*60,{s:DN,sw:2,o:o*(1-u)}); } s += txt(F.X(.33),F.Y(92),'direction unknown',{a:'middle',c:MUT,sz:16,o}); }
+  if (after(t,1)){ const o=op(t,T(1),.5); s += rect(F.X(.05),F.Y(42),F.X(.15)-F.X(.05),F.Y(18)-F.Y(42),{f:'rgba(139,152,165,.12)',s:MUT,sw:1,r:3,o,extra:'stroke-dasharray="4 4"'}) + txt(F.X(.1),F.Y(14),'± 1 SD',{a:'middle',c:MUT,sz:16,o}); }
   const RX=660;
-  if (after(t,2)){ const o=op(t,T(2),.5); s += mono(RX,80,'09:30 – 09:35',{sz:18,c:MUT,o}) + line(RX-4,66,RX+190,66,{s:DN,sw:3,o}) + txt(RX+200,86,'does not have to be right',{sz:15,c:MUT,o}); }
-  if (after(t,3)){ const o=op(t,T(3),.5); s += mono(RX,130,'09:20',{sz:18,c:ACC,o}) + txt(RX+80,130,'futures: which way?',{sz:15,o}); }
-  if (after(t,4)){ const o=op(t,T(4),.5); s += rect(F.X(.44),F.Y(78),F.X(.58)-F.X(.44),F.Y(62)-F.Y(78),{f:'rgba(95,211,204,.14)',s:ACC,sw:2,r:3,o}) + line(F.X(.44),F.Y(70),F.X(.58),F.Y(70),{s:ACC,sw:1,dash:'3 3',o}) + tag(F.X(.58)+8,F.Y(70),'R10 or R5',ACC,o); }
+  if (after(t,2)){ const o=op(t,T(2),.5); s += mono(RX,80,'09:30 – 09:35',{sz:18,c:MUT,o}) + line(RX-4,66,RX+190,66,{s:DN,sw:3,o}) + txt(RX+200,86,'does not have to be right',{sz:16,c:MUT,o}); }
+  if (after(t,3)){ const o=op(t,T(3),.5); s += mono(RX,130,'09:20',{sz:18,c:ACC,o}) + txt(RX+80,130,'futures: which way?',{sz:16,o}); }
+  if (after(t,4)){ const o=op(t,T(4),.5); s += rect(F.X(.44),F.Y(78),F.X(.58)-F.X(.44),F.Y(62)-F.Y(78),{f:'rgba(242,208,107,.14)',s:ACC,sw:2,r:3,o}) + line(F.X(.44),F.Y(70),F.X(.58),F.Y(70),{s:ACC,sw:1,dash:'3 3',o}) + tag(F.X(.58)+8,F.Y(70),'R10 or R5',ACC,o); }
   if (after(t,5)){ const o=op(t,T(5),.5); s += arrow(F.X(.62),F.Y(78),F.X(.62),F.Y(92),{s:OK,sw:2.5,o}) + tag(F.X(.62)+10,F.Y(86),'long · stop at open',OK,o); }
   if (after(t,6)){ const o=op(t,T(6),.5); s += arrow(F.X(.62),F.Y(62),F.X(.62),F.Y(48),{s:DN,sw:2.5,o}) + tag(F.X(.62)+10,F.Y(54),'short · stop at open',DN,o); }
-  if (after(t,7)){ const o=op(t,T(7),.5); const k=cnt(t,T(7),1.5,3); for(let i=0;i<k;i++){ s += txt(RX+i*48,210,'✕',{sz:30,c:DN,o,w:600}); } s += txt(RX,246,'wrong two to three times, first 30 minutes',{sz:15,c:MUT,o}); }
-  if (after(t,8)){ const o=op(t,T(8),.5); s += rect(RX,290,16,44,{f:ACC,r:2,o}) + rect(RX+26,290,16,44,{f:ACC,r:2,o}) + mono(RX+60,322,'10 MIN BREAK',{sz:16,c:ACC,o}) + txt(RX,370,'then start again',{sz:15,c:MUT,o}); }
+  if (after(t,7)){ const o=op(t,T(7),.5); const k=cnt(t,T(7),1.5,3); for(let i=0;i<k;i++){ s += txt(RX+i*48,210,'✕',{sz:30,c:DN,o,w:600}); } s += txt(RX,246,'wrong two to three times, first 30 minutes',{sz:16,c:MUT,o}); }
+  if (after(t,8)){ const o=op(t,T(8),.5); s += rect(RX,290,16,44,{f:ACC,r:2,o}) + rect(RX+26,290,16,44,{f:ACC,r:2,o}) + mono(RX+60,322,'10 MIN BREAK',{sz:16,c:ACC,o}) + txt(RX,370,'then start again',{sz:16,c:MUT,o}); }
   return s;
+}
+
+function draw(t){
+  return head(t,0.5,'What do you do on a big-gap day?')+bridge(t,0.5,"box on the open, stop at the open; wrong twice, take a break")+'<g transform="translate(0 80) scale(0.87)">'+body(t)+focus(t,[[T(0),225,280],[T(1),112,350],[T(2),760,75],[T(3),760,125],[T(4),322,180],[T(5),382,100],[T(6),382,250],[T(7),720,205],[T(8),680,312]])+'</g>';
 }
 
 return draw;

@@ -72,7 +72,7 @@ const type=(s,t,t0,cps)=>s.slice(0,Math.max(0,Math.floor((t-t0)*(cps||28))));
 // a list that reveals one row per step seconds from t0
 // --- the lesson helpers (2026-11-21, read from the Stanford "Probability for AI" screens) ---
 // the question the window answers, top-left of the scene, serif, amber
-const headY=(o={})=>{const capH=($('cap')||{}).offsetHeight||0;return Math.max(o.y||44,(capH-68)/1.1034+32);};
+const headY=(o={})=>{if(typeof CAPFREE!=='undefined'&&CAPFREE)return o.y||44;const capH=($('cap')||{}).offsetHeight||0;return Math.max(o.y||44,(capH-68)/1.1034+32);};
 const head=(t,t0,q,o={})=>{const a=op(t,t0,.5);if(a<=0)return '';return txt(o.x||40,headY(o),q,{sz:o.sz||30,c:o.c||ACC,w:600,o:a,cls:'serif'});};
 const bridge=(t,t0,s,o={})=>{const a=op(t,t0+.4,.6);if(a<=0)return '';const x=o.x||40,y=headY(o)+(o.dy||33);return txt(x,y,'in trading:',{sz:o.sz||24,c:MUT,o:a,cls:'hand'})+txt(x+(o.gap||128),y,s,{sz:o.sz||24,c:o.c||FG,o:a*.92,cls:'hand'});};   // the metaphor named as the trade, under the head, for the whole scene (lesson rule 8)   // under a three-line caption the question steps down
 // where to look: a soft ring that glides to the element of the beat. pts=[[t0,x,y],...]; it holds for o.hold s (default 5) after each beat
@@ -133,7 +133,7 @@ function draw(t){
     s += txt(390,338,'the trade',{a:'middle',c:FG,sz:26,o:a,w:600});
   }
   // right column
-  s += defn(t,12.3,780,150,340,'Systems thinking',['reliable inferences','about behaviour, from','the structure'],{pad:14,lsz:20,s:RULE,sz:26});
+  s += defn(t,12.3,780,150,340,'Systems thinking',['reliable inferences','about behavior, from','the structure'],{pad:14,lsz:20,s:RULE,sz:26});
   s += lab(t,30.2,790,330,'a systems map:',{c:RULE,sz:22}); s += lab(t,31,790,362,'how the pieces fit',{c:FG,sz:22});
   if (t>=98.0) s += defn(t,98,780,400,340,'The union of both',['structure and process'],{pad:12,lsz:22,s:KEY,sz:24});
   s += focus(t,[[12.3,260,330],[50.4,580,460],[80.4,530,320],[98,950,450],[137.1,390,200],[156.5,390,330]]);

@@ -29,7 +29,7 @@
 </style>
 </head>
 <body>
-<div id="stage" class="">
+<div id="stage" class="pip">
   <div id="cap"></div>
   <div id="pip">Ken on camera, composited at render</div>
   <div id="scene"><svg id="svg" width="1160" height="530" viewBox="0 0 1160 530"></svg></div>
@@ -39,10 +39,10 @@
   <div id="fade"></div>
 </div>
 <script>
-const BUILD = 's04a-3';
+const BUILD = 's04a-4';
 console.log('[s04a] build', BUILD);
 // Overdub twin of s04: Ken's audio yrq 749.3→773.6; t is seconds after the in-point.
-// Beat times read from the VTT cues on 2026-11-22 (tools/cutroom/mental-model-2-v2-sales/transcript-yrq.json).
+// Beat times read from the VTT cues on 2026-12-24 (tools/cutroom/mental-model-2-v2-sales/transcript-yrq.json).
 window.ANIM_DURATION = 24.3;
 const ACC='#F2D06B', FG='#f2f5f7', MUT='#9aa7b0', OK='#4ade80', DN='#f87171', BLUE='#7baad4', BRD='rgba(255,255,255,.18)', CARD='#000', TXS=1.1, WRAP=['',''];
 const W=1160, H=530;

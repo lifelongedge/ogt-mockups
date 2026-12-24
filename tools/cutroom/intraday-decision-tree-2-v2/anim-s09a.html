@@ -72,7 +72,7 @@ const type=(s,t,t0,cps)=>s.slice(0,Math.max(0,Math.floor((t-t0)*(cps||28))));
 // a list that reveals one row per step seconds from t0
 // --- the lesson helpers (2026-11-21, read from the Stanford "Probability for AI" screens) ---
 // the question the window answers, top-left of the scene, serif, amber
-const headY=(o={})=>{const capH=($('cap')||{}).offsetHeight||0;return Math.max(o.y||44,(capH-68)/1.1034+32);};
+const headY=(o={})=>{if(typeof CAPFREE!=='undefined'&&CAPFREE)return o.y||44;const capH=($('cap')||{}).offsetHeight||0;return Math.max(o.y||44,(capH-68)/1.1034+32);};
 const head=(t,t0,q,o={})=>{const a=op(t,t0,.5);if(a<=0)return '';return txt(o.x||40,headY(o),q,{sz:o.sz||30,c:o.c||ACC,w:600,o:a,cls:'serif'});};
 const bridge=(t,t0,s,o={})=>{const a=op(t,t0+.4,.6);if(a<=0)return '';const x=o.x||40,y=headY(o)+(o.dy||33);return txt(x,y,'in trading:',{sz:o.sz||24,c:MUT,o:a,cls:'hand'})+txt(x+(o.gap||128),y,s,{sz:o.sz||24,c:o.c||FG,o:a*.92,cls:'hand'});};   // the metaphor named as the trade, under the head, for the whole scene (lesson rule 8)   // under a three-line caption the question steps down
 // where to look: a soft ring that glides to the element of the beat. pts=[[t0,x,y],...]; it holds for o.hold s (default 5) after each beat
@@ -162,7 +162,7 @@ function draw(t){
   s += line(AX,AY+70,AX+AW,AY+70,{s:MUT,sw:1.5}) + mono(AX,AY+92,'OPEN',{sz:14,c:MUT}) + mono(AX+AW,AY+92,'CLOSE',{a:'end',sz:14,c:MUT});
   if (after(t,0)){ const o=op(t,T(0),.5); const n=cnt(t,T(0),1.2,12); for(let i=0;i<n;i++) s += rect(AX+i*28,AY-58,22,22,{f:'rgba(255,255,255,.12)',s:MUT,sw:1.2,r:3,o}); s += mono(AX+12*28+8,AY-41,'READY',{sz:14,c:MUT,o}); }
   if (after(t,1)){ const o=op(t,T(1),.5); [0,1,2].forEach(i=>{ s += rect(AX+i*28,AY-58,22,22,{f:fa(M3,.45),s:M3,sw:1.5,r:3,o}); }); s += txt(AX,AY-12,'favorites',{sz:16,c:M3,o,w:600}); }
-  const seg=(k,a,b,l,c)=>{ if(!after(t,k)) return ''; const o=op(t,T(k),.5); const w=(X(b)-X(a))*pr(t,T(k),.8); return rect(X(a)+1,AY+30,w-2,40,{f:fa(c,.25),s:c,sw:1.5,r:3,o}) + (w>60?txt((X(a)+X(b))/2,AY+56,l,{a:'middle',sz:16,c:'#fff',o,w:600}):''); };
+  const seg=(k,a,b,l,c)=>{ if(!after(t,k)) return ''; const o=op(t,T(k),.5); const w=(X(b)-X(a))*pr(t,T(k),.8); return rect(X(a)+1,AY+30,Math.max(0,w-2),40,{f:fa(c,.25),s:c,sw:1.5,r:3,o}) + (w>60?txt((X(a)+X(b))/2,AY+56,l,{a:'middle',sz:16,c:'#fff',o,w:600}):''); };
   s += seg(2,0,30,'3s',M3) + seg(4,30,330,'30-minute charts',M30) + seg(8,330,390,'3s',M3);
   if (after(t,3)){ const o=op(t,T(3),.5); s += tag(X(15)+30,AY+12,'OR3s',M3,o); }
   if (after(t,5)){ const o=op(t,T(5),.5); const cx=390, cy=430; const ang=Math.sin((t-T(5))*1.2)*(after(t,6)?Math.max(0,.18-(t-T(6))*.04):.18);

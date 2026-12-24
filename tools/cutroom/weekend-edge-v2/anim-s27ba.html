@@ -20,9 +20,10 @@
   #pip { position:absolute; left:950px; top:22px; width:300px; height:169px; border:1px dashed rgba(56,225,255,0.35); border-radius:4px;
          display:none; color:var(--muted); font-size:13px; text-align:center; line-height:169px; }
   .pip #pip { display:block; } .pip #cap { right:360px; font-size:29px; }
-  text { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif; fill:#E1EEF5; }
+  text { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif; } svg { fill:#E1EEF5; }
   .mono { font-family:ui-monospace,Menlo,Consolas,monospace; }
   #third { display:none; }
+  #seal { display:none; }
 </style>
 </head>
 <body>
@@ -32,6 +33,7 @@
   <div id="scene"><svg id="svg" width="1160" height="530" viewBox="0 0 1160 530"></svg></div>
   <div id="third"></div>
   <div id="sub"></div>
+  <div id="seal">chapter 2 of 6</div>
   <div id="fade"></div>
 </div>
 <script>
@@ -51,7 +53,7 @@ const on=(t,t0)=>t>=t0;
 const op=(t,t0,d)=>clamp((t-t0)/(d||0.5),0,1);      // linear opacity ramp
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const txt=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${(o.sz||20)*TXS}" fill="${o.c||FG}" opacity="${o.o==null?1:o.o}" text-anchor="${o.a||'start'}" font-weight="${o.w||400}" class="${o.cls||''}" ${o.extra||''}>${esc(s)}</text>`;
-const rect=(x,y,w,h,o={})=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r==null?6:o.r}" fill="${o.f||'none'}" stroke="${o.s||'none'}" stroke-width="${o.sw||1.5}" opacity="${o.o==null?1:o.o}" ${o.extra||''}/>`;
+const rect=(x,y,w,h,o={})=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r==null?6:o.r}" fill="${o.f||'none'}" stroke="${o.s||'none'}" stroke-width="${o.sw||1.5}" opacity="${o.o==null?1:o.o}" ${o.dash?`stroke-dasharray="${o.dash}"`:''} ${o.extra||''}/>`;
 const circ=(x,y,r,o={})=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${o.f||FG}" stroke="${o.s||'none'}" stroke-width="${o.sw||1.5}" opacity="${o.o==null?1:o.o}"/>`;
 const line=(x1,y1,x2,y2,o={})=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${o.s||MUT}" stroke-width="${o.sw||2}" opacity="${o.o==null?1:o.o}" ${o.dash?`stroke-dasharray="${o.dash}"`:''} stroke-linecap="round"/>`;
 const path=(d,o={})=>`<path d="${d}" fill="${o.f||'none'}" stroke="${o.s||FG}" stroke-width="${o.sw||2}" opacity="${o.o==null?1:o.o}" stroke-linecap="round" stroke-linejoin="round" ${o.dash?`stroke-dasharray="${o.dash}"`:''}/>`;
@@ -66,9 +68,31 @@ const wander=(p,t,amp)=>[p.x+Math.sin(t*0.9+p.p)*amp,p.y+Math.cos(t*0.7+p.q)*amp
 // typewriter: the first k chars of s by time
 const type=(s,t,t0,cps)=>s.slice(0,Math.max(0,Math.floor((t-t0)*(cps||28))));
 // a list that reveals one row per step seconds from t0
+// --- the lesson helpers (2026-11-21, read from the Stanford "Probability for AI" screens) ---
+// the question the window answers, top-left of the scene, serif, amber
+const headY=(o={})=>{if(typeof CAPFREE!=='undefined'&&CAPFREE)return o.y||44;const capH=($('cap')||{}).offsetHeight||0;return Math.max(o.y||44,(capH-68)/1.1034+32);};
+const head=(t,t0,q,o={})=>{const a=op(t,t0,.5);if(a<=0)return '';return txt(o.x||40,headY(o),q,{sz:o.sz||30,c:o.c||ACC,w:600,o:a,cls:'serif'});};
+const bridge=(t,t0,s,o={})=>{const a=op(t,t0+.4,.6);if(a<=0)return '';const x=o.x||40,y=headY(o)+(o.dy||33);return txt(x,y,'in trading:',{sz:o.sz||24,c:MUT,o:a,cls:'hand'})+txt(x+(o.gap||128),y,s,{sz:o.sz||24,c:o.c||FG,o:a*.92,cls:'hand'});};   // the metaphor named as the trade, under the head, for the whole scene (lesson rule 8)   // under a three-line caption the question steps down
+// where to look: a soft ring that glides to the element of the beat. pts=[[t0,x,y],...]; it holds for o.hold s (default 5) after each beat
+function focus(t,pts,o={}){let cur=null,prev=null;for(const p of pts){if(t>=p[0]){prev=cur;cur=p;}}if(!cur)return '';const age=t-cur[0];if(age>(o.hold||5))return '';
+  const u=prev?pr(t,cur[0],.6):1;const x=prev?lerp(prev[1],cur[1],u):cur[1],y=prev?lerp(prev[2],cur[2],u):cur[2];const r=(o.r||22)+Math.sin(t*4)*2;const a=op(t,cur[0],.3)*(age>(o.hold||5)-.6?((o.hold||5)-age)/.6:1);
+  return circ(x,y,r,{f:'none',s:o.c||ACC,sw:2.5,o:a*.9})+circ(x,y,4,{f:o.c||ACC,o:a});}
+// the boxed definition, once the intuition has landed: a serif title and his words under it
+function defn(t,t0,x,y,w,title,lines,o={}){const u=pr(t,t0,.6);if(u<=0)return '';const lh=o.lh||28,h=(o.pad||22)*2+34+lines.length*lh;let s=rect(x,y,w,h,{r:8,s:o.s||FG,sw:2,f:o.f||'rgba(255,255,255,.03)',o:u});
+  if(u>.5){const a=op(t,t0+.3,.4);s+=txt(x+(o.pad||22),y+(o.pad||22)+22,title,{sz:o.sz||26,c:o.c||FG,w:600,o:a,cls:'serif'});lines.forEach((ln,i)=>{s+=txt(x+(o.pad||22),y+(o.pad||22)+34+22+i*lh,ln,{sz:o.lsz||20,c:o.lc||FG,o:op(t,t0+.5+i*.25,.4)});});}return s;}
+// the aside, in a second register: handwritten, amber, a little tilted (sparingly: his aside, not the framework)
+const aside=(t,t0,x,y,s,o={})=>{const a=op(t,t0,.5);return a<=0?'':`<g transform="rotate(${o.rot==null?-2:o.rot} ${x} ${y})">`+txt(x,y,s,{sz:o.sz||24,c:o.c||ACC,o:a*(o.o==null?1:o.o),a:o.a||'start',cls:'hand'})+'</g>';};
+// the recall box: an earlier figure back, small, in a corner, for a few seconds (draw the figure with its own helper inside g)
+function recall(t,t0,x,y,w,h,label,inner,o={}){const a=op(t,t0,.5)*(o.until&&t>o.until?clamp(1-(t-o.until)/.6,0,1):1);if(a<=0)return '';
+  return rect(x,y,w,h,{r:8,s:MUT,sw:1.5,f:'rgba(255,255,255,.03)',o:a,dash:'4 4'})+txt(x+12,y+20,label,{sz:14,c:MUT,o:a})+`<g opacity="${a}" transform="translate(${x} ${y+28}) scale(${o.sc||.5})">${inner}</g>`;}
 function list(t,t0,step,items,x,y,o={}){let out='';items.forEach((s,i)=>{const o1=op(t,t0+i*step,0.4);if(o1>0)out+=txt(x,y+i*(o.lh||34),s,{sz:o.sz||22,c:o.c||FG,o:o1,w:o.w||400});});return out;}
 
-const BEATS = [[0.3, "this is an extract of the ETF2 report; the system has a very <em>precise set of rules</em>", ""], [17.0, "constructed about 20 years ago for a hedge fund, for people's retirement accounts", "His history of the model, in his words."], [33.0, "ten ETFs, rules about how to get in and get out, trailing stops", ""], [50.0, "expanded to all <em>185</em> of the liquid ETFs in the world", ""], [66.0, "ranked on <em>strength, consistency and quality</em>, 0 to 100, with colour codes", ""], [119.0, "the best of the 185 liquid ones is <em>tech at 95</em>", ""], [150.0, "about nineteen in the top category: only about <em>ten percent</em> of the liquid ones", ""], [167.0, "sorted by the <em>strength</em> column", ""], [183.0, "strategies for swing trades: not the ETF2 system, but the <em>same model</em>", ""], [199.0, "the strength column and the 10-week consistency. <em>Green and green</em>: that thing is great", ""], [216.0, "reinforce them with <em>trend following</em>", ""], [233.0, "XLK in a kata two? I will buy that and pound on it", ""], [251.0, "and <em>turbo</em>: intraday or short-term swing. The winners are continuing to win", ""], [267.0, "<em>green and white</em>: VUG was good on the ten week", ""], [283.0, "the one-week bumped up: it's <em>accelerating</em> short term", ""], [300.0, "it was good and is now great: exploit new strength. <em>New leaders</em>", ""], [316.0, "green that is now just <em>white</em>: EFA, losing steam. It was great, now it's just good", ""], [333.0, "<em>preserve profits</em> but watch for resumption; a second wind could be a kata two", ""], [367.0, "<em>red and red</em> is terrible: Brazil, natural gas. A collapsing dragon to the max", ""], [382.0, "<em>red and yellow</em>: it used to be weak and now it's terrible. New weakness, falling off the table", ""], [402.0, "concentrate on the <em>extremes</em>: that's where you get the biggest bang", ""], [419.0, "gold miners: great, with a tremendous ATR percentage", ""], [437.0, "what is great, what's getting better, what is starting to decay", ""], [457.0, "IVW, <em>white and yellow</em>: was weak, now good. New strength", ""], [475.0, "front-run the ones that become leaders: <em>catch them earlier at the turn</em>", ""], [496.0, "the <em>MA signal</em>: because we like the four-month moving average anyway", ""], [512.0, "South Korea: the only one below its four-month, but becoming better than average", ""], [527.0, "room to go to the four-month: a long-term value play", ""], [544.0, "who cares about that? Pension funds and hedge funds", ""]];
+const BEATS = [[0.3, "this is an extract of the ETF2 report; the system has a very <em>precise set of rules</em>", ""], [17.0, "constructed about 20 years ago for a hedge fund, for people's retirement accounts", "His history of the model, in his words."], [33.0, "ten ETFs, rules about how to get in and get out, trailing stops", ""], [50.0, "expanded to all <em>185</em> of the liquid ETFs in the world", ""], [66.0, "ranked on <em>strength, consistency and quality</em>, 0 to 100, with color codes", ""], [119.0, "the best of the 185 liquid ones is <em>tech at 95</em>", ""], [150.0, "about nineteen in the top category: only about <em>ten percent</em> of the liquid ones", ""], [167.0, "sorted by the <em>strength</em> column", ""], [183.0, "strategies for swing trades: not the ETF2 system, but the <em>same model</em>", ""], [199.0, "the strength column and the 10-week consistency. <em>Green and green</em>: that thing is great", ""], [216.0, "reinforce them with <em>trend following</em>", ""], [233.0, "XLK in a kata two? I will buy that and pound on it", ""], [251.0, "and <em>turbo</em>: intraday or short-term swing. The winners are continuing to win", ""], [267.0, "<em>green and white</em>: VUG was good on the ten week", ""], [283.0, "the one-week bumped up: it's <em>accelerating</em> short term", ""], [300.0, "it was good and is now great: exploit new strength. <em>New leaders</em>", ""], [316.0, "green that is now just <em>white</em>: EFA, losing steam. It was great, now it's just good", ""], [333.0, "<em>preserve profits</em> but watch for resumption; a second wind could be a kata two", ""], [367.0, "<em>red and red</em> is terrible: Brazil, natural gas. A collapsing dragon to the max", ""], [382.0, "<em>red and yellow</em>: it used to be weak and now it's terrible. New weakness, falling off the table", ""], [402.0, "concentrate on the <em>extremes</em>: that's where you get the biggest bang", ""], [419.0, "gold miners: great, with a tremendous ATR percentage", ""], [437.0, "what is great, what's getting better, what is starting to decay", ""], [457.0, "IVW, <em>white and yellow</em>: was weak, now good. New strength", ""], [475.0, "front-run the ones that become leaders: <em>catch them earlier at the turn</em>", ""], [496.0, "the <em>MA signal</em>: because we like the four-month moving average anyway", ""], [512.0, "South Korea: the only one below its four-month, but becoming better than average", ""], [527.0, "room to go to the four-month: a long-term value play", ""], [544.0, "who cares about that? Pension funds and hedge funds", ""]];
+// WARP (optional): [[t_voice, t_authored], …] knots from the voice-over's words; the scene was authored on an estimate
+const WARP = null;
+const warpT = t => { if (!WARP) return t; for (let i = 1; i < WARP.length; i++) if (t <= WARP[i][0]) {
+  const [a0, b0] = WARP[i - 1], [a1, b1] = WARP[i]; return b0 + (b1 - b0) * (t - a0) / Math.max(1e-6, a1 - a0); }
+  return WARP[WARP.length - 1][1]; };
 
 const m2_pill=(x,y,s,o={})=>{const w=(o.w||s.length*10+22);return rect(x-w/2,y-15,w,30,{r:15,s:o.s||BRD,f:o.f||'rgba(255,255,255,.03)',o:o.o==null?1:o.o})+txt(x,y+6,s,{a:'middle',sz:o.sz||15,c:o.c||FG,o:o.o==null?1:o.o,w:o.wt||500});};
 const m2_card=(x,y,w,h,o={})=>rect(x,y,w,h,{r:10,s:o.s||BRD,f:o.f||'rgba(255,255,255,.02)',o:o.o==null?1:o.o});
@@ -95,7 +119,7 @@ function draw(t){
     if(t>=17)s+=m2_lab(t,17,120,128,'20 years ago, a hedge fund, retirement accounts',{sz:12,c:MUT,o:a});
     if(t>=33)s+=m2_lab(t,33,120,150,'10 ETFs · in · out · trailing stops',{sz:12,c:MUT,o:a});
     if(t>=50){const b=op(t,50,.8)*a;const H=herd(185,5,120,180,460,120);H.forEach((p,i)=>{const [px,py]=wander(p,t,1);s+=circ(px,py,2,{f:i<19&&t>=150?OK:MUT,o:b*.7});});s+=txt(120,320,'185 liquid ETFs',{sz:13,c:MUT,o:b});}
-    if(t>=66)s+=m2_lab(t,66,120,350,'STR · CON · QUAL, 0–100, colour coded',{sz:13,c:FG,o:a});
+    if(t>=66)s+=m2_lab(t,66,120,350,'STR · CON · QUAL, 0–100, color coded',{sz:13,c:FG,o:a});
     if(t>=119)s+=m2_pill(230,390,'tech · 95',{o:op(t,119,.5)*a,w:100,c:OK,s:OK});
     if(t>=150)s+=m2_lab(t,150,350,395,'19 green ≈ 10%',{sz:13,c:OK,o:a});
     if(t>=167)s+=m2_lab(t,167,120,430,'sorted by strength',{sz:12,c:MUT,o:a});}
@@ -125,12 +149,13 @@ function draw(t){
 
 window.renderFrame = function (t) {
   t = clamp(t, 0, ANIM_DURATION);
+  const tv = t; t = warpT(t);
   let cap = '', sub = '';
   for (const b of BEATS) if (t >= b[0]) { cap = b[1]; sub = b[2] || ''; }
   $('cap').innerHTML = cap; $('sub').textContent = sub;
   $('svg').innerHTML = WRAP[0] + draw(t) + WRAP[1];
   const f = $('fade');
-  f.style.opacity = t < 0.5 ? 1 - t / 0.5 : (ANIM_DURATION - t < 0.6 ? 1 - (ANIM_DURATION - t) / 0.6 : 0);
+  f.style.opacity = tv < 0.5 ? 1 - tv / 0.5 : (ANIM_DURATION - tv < 0.6 ? 1 - (ANIM_DURATION - tv) / 0.6 : 0);
 };
 renderFrame(0);
 </script>

@@ -29,7 +29,7 @@
 </style>
 </head>
 <body>
-<div id="stage" class="">
+<div id="stage" class="pip">
   <div id="cap"></div>
   <div id="pip">Ken on camera, composited at render</div>
   <div id="scene"><svg id="svg" width="1160" height="530" viewBox="0 0 1160 530"></svg></div>
@@ -39,10 +39,10 @@
   <div id="fade"></div>
 </div>
 <script>
-const BUILD = 's03a-2';
+const BUILD = 's03a-3';
 console.log('[s03a] build', BUILD);
 // Overdub twin of s03: Ken's audio d1s 1154.9→1184.4; t is seconds after the in-point.
-// Beat times read from the VTT cues on 2026-11-22 (tools/cutroom/intraday-decision-tree-v2-sales/transcript-d1s.json).
+// Beat times read from the VTT cues on 2026-12-24 (tools/cutroom/intraday-decision-tree-v2-sales/transcript-d1s.json).
 window.ANIM_DURATION = 29.5;
 const ACC='#F2D06B', FG='#f2f5f7', MUT='#9aa7b0', OK='#4ade80', DN='#f87171', BLUE='#7baad4', BRD='rgba(255,255,255,.18)', CARD='#000', TXS=1.1, WRAP=['',''];
 const W=1160, H=530;
@@ -135,23 +135,37 @@ function noise(x,y,w,h,seed,k,c,o){const r=rng(seed);let d='';for(let i=0;i<k;i+
 // a tag box on a chart still (dark pill, coloured border)
 function tag(x,y,s,c,o,a){const w=s.length*8.8+16;const x0=a==='end'?x-w:x;return rect(x0,y-13,w,24,{f:'rgba(5,7,11,.9)',s:c,sw:1,r:5,o})+txt(x0+w/2,y+5,s,{a:'middle',c:'#fff',sz:14,o,w:600});}
 
+// the stage floor for this figure's scale: every helper that draws text uses at least Z
+const Z=16;
+function tag(x,y,s,c,o,a){const w=s.length*Z*.64+18;const x0=a==='end'?x-w:x;return rect(x0,y-Z*1.0,w,Z*1.75,{f:'rgba(0,0,0,.88)',s:c,sw:1,r:5,o})+txt(x0+w/2,y+Z*.38,s,{a:'middle',c:'#fff',sz:Z,o,w:600});}
+function readout(x,y,label,val,o={},c){return mono(x,y,label.toUpperCase(),{sz:Z,c:MUT,o:o.o,extra:'letter-spacing=".06em"'})+mono(x,y+42,val,{sz:o.sz||36,c:c||ACC,o:o.o,w:600});}
+function card(x,y,w,h,label,o){return rect(x,y,w,h,{s:BRD,f:CARD,o:o,r:8})+(label?mono(x+14,y+26,label.toUpperCase(),{c:MUT,sz:Z,o:o}):'');}
+function lvl(F,v,label,o={}){const y=F.Y(v),x0=o.x0==null?F.x:F.X(o.x0),x1=o.x1==null?F.x+F.w:F.X(o.x1);
+  return line(x0,y,x1,y,{s:o.s||MUT,sw:o.sw||1.5,dash:o.dash===undefined?'6 5':o.dash,o:o.o})+(label?txt(o.left?x0-8:x1+8,y+6,label,{a:o.left?'end':'start',c:o.s||MUT,sz:Math.max(o.sz||15,Z),o:o.o,w:o.w||500}):'');}
+function vbr(x,y0,y1,label,o={}){const c=o.s||ACC,d=o.left?-8:8;return path(`M${x+d} ${y0} L${x} ${y0} L${x} ${y1} L${x+d} ${y1}`,{s:c,sw:o.sw||2,o:o.o})+(label?txt(x+(o.left?-14:14),(y0+y1)/2+6,label,{a:o.left?'end':'start',c,sz:Math.max(o.sz||16,Z),o:o.o,w:600}):'');}
+function chip(x,y,s,o={}){const sz=Math.max(o.sz||17,Z);const w=o.w||Math.max(60,s.length*sz*.64+26);return rect(x,y,w,o.h||34,{f:o.f||'rgba(242,208,107,.10)',s:o.s||ACC,sw:1.2,r:17,o:o.o})+txt(x+w/2,y+(o.h||34)/2+6,s,{a:'middle',c:o.c||FG,sz,o:o.o,w:500});}
+
 const F=fr(60,60,560,300,0,100);
 const Y=walk([[0,50],[.2,54],[.35,48],[.45,50]],2,1.2);
-function draw(t){
-  let s=kick('no gap');
-  s += plot(F,Y,0,.45,{s:MUT,sw:2}) + line(F.X(.45),F.Y(50),F.X(.47),F.Y(50),{s:MUT,sw:1}) + dot(F,.47,50,ACC) + txt(F.X(.47),F.Y(50)+30,'open = close',{a:'middle',c:MUT,sz:13});
-  if (after(t,1)){ const o=op(t,T(1),.5); s += rect(F.X(.45),F.Y(55),F.X(.56)-F.X(.45),F.Y(45)-F.Y(55),{f:'rgba(95,211,204,.12)',s:ACC,sw:2,r:3,o}) + tag(F.X(.56)+6,F.Y(50),'tight risk box',ACC,o); }
+function body(t){
+  let s='';
+  s += plot(F,Y,0,.45,{s:MUT,sw:2}) + line(F.X(.45),F.Y(50),F.X(.47),F.Y(50),{s:MUT,sw:1}) + dot(F,.47,50,ACC) + txt(F.X(.47),F.Y(50)+30,'open = close',{a:'middle',c:MUT,sz:16});
+  if (after(t,1)){ const o=op(t,T(1),.5); s += rect(F.X(.45),F.Y(55),F.X(.56)-F.X(.45),F.Y(45)-F.Y(55),{f:'rgba(242,208,107,.12)',s:ACC,sw:2,r:3,o}) + tag(F.X(.56)+6,F.Y(50),'tight risk box',ACC,o); }
   // the gap dial: three positions
   const DX=760, DY=110;
-  if (after(t,2)){ const o=op(t,T(2),.5); const dim=after(t,3)?.35:1; s += mono(DX,DY-30,'THE GAP',{sz:11,c:MUT,o}) + txt(DX,DY,'none',{sz:22,c:ACC,o,w:600}) + txt(DX+150,DY,'normal',{sz:22,c:MUT,o:o*dim,w:600}) + txt(DX+300,DY,'large',{sz:22,c:DN,o,w:600}); }
-  if (after(t,3)){ const o=op(t,T(3),.5); s += rect(DX+136,DY-26,110,36,{f:'rgba(139,152,165,.12)',s:'none',r:6,o}) + txt(DX+191,DY+32,'± 1 SD: nothing new',{a:'middle',c:MUT,sz:13,o}); }
-  if (after(t,4)){ const o=ph(t,4,5); for(let i=0;i<4;i++){ const x=DX+300+i*28; const a=Math.sin(t*4+i)*6; s += path(`M${x} ${DY+60+a} q 8 -16 16 0 q 8 16 16 0`,{s:DN,sw:2,o}); } s += txt(DX+330,DY+100,'waves crashing',{a:'middle',c:DN,sz:13,o}); }
+  if (after(t,2)){ const o=op(t,T(2),.5); const dim=after(t,3)?.35:1; s += mono(DX,DY-30,'THE GAP',{sz:16,c:MUT,o}) + txt(DX,DY,'none',{sz:22,c:ACC,o,w:600}) + txt(DX+150,DY,'normal',{sz:22,c:MUT,o:o*dim,w:600}) + txt(DX+300,DY,'large',{sz:22,c:DN,o,w:600}); }
+  if (after(t,3)){ const o=op(t,T(3),.5); s += rect(DX+136,DY-26,110,36,{f:'rgba(139,152,165,.12)',s:'none',r:6,o}) + txt(DX+191,DY+32,'± 1 SD: nothing new',{a:'middle',c:MUT,sz:16,o}); }
+  if (after(t,4)){ const o=ph(t,4,5); for(let i=0;i<4;i++){ const x=DX+300+i*28; const a=Math.sin(t*4+i)*6; s += path(`M${x} ${DY+60+a} q 8 -16 16 0 q 8 16 16 0`,{s:DN,sw:2,o}); } s += txt(DX+330,DY+100,'waves crashing',{a:'middle',c:DN,sz:16,o}); }
   // the still pond
-  if (after(t,5)){ const o=op(t,T(5),.5); s += rect(F.X(.0),F.Y(-20),F.w,120,{f:'rgba(123,170,212,.10)',s:'none',r:0,o}) + line(F.x,F.Y(-20),F.x+F.w,F.Y(-20),{s:BLUE,sw:1.5,o}) + txt(F.x+12,F.Y(-20)+30,'still pond',{c:BLUE,sz:15,o}); }
-  if (after(t,6)){ const o=op(t,T(6),.5); const cx0=F.X(.5), cy0=F.Y(-20); const u=(t-T(6))*0.7; for(let k=0;k<4;k++){ const rr=((u+k/4)%1)*140; s += circ(cx0,cy0,rr,{f:'none',s:BLUE,sw:1.5,o:o*(1-rr/140)}); } s += circ(cx0,cy0-6,4,{f:FG,o}); }
-  if (after(t,7)){ const o=op(t,T(7),.5); const px=F.X(.6), w2=F.w*.3; s += path(`M${px} ${F.Y(62)} L${px+w2} ${F.Y(52)}`,{s:ACC,sw:1.5,o}) + path(`M${px} ${F.Y(38)} L${px+w2} ${F.Y(48)}`,{s:ACC,sw:1.5,o}) + tag(px+w2+8,F.Y(50),'pinch',ACC,o); }
+  if (after(t,5)){ const o=op(t,T(5),.5); s += rect(F.X(.0),F.Y(-20),F.w,80,{f:'rgba(123,170,212,.10)',s:'none',r:0,o}) + line(F.x,F.Y(-20),F.x+F.w,F.Y(-20),{s:BLUE,sw:1.5,o}) + txt(F.x+12,F.Y(-20)+30,'still pond',{c:BLUE,sz:16,o}); }
+  if (after(t,6)){ const o=op(t,T(6),.5); const cx0=F.X(.5), cy0=F.Y(-20); const u=(t-T(6))*0.7; for(let k=0;k<4;k++){ const rr=((u+k/4)%1)*80; s += circ(cx0,cy0,rr,{f:'none',s:BLUE,sw:1.5,o:o*(1-rr/80)}); } s += circ(cx0,cy0-6,4,{f:FG,o}); }
+  if (after(t,7)){ const o=op(t,T(7),.5); const px=F.X(.86), w2=F.w*.26; s += path(`M${px} ${F.Y(62)} L${px+w2} ${F.Y(52)}`,{s:ACC,sw:1.5,o}) + path(`M${px} ${F.Y(38)} L${px+w2} ${F.Y(48)}`,{s:ACC,sw:1.5,o}) + tag(px+w2+8,F.Y(50),'pinch',ACC,o); }
   if (after(t,8)){ const o=op(t,T(8),.5); const r=rng(8); for(let i=0;i<14;i++){ const u=((t-T(8))*0.6+r())%1; const x=F.X(.62)+r()*F.w*.3, y=F.Y(50)-u*120; s += circ(x,y,4+u*3,{f:OK,o:o*(1-u)}); } s += txt(F.X(.77),F.Y(85),'game on',{a:'middle',c:OK,sz:18,o,w:600}); }
   return s;
+}
+
+function draw(t){
+  return head(t,0.5,'What does no gap mean at the open?')+bridge(t,0.5,"no gap: a tight risk box from the bell; wait for the pinch")+'<g transform="translate(0 80) scale(0.87)">'+body(t)+focus(t,[[T(0),323,210],[T(1),340,210],[T(2),790,110],[T(3),930,110],[T(4),1090,170],[T(5),100,420],[T(6),340,420],[T(7),450,210],[T(8),490,140]])+'</g>';
 }
 
 return draw;
