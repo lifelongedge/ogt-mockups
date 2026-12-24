@@ -178,12 +178,12 @@ function draw(t){
   if (after(t,4)) s += mouse(2,op(t,T(4),.5));
   if (after(t,5)) s += mouse(0,op(t,T(5),.5));
   if (after(t,6)){ s += mouse(1,op(t,T(6),.5)) + mouse(3,op(t,T(6)+.5,.5)); }
-  if (after(t,7)){ const o=op(t,T(7),.5); s += tag(PX(1040),PYX(10),'1st and 2nd: taking profits',KEY,o,'end'); }
+  if (after(t,7)){ const o=op(t,T(7),.5); s += tag(PX(1015),PYX(10),'1st and 2nd: taking profits',KEY,o,'end'); }
   if (after(t,8)){ const o=op(t,T(8),.5); s += ring(...at(MICE[4]),20,RISK,o) + txt(RX+300,197+4*28,'punished',{sz:17,c:RISK,o,a:'end'}); }
   s += rc(t,10,352,'now',{c:MUT,sz:17});
   s += rc(t,10,382,'1st: actively shorting',{c:RISK,sz:19,w:600}) + rc(t,11,410,'2nd: stepped aside',{c:MUT,sz:19,w:600}) + rc(t,12,438,'3rd: sell core positions?',{c:KEY,sz:19,w:600});
   if (after(t,10)){ const o=op(t,T(10),.5); s += glow(arrow(PX(1070),PYX(40),PX(1070),PYX(150),{s:RISK,sw:4,o})); }
-  if (after(t,13)){ const o=op(t,T(13),.5); s += glow(arrow(PX(1085),PYX(150),PX(1085),PYX(250),{s:RISK,sw:4,o,dash:'8 6'})) + tag(PX(1060),PYX(275),'down to here',RISK,o,'end'); }
+  if (after(t,13)){ const o=op(t,T(13),.5); s += glow(arrow(PX(1085),PYX(150),PX(1085),PYX(250),{s:RISK,sw:4,o,dash:'8 6'})) + tag(PX(1060),PYX(248),'down to here',RISK,o,'end'); }
   s += focus(t,[[T(1),PX(930),PYX(140)],[T(3),...at(MICE[4])],[T(4),...at(MICE[2])],[T(5),...at(MICE[0])],[T(6),...at(MICE[1])],[T(7),PX(1000),PYX(10)],[T(8),...at(MICE[4])],[T(10),RX+120,376],[T(11),RX+120,404],[T(12),RX+120,432],[T(13),PX(1085),PYX(250)]]);
   return s;
 }

@@ -72,7 +72,7 @@ const type=(s,t,t0,cps)=>s.slice(0,Math.max(0,Math.floor((t-t0)*(cps||28))));
 // a list that reveals one row per step seconds from t0
 // --- the lesson helpers (2026-11-21, read from the Stanford "Probability for AI" screens) ---
 // the question the window answers, top-left of the scene, serif, amber
-const headY=(o={})=>{const capH=($('cap')||{}).offsetHeight||0;return Math.max(o.y||44,(capH-68)/1.1034+32);};
+const headY=(o={})=>{if(typeof CAPFREE!=='undefined'&&CAPFREE)return o.y||44;const capH=($('cap')||{}).offsetHeight||0;return Math.max(o.y||44,(capH-68)/1.1034+32);};
 const head=(t,t0,q,o={})=>{const a=op(t,t0,.5);if(a<=0)return '';return txt(o.x||40,headY(o),q,{sz:o.sz||30,c:o.c||ACC,w:600,o:a,cls:'serif'});};
 const bridge=(t,t0,s,o={})=>{const a=op(t,t0+.4,.6);if(a<=0)return '';const x=o.x||40,y=headY(o)+(o.dy||33);return txt(x,y,'in trading:',{sz:o.sz||24,c:MUT,o:a,cls:'hand'})+txt(x+(o.gap||128),y,s,{sz:o.sz||24,c:o.c||FG,o:a*.92,cls:'hand'});};   // the metaphor named as the trade, under the head, for the whole scene (lesson rule 8)   // under a three-line caption the question steps down
 // where to look: a soft ring that glides to the element of the beat. pts=[[t0,x,y],...]; it holds for o.hold s (default 5) after each beat
@@ -182,14 +182,14 @@ function draw(t){let s='';
   s+=yday(F,A(t,1),{zone:A(t,2),lines:A(t,1)});
   // three opens: inside (yes), a gap still inside (yes), outside the range (no)
   const G=todayF(F);
-  if(t>=T(3)){s+=dot(G,.04,101.8,TGT,A(t,3));s+=txt(G.X(.04)+14,F.Y(101.8)+6,'orderly',{sz:18,c:TGT,o:A(t,3)});}
+  if(t>=T(3)){s+=dot(G,.04,101.8,TGT,A(t,3));s+=txt(G.X(.04)+14,F.Y(101.8)+28,'orderly',{sz:18,c:TGT,o:A(t,3)});}
   if(t>=T(4)){const a=A(t,4);s+=dot(G,.04,106.4,RISK,a);s+=txt(G.X(.04)-14,F.Y(106.4)+6,'outside the range',{sz:18,c:RISK,o:a,a:'end'});}
   s+=L(t,5,G.X(.04)-14,F.Y(106.4)+30,'a new variable',{sz:18,c:MUT,a:'end'});
   if(t>=T(6)){const a=A(t,6);s+=dot(G,.04,103.4,TGT,a);s+=txt(G.X(.04)+14,F.Y(103.4)+6,'a gap, still inside',{sz:18,c:TGT,o:a});}
   // through yesterday's high: the new buyers arrive (a few marks above the line, no count given)
-  s+=today(F,clamp((t-T(7)+3)/5,0,1)*(t>=T(7)-3?1:0),{keys:[[0,101.8],[.4,103.6],[.7,ENT+.4],[1,ENT+2.2]],seed:3});
-  if(t>=T(7)){const a=A(t,7);s+=txt(G.X(.75),F.Y(ENT+2.6)-6,'new buyers',{a:'middle',sz:22,c:TGT,o:a,w:600});}
-  s+=L(t,8,G.X(.75),F.Y(ENT+2.6)+18,'at a higher price',{sz:18,c:FG,a:'middle'});
+  s+=today(F,clamp((t-T(7)+3)/5,0,1)*(t>=T(7)-3?1:0),{keys:[[0,101.8],[.5,102.2],[.7,ENT+.4],[1,ENT+2.2]],seed:3});
+  if(t>=T(7)){const a=A(t,7);s+=txt(G.X(.75),F.Y(ENT+3)-6,'new buyers',{a:'middle',sz:22,c:TGT,o:a,w:600});}
+  s+=L(t,8,G.X(.75),F.Y(ENT+3)+18,'at a higher price',{sz:18,c:FG,a:'middle'});
   // one ATR of risk against five of runway (right column)
   const yb=490,unit=40;
   s+=ruler(830,yb,unit,1,RISK,A(t,0),{label:'1 ATR risk',sz:19});

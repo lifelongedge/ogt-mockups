@@ -72,7 +72,7 @@ const type=(s,t,t0,cps)=>s.slice(0,Math.max(0,Math.floor((t-t0)*(cps||28))));
 // a list that reveals one row per step seconds from t0
 // --- the lesson helpers (2026-11-21, read from the Stanford "Probability for AI" screens) ---
 // the question the window answers, top-left of the scene, serif, amber
-const headY=(o={})=>{const capH=($('cap')||{}).offsetHeight||0;return Math.max(o.y||44,(capH-68)/1.1034+32);};
+const headY=(o={})=>{if(typeof CAPFREE!=='undefined'&&CAPFREE)return o.y||44;const capH=($('cap')||{}).offsetHeight||0;return Math.max(o.y||44,(capH-68)/1.1034+32);};
 const head=(t,t0,q,o={})=>{const a=op(t,t0,.5);if(a<=0)return '';return txt(o.x||40,headY(o),q,{sz:o.sz||30,c:o.c||ACC,w:600,o:a,cls:'serif'});};
 const bridge=(t,t0,s,o={})=>{const a=op(t,t0+.4,.6);if(a<=0)return '';const x=o.x||40,y=headY(o)+(o.dy||33);return txt(x,y,'in trading:',{sz:o.sz||24,c:MUT,o:a,cls:'hand'})+txt(x+(o.gap||128),y,s,{sz:o.sz||24,c:o.c||FG,o:a*.92,cls:'hand'});};   // the metaphor named as the trade, under the head, for the whole scene (lesson rule 8)   // under a three-line caption the question steps down
 // where to look: a soft ring that glides to the element of the beat. pts=[[t0,x,y],...]; it holds for o.hold s (default 5) after each beat
@@ -174,7 +174,7 @@ function draw(t){let s='';
   rd.forEach(([i,nm,c],k)=>{s+=chipS(t,i,40+k*172,160,nm,c,{sz:19,w:160});s+=check(40+k*172+148,188,A(t,i),TGT);});
   s+=L(t,1,40,214,'ready',{sz:18,c:MUT});
   // the usual suspects ranked by the opening gap: bars, biggest first (no values given: shape only)
-  if(t>=T(7)){const a=A(t,7);const L7=[1,.82,.6,.44,.3,.2,.12];L7.forEach((v,k)=>{s+=rect(40,236+k*20,v*300,16,{r:3,f:k<2?GAP:'rgba(244,114,182,.35)',o:a});});s+=txt(350,270,'ranked by the opening gap',{sz:19,c:GAP,o:a});}
+  if(t>=T(7)){const a=A(t,7);const L7=[1,.82,.6,.44,.3,.2,.12];L7.forEach((v,k)=>{s+=rect(40,236+k*18,v*300,14,{r:3,f:k<2?GAP:'rgba(244,114,182,.35)',o:a});});s+=txt(350,270,'ranked by the opening gap',{sz:19,c:GAP,o:a});}
   s+=L(t,8,350,300,'retrace, fail, gain, or fade',{sz:18,c:MUT});
   // the board: four slots, two each (counted: eight cells)
   const fill=t>=T(10)?[2,2,2,2]:[0,0,0,0];

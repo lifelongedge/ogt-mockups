@@ -72,7 +72,7 @@ const type=(s,t,t0,cps)=>s.slice(0,Math.max(0,Math.floor((t-t0)*(cps||28))));
 // a list that reveals one row per step seconds from t0
 // --- the lesson helpers (2026-11-21, read from the Stanford "Probability for AI" screens) ---
 // the question the window answers, top-left of the scene, serif, amber
-const headY=(o={})=>{const capH=($('cap')||{}).offsetHeight||0;return Math.max(o.y||44,(capH-68)/1.1034+32);};
+const headY=(o={})=>{if(typeof CAPFREE!=='undefined'&&CAPFREE)return o.y||44;const capH=($('cap')||{}).offsetHeight||0;return Math.max(o.y||44,(capH-68)/1.1034+32);};
 const head=(t,t0,q,o={})=>{const a=op(t,t0,.5);if(a<=0)return '';return txt(o.x||40,headY(o),q,{sz:o.sz||30,c:o.c||ACC,w:600,o:a,cls:'serif'});};
 const bridge=(t,t0,s,o={})=>{const a=op(t,t0+.4,.6);if(a<=0)return '';const x=o.x||40,y=headY(o)+(o.dy||33);return txt(x,y,'in trading:',{sz:o.sz||24,c:MUT,o:a,cls:'hand'})+txt(x+(o.gap||128),y,s,{sz:o.sz||24,c:o.c||FG,o:a*.92,cls:'hand'});};   // the metaphor named as the trade, under the head, for the whole scene (lesson rule 8)   // under a three-line caption the question steps down
 // where to look: a soft ring that glides to the element of the beat. pts=[[t0,x,y],...]; it holds for o.hold s (default 5) after each beat
@@ -167,8 +167,8 @@ function draw(t){
   let s=GDEF+base(.95);
   s += head(t,0.2,'What does the stack say today?') + bridge(t,0.2,'every slope down; the 270’s own band is the last support');
   s += legend(t,0,165);
-  if (after(t,1)){ const o=op(t,T(1),.5); s += ring(...at(P270),16,RL270,o) + tag(PX(600),PYX(30),'270: up, now sideways',RL270,o,'end'); }
-  if (after(t,2)){ const o=ph(t,2,4); s += rect(PX(560),PYX(36),PX(745)-PX(560),PYX(80)-PYX(36),{f:fa(BAND,.18),s:BAND,sw:1.5,r:3,o}) + tag(PX(555),PYX(58),'the 270’s band',BAND,o,'end'); }
+  if (after(t,1)){ const o=op(t,T(1),.5); s += ring(...at(P270),16,RL270,o) + tag(PX(600),PYX(30),'270: up, now sideways',RL270,o*(1-op(t,T(10)-.4,.4)),'end'); }
+  if (after(t,2)){ const o=ph(t,2,4); s += rect(PX(560),PYX(36),PX(745)-PX(560),PYX(80)-PYX(36),{f:fa(BAND,.18),s:BAND,sw:1.5,r:3,o}) + tag(PX(555),PYX(72),'the 270’s band',BAND,o,'end'); }
   if (after(t,3)){ const o=op(t,T(3),.5); s += glow(arrow(PX(735),PYX(240),PX(735),PYX(345),{s:RISK,sw:4,o})) + tag(PX(725),PYX(380),'pain and suffering',RISK,o,'end'); }
   if (after(t,4)){ const o=op(t,T(4),.5); s += ring(...at(X90),14,RL90,o); }
   if (after(t,5)){ const o=op(t,T(5),.5); s += ring(...at(B10),11,RL10,o); }
@@ -177,7 +177,7 @@ function draw(t){
   // the breach order, right column
   
   s += rc(t,4,312,'the breaches, in order',{c:MUT,sz:17});
-  s += rc(t,5,342,'1  the 10 breached the band',{c:RL10,sz:19,w:600}) + rc(t,6,370,'2  the 30 breached it',{c:RL30,sz:19,w:600}) + rc(t,7,398,'3  the 90 comes in, breaches it',{c:RL90,sz:19,w:600});
+  s += rc(t,5,342,'1  the 10 breached the band',{c:RL10,sz:18,w:600}) + rc(t,6,370,'2  the 30 breached it',{c:RL30,sz:18,w:600}) + rc(t,7,398,'3  the 90 comes in, breaches it',{c:RL90,sz:18,w:600});
   s += defn(t,T(11),RX,432,330,'The last support',['the 270 at its own band','price had better recover','or the 270 comes through'],{lh:24,pad:12,lsz:17});
 
   if (after(t,9)){ const o=op(t,T(9),.6); const u=pr(t,T(9),2.5); s += path(`M${PX(600)} ${PYX(36)} L${PX(lerp(600,740,u))} ${PYX(lerp(36,50,u))} M${PX(600)} ${PYX(80)} L${PX(lerp(600,740,u))} ${PYX(lerp(80,66,u))}`,{s:KEY,sw:2.5,o}) ; }

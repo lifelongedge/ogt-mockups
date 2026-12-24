@@ -174,7 +174,7 @@ function draw(t){let s='';
   // the process map: three steps at the close
   const st=[[3,'gratitude',FG],[4,'forgiveness',FG],[5,'three sources',KEY]];
   s+=L(t,2,40,150,'the close',{sz:22,c:MUT});
-  st.forEach(([i,nm,c],k)=>{const a=A(t,i);if(a<=0)return;const x=40+k*235;s+=rect(x,170,205,58,{r:10,s:c,sw:2.5,f:'rgba(255,255,255,.03)',o:a})+txt(x+102,207,nm,{a:'middle',sz:24,c,o:a,w:k==2?600:400});if(k<2)s+=arrow(x+208,199,x+232,199,{s:MUT,sw:2.5,o:A(t,st[k+1][0])});});
+  st.forEach(([i,nm,c],k)=>{const a=A(t,i);if(a<=0)return;const x=40+k*235;s+=rect(x,170,205,58,{r:10,s:c,sw:2.5,f:'rgba(255,255,255,.03)',o:a})+txt(x+102,207,nm,{a:'middle',sz:k==2?22:24,c,o:a,w:k==2?600:400});if(k<2)s+=arrow(x+208,199,x+232,199,{s:MUT,sw:2.5,o:A(t,st[k+1][0])});});
   // source one: the open trades, two ways in
   if(t>=T(6)){const a=A(t,6);s+=txt(40,290,'source one: open trades',{sz:24,c:OPEN,o:a,w:600});}
   s+=L(t,7,40,326,'at the close: end the day trade, or keep it?',{sz:20,c:MUT});

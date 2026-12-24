@@ -72,7 +72,7 @@ const type=(s,t,t0,cps)=>s.slice(0,Math.max(0,Math.floor((t-t0)*(cps||28))));
 // a list that reveals one row per step seconds from t0
 // --- the lesson helpers (2026-11-21, read from the Stanford "Probability for AI" screens) ---
 // the question the window answers, top-left of the scene, serif, amber
-const headY=(o={})=>{const capH=($('cap')||{}).offsetHeight||0;return Math.max(o.y||44,(capH-68)/1.1034+32);};
+const headY=(o={})=>{if(typeof CAPFREE!=='undefined'&&CAPFREE)return o.y||44;const capH=($('cap')||{}).offsetHeight||0;return Math.max(o.y||44,(capH-68)/1.1034+32);};
 const head=(t,t0,q,o={})=>{const a=op(t,t0,.5);if(a<=0)return '';return txt(o.x||40,headY(o),q,{sz:o.sz||30,c:o.c||ACC,w:600,o:a,cls:'serif'});};
 const bridge=(t,t0,s,o={})=>{const a=op(t,t0+.4,.6);if(a<=0)return '';const x=o.x||40,y=headY(o)+(o.dy||33);return txt(x,y,'in trading:',{sz:o.sz||24,c:MUT,o:a,cls:'hand'})+txt(x+(o.gap||128),y,s,{sz:o.sz||24,c:o.c||FG,o:a*.92,cls:'hand'});};   // the metaphor named as the trade, under the head, for the whole scene (lesson rule 8)   // under a three-line caption the question steps down
 // where to look: a soft ring that glides to the element of the beat. pts=[[t0,x,y],...]; it holds for o.hold s (default 5) after each beat
@@ -171,16 +171,17 @@ function draw(t){let s='';
   s+=head(t,0,'What does the best day look like?')+bridge(t,0,'one symbol fills every slot: the trade comes to you');
   const cx=360,cy=320;
   s+=circ(cx,cy,88,{f:'rgba(255,255,255,.03)',s:FG,sw:3,o:A(t,0)})+txt(cx,cy+8,'one symbol',{a:'middle',sz:22,c:FG,o:A(t,0)});
-  const lamps=[[0,SUS,'usual suspect',-150,-150],[0,GAP,'big gapper',150,-150],[1,OPEN,'open trade',-210,40],[2,PAT,'swing pattern fired',190,40],[3,FG,'seen intraday',0,170]];
+  const lamps=[[0,SUS,'usual suspect',-150,-150],[0,GAP,'big gapper',150,-150],[1,OPEN,'open trade',-210,40],[2,PAT,'swing pattern fired',255,40],[3,FG,'seen intraday',0,170]];
   for(const [i,c,nm,dx,dy] of lamps){const a=A(t,i);if(a<=0)continue;const x=cx+dx,y=cy+dy;
-    s+=line(cx+dx*.42,cy+dy*.42,x-(dx>0?0:0),y+ (dy<0?16:-24),{s:c,sw:2.5,o:a*.7});
+    const hw=(nm.length*12.6+32)/2,sd=dy===40?Math.sign(dx):0;   // a side pill: the line stops at its edge
+    s+=sd?line(cx+sd*88,cy+20,x-sd*hw,y-8,{s:c,sw:2.5,o:a*.7}):line(cx+dx*.42,cy+dy*.42,x,y+(dy<0?16:-24),{s:c,sw:2.5,o:a*.7});
     s+=chipS(t,i,x-(nm.length*12.6+32)/2,y,nm,c,{sz:21});}
   if(t>=T(3))s+=check(cx,cy+46,A(t,3));
   s+=L(t,1,790,200,'The Best Day Ever',{sz:28,c:KEY,w:600});
   s+=L(t,1,800,240,'all four at once',{sz:22,c:MUT});
   s+=L(t,4,800,330,'no hard work',{sz:30,c:FG,w:600});
   s+=aside(t,T(4),800,380,'the market brings it to you',{sz:24});
-  s+=focus(t,[[T(0),cx,cy-150],[T(1),cx-210,cy+30],[T(2),cx+190,cy+30],[T(3),cx,cy+170],[T(4),880,322]]);
+  s+=focus(t,[[T(0),cx,cy-150],[T(1),cx-210,cy+30],[T(2),cx+255,cy+30],[T(3),cx,cy+170],[T(4),880,322]]);
   return s;}
 
 window.renderFrame = function (t) {

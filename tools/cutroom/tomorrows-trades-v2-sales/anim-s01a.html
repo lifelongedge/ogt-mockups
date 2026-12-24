@@ -173,16 +173,17 @@ function draw(t){let s='';
   s+=head(t,0,'What does the best day look like?')+bridge(t,0,'one symbol fills every slot: the trade comes to you');
   const cx=360,cy=320;
   s+=circ(cx,cy,88,{f:'rgba(255,255,255,.03)',s:FG,sw:3,o:A(t,0)})+txt(cx,cy+8,'one symbol',{a:'middle',sz:22,c:FG,o:A(t,0)});
-  const lamps=[[0,SUS,'usual suspect',-150,-150],[0,GAP,'big gapper',150,-150],[1,OPEN,'open trade',-210,40],[2,PAT,'swing pattern fired',190,40],[3,FG,'seen intraday',0,170]];
+  const lamps=[[0,SUS,'usual suspect',-150,-150],[0,GAP,'big gapper',150,-150],[1,OPEN,'open trade',-210,40],[2,PAT,'swing pattern fired',255,40],[3,FG,'seen intraday',0,170]];
   for(const [i,c,nm,dx,dy] of lamps){const a=A(t,i);if(a<=0)continue;const x=cx+dx,y=cy+dy;
-    s+=line(cx+dx*.42,cy+dy*.42,x-(dx>0?0:0),y+ (dy<0?16:-24),{s:c,sw:2.5,o:a*.7});
+    const hw=(nm.length*12.6+32)/2,sd=dy===40?Math.sign(dx):0;   // a side pill: the line stops at its edge
+    s+=sd?line(cx+sd*88,cy+20,x-sd*hw,y-8,{s:c,sw:2.5,o:a*.7}):line(cx+dx*.42,cy+dy*.42,x,y+(dy<0?16:-24),{s:c,sw:2.5,o:a*.7});
     s+=chipS(t,i,x-(nm.length*12.6+32)/2,y,nm,c,{sz:21});}
   if(t>=T(3))s+=check(cx,cy+46,A(t,3));
   s+=L(t,1,790,200,'The Best Day Ever',{sz:28,c:KEY,w:600});
   s+=L(t,1,800,240,'all four at once',{sz:22,c:MUT});
   s+=L(t,4,800,330,'no hard work',{sz:30,c:FG,w:600});
   s+=aside(t,T(4),800,380,'the market brings it to you',{sz:24});
-  s+=focus(t,[[T(0),cx,cy-150],[T(1),cx-210,cy+30],[T(2),cx+190,cy+30],[T(3),cx,cy+170],[T(4),880,322]]);
+  s+=focus(t,[[T(0),cx,cy-150],[T(1),cx-210,cy+30],[T(2),cx+255,cy+30],[T(3),cx,cy+170],[T(4),880,322]]);
   return s;}
 
 return draw;

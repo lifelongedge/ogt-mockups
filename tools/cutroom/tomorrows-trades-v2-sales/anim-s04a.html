@@ -184,14 +184,14 @@ function draw(t){let s='';
   s+=yday(F,A(t,1),{zone:A(t,2),lines:A(t,1)});
   // three opens: inside (yes), a gap still inside (yes), outside the range (no)
   const G=todayF(F);
-  if(t>=T(3)){s+=dot(G,.04,101.8,TGT,A(t,3));s+=txt(G.X(.04)+14,F.Y(101.8)+6,'orderly',{sz:18,c:TGT,o:A(t,3)});}
+  if(t>=T(3)){s+=dot(G,.04,101.8,TGT,A(t,3));s+=txt(G.X(.04)+14,F.Y(101.8)+28,'orderly',{sz:18,c:TGT,o:A(t,3)});}
   if(t>=T(4)){const a=A(t,4);s+=dot(G,.04,106.4,RISK,a);s+=txt(G.X(.04)-14,F.Y(106.4)+6,'outside the range',{sz:18,c:RISK,o:a,a:'end'});}
   s+=L(t,5,G.X(.04)-14,F.Y(106.4)+30,'a new variable',{sz:18,c:MUT,a:'end'});
   if(t>=T(6)){const a=A(t,6);s+=dot(G,.04,103.4,TGT,a);s+=txt(G.X(.04)+14,F.Y(103.4)+6,'a gap, still inside',{sz:18,c:TGT,o:a});}
   // through yesterday's high: the new buyers arrive (a few marks above the line, no count given)
-  s+=today(F,clamp((t-T(7)+3)/5,0,1)*(t>=T(7)-3?1:0),{keys:[[0,101.8],[.4,103.6],[.7,ENT+.4],[1,ENT+2.2]],seed:3});
-  if(t>=T(7)){const a=A(t,7);s+=txt(G.X(.75),F.Y(ENT+2.6)-6,'new buyers',{a:'middle',sz:22,c:TGT,o:a,w:600});}
-  s+=L(t,8,G.X(.75),F.Y(ENT+2.6)+18,'at a higher price',{sz:18,c:FG,a:'middle'});
+  s+=today(F,clamp((t-T(7)+3)/5,0,1)*(t>=T(7)-3?1:0),{keys:[[0,101.8],[.5,102.2],[.7,ENT+.4],[1,ENT+2.2]],seed:3});
+  if(t>=T(7)){const a=A(t,7);s+=txt(G.X(.75),F.Y(ENT+3)-6,'new buyers',{a:'middle',sz:22,c:TGT,o:a,w:600});}
+  s+=L(t,8,G.X(.75),F.Y(ENT+3)+18,'at a higher price',{sz:18,c:FG,a:'middle'});
   // one ATR of risk against five of runway (right column)
   const yb=490,unit=40;
   s+=ruler(830,yb,unit,1,RISK,A(t,0),{label:'1 ATR risk',sz:19});

@@ -176,7 +176,7 @@ function draw(t){let s='';
   s+=today(F,clamp((t-T(2))/16,0,1),{keys:[[0,TO],[.35,YL+.6],[.62,YH-.4],[.78,ENT+.6],[1,ENT+3.4]]});
   s+=L(t,2,todayF(F).X(0)-6,F.Y(TO)+34,'open inside',{sz:18,c:KEY,a:'middle'});
   s+=L(t,3,todayF(F).X(.35),F.Y(YL)+30,'no new low',{sz:18,c:FG,a:'middle'});
-  if(t>=T(5)){const G=todayF(F);s+=dot(G,.76,ENT,TGT,A(t,5));s+=txt(G.X(.76),F.Y(ENT)-22,'buy',{a:'middle',sz:20,c:TGT,o:A(t,5),w:600});}
+  if(t>=T(5)){const G=todayF(F);s+=dot(G,.76,ENT,TGT,A(t,5));s+=txt(G.X(.76)-14,F.Y(ENT)-14,'buy',{a:'end',sz:20,c:TGT,o:A(t,5),w:600});}
   s+=riskbox(F,A(t,6),{u0:.76,u1:1,label:'1 R'});
   s+=defn(t,T(6),780,130,340,'universal entry',['opens inside yesterday\'s range','no new low','goes through yesterday\'s high','buy; full mechanical risk = 1 R'],{lsz:18,lh:26,sz:24,pad:14,s:KEY});
   // the research weekend: two people, their finding

@@ -169,8 +169,8 @@ function draw(t){
   let s=GDEF+base(.95);
   s += head(t,0.2,'What does the stack say today?') + bridge(t,0.2,'every slope down; the 270’s own band is the last support');
   s += legend(t,0,165);
-  if (after(t,1)){ const o=op(t,T(1),.5); s += ring(...at(P270),16,RL270,o) + tag(PX(600),PYX(30),'270: up, now sideways',RL270,o,'end'); }
-  if (after(t,2)){ const o=ph(t,2,4); s += rect(PX(560),PYX(36),PX(745)-PX(560),PYX(80)-PYX(36),{f:fa(BAND,.18),s:BAND,sw:1.5,r:3,o}) + tag(PX(555),PYX(58),'the 270’s band',BAND,o,'end'); }
+  if (after(t,1)){ const o=op(t,T(1),.5); s += ring(...at(P270),16,RL270,o) + tag(PX(600),PYX(30),'270: up, now sideways',RL270,o*(1-op(t,T(10)-.4,.4)),'end'); }
+  if (after(t,2)){ const o=ph(t,2,4); s += rect(PX(560),PYX(36),PX(745)-PX(560),PYX(80)-PYX(36),{f:fa(BAND,.18),s:BAND,sw:1.5,r:3,o}) + tag(PX(555),PYX(72),'the 270’s band',BAND,o,'end'); }
   if (after(t,3)){ const o=op(t,T(3),.5); s += glow(arrow(PX(735),PYX(240),PX(735),PYX(345),{s:RISK,sw:4,o})) + tag(PX(725),PYX(380),'pain and suffering',RISK,o,'end'); }
   if (after(t,4)){ const o=op(t,T(4),.5); s += ring(...at(X90),14,RL90,o); }
   if (after(t,5)){ const o=op(t,T(5),.5); s += ring(...at(B10),11,RL10,o); }
@@ -179,7 +179,7 @@ function draw(t){
   // the breach order, right column
   
   s += rc(t,4,312,'the breaches, in order',{c:MUT,sz:17});
-  s += rc(t,5,342,'1  the 10 breached the band',{c:RL10,sz:19,w:600}) + rc(t,6,370,'2  the 30 breached it',{c:RL30,sz:19,w:600}) + rc(t,7,398,'3  the 90 comes in, breaches it',{c:RL90,sz:19,w:600});
+  s += rc(t,5,342,'1  the 10 breached the band',{c:RL10,sz:18,w:600}) + rc(t,6,370,'2  the 30 breached it',{c:RL30,sz:18,w:600}) + rc(t,7,398,'3  the 90 comes in, breaches it',{c:RL90,sz:18,w:600});
   s += defn(t,T(11),RX,432,330,'The last support',['the 270 at its own band','price had better recover','or the 270 comes through'],{lh:24,pad:12,lsz:17});
 
   if (after(t,9)){ const o=op(t,T(9),.6); const u=pr(t,T(9),2.5); s += path(`M${PX(600)} ${PYX(36)} L${PX(lerp(600,740,u))} ${PYX(lerp(36,50,u))} M${PX(600)} ${PYX(80)} L${PX(lerp(600,740,u))} ${PYX(lerp(80,66,u))}`,{s:KEY,sw:2.5,o}) ; }

@@ -72,7 +72,7 @@ const type=(s,t,t0,cps)=>s.slice(0,Math.max(0,Math.floor((t-t0)*(cps||28))));
 // a list that reveals one row per step seconds from t0
 // --- the lesson helpers (2026-11-21, read from the Stanford "Probability for AI" screens) ---
 // the question the window answers, top-left of the scene, serif, amber
-const headY=(o={})=>{const capH=($('cap')||{}).offsetHeight||0;return Math.max(o.y||44,(capH-68)/1.1034+32);};
+const headY=(o={})=>{if(typeof CAPFREE!=='undefined'&&CAPFREE)return o.y||44;const capH=($('cap')||{}).offsetHeight||0;return Math.max(o.y||44,(capH-68)/1.1034+32);};
 const head=(t,t0,q,o={})=>{const a=op(t,t0,.5);if(a<=0)return '';return txt(o.x||40,headY(o),q,{sz:o.sz||30,c:o.c||ACC,w:600,o:a,cls:'serif'});};
 const bridge=(t,t0,s,o={})=>{const a=op(t,t0+.4,.6);if(a<=0)return '';const x=o.x||40,y=headY(o)+(o.dy||33);return txt(x,y,'in trading:',{sz:o.sz||24,c:MUT,o:a,cls:'hand'})+txt(x+(o.gap||128),y,s,{sz:o.sz||24,c:o.c||FG,o:a*.92,cls:'hand'});};   // the metaphor named as the trade, under the head, for the whole scene (lesson rule 8)   // under a three-line caption the question steps down
 // where to look: a soft ring that glides to the element of the beat. pts=[[t0,x,y],...]; it holds for o.hold s (default 5) after each beat
@@ -164,11 +164,11 @@ const at=p=>[PX(p[0]),PYX(p[1])];
 function draw(t){
   let s=GDEF+base(.95);
   s += head(t,0.2,'What does “fractal” mean here?') + bridge(t,0.2,'the same four lines, times three a frame; read them alike');
-  if (after(t,0)){ const o=op(t,T(0),.5); s += ring(...at(L270),18,RL270,o) + tag(PX(1050),PYX(290),'the 270, on nine-day bars',RL270,o,'end'); }
+  if (after(t,0)){ const o=op(t,T(0),.5); s += ring(...at(L270),18,RL270,o) + tag(PX(1050),PYX(310),'the 270, on nine-day bars',RL270,o,'end'); }
   s += rc(t,0,165,'nine-day bars × the lines',{c:MUT,sz:17});
-  s += rc(t,0,197,'270 × 9',{c:RL270,sz:22,w:600}) + rc(t,0,197,'\u2248 2,500 days, five years',{x:RX+95,c:RL270,sz:17,d:.4});
-  s += rc(t,3,229,'30 × 9',{c:RL30,sz:22,w:600}) + rc(t,3,229,'= a 270',{x:RX+95,c:RL30,sz:19,d:.4});
-  s += rc(t,4,261,'10 × 9',{c:RL10,sz:22,w:600}) + rc(t,4,261,'= a 90',{x:RX+95,c:RL10,sz:19,d:.4});
+  s += rc(t,0,197,'270 × 9',{c:RL270,sz:22,w:600}) + rc(t,0,197,'\u2248 2,500 days, five years',{x:RX+118,c:RL270,sz:17,d:.4});
+  s += rc(t,3,229,'30 × 9',{c:RL30,sz:22,w:600}) + rc(t,3,229,'= a 270',{x:RX+118,c:RL30,sz:19,d:.4});
+  s += rc(t,4,261,'10 × 9',{c:RL10,sz:22,w:600}) + rc(t,4,261,'= a 90',{x:RX+118,c:RL10,sz:19,d:.4});
   if (after(t,2)){ const o=op(t,T(2),.5); s += lv(640,'long-term value',RL270,o,PX(700),PX(1160),true); }
   s += defn(t,T(5),RX,300,330,'Fractal',['each line, times three','long, short frames read alike','the 270 here: about five years'],{lh:24,pad:12,lsz:17});
   if (after(t,6)){ const o=op(t,T(6),.5); s += ring(PX(1090),PYX(90),16,RL30,o) + tag(PX(1060),PYX(60),'back to the SMA30',RL30,o,'end'); }

@@ -176,7 +176,7 @@ function draw(t){let s='';
   rd.forEach(([i,nm,c],k)=>{s+=chipS(t,i,40+k*172,160,nm,c,{sz:19,w:160});s+=check(40+k*172+148,188,A(t,i),TGT);});
   s+=L(t,1,40,214,'ready',{sz:18,c:MUT});
   // the usual suspects ranked by the opening gap: bars, biggest first (no values given: shape only)
-  if(t>=T(7)){const a=A(t,7);const L7=[1,.82,.6,.44,.3,.2,.12];L7.forEach((v,k)=>{s+=rect(40,236+k*20,v*300,16,{r:3,f:k<2?GAP:'rgba(244,114,182,.35)',o:a});});s+=txt(350,270,'ranked by the opening gap',{sz:19,c:GAP,o:a});}
+  if(t>=T(7)){const a=A(t,7);const L7=[1,.82,.6,.44,.3,.2,.12];L7.forEach((v,k)=>{s+=rect(40,236+k*18,v*300,14,{r:3,f:k<2?GAP:'rgba(244,114,182,.35)',o:a});});s+=txt(350,270,'ranked by the opening gap',{sz:19,c:GAP,o:a});}
   s+=L(t,8,350,300,'retrace, fail, gain, or fade',{sz:18,c:MUT});
   // the board: four slots, two each (counted: eight cells)
   const fill=t>=T(10)?[2,2,2,2]:[0,0,0,0];

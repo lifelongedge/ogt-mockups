@@ -72,7 +72,7 @@ const type=(s,t,t0,cps)=>s.slice(0,Math.max(0,Math.floor((t-t0)*(cps||28))));
 // a list that reveals one row per step seconds from t0
 // --- the lesson helpers (2026-11-21, read from the Stanford "Probability for AI" screens) ---
 // the question the window answers, top-left of the scene, serif, amber
-const headY=(o={})=>{const capH=($('cap')||{}).offsetHeight||0;return Math.max(o.y||44,(capH-68)/1.1034+32);};
+const headY=(o={})=>{if(typeof CAPFREE!=='undefined'&&CAPFREE)return o.y||44;const capH=($('cap')||{}).offsetHeight||0;return Math.max(o.y||44,(capH-68)/1.1034+32);};
 const head=(t,t0,q,o={})=>{const a=op(t,t0,.5);if(a<=0)return '';return txt(o.x||40,headY(o),q,{sz:o.sz||30,c:o.c||ACC,w:600,o:a,cls:'serif'});};
 const bridge=(t,t0,s,o={})=>{const a=op(t,t0+.4,.6);if(a<=0)return '';const x=o.x||40,y=headY(o)+(o.dy||33);return txt(x,y,'in trading:',{sz:o.sz||24,c:MUT,o:a,cls:'hand'})+txt(x+(o.gap||128),y,s,{sz:o.sz||24,c:o.c||FG,o:a*.92,cls:'hand'});};   // the metaphor named as the trade, under the head, for the whole scene (lesson rule 8)   // under a three-line caption the question steps down
 // where to look: a soft ring that glides to the element of the beat. pts=[[t0,x,y],...]; it holds for o.hold s (default 5) after each beat
@@ -172,7 +172,7 @@ function draw(t){let s='';
   // the process map: three steps at the close
   const st=[[3,'gratitude',FG],[4,'forgiveness',FG],[5,'three sources',KEY]];
   s+=L(t,2,40,150,'the close',{sz:22,c:MUT});
-  st.forEach(([i,nm,c],k)=>{const a=A(t,i);if(a<=0)return;const x=40+k*235;s+=rect(x,170,205,58,{r:10,s:c,sw:2.5,f:'rgba(255,255,255,.03)',o:a})+txt(x+102,207,nm,{a:'middle',sz:24,c,o:a,w:k==2?600:400});if(k<2)s+=arrow(x+208,199,x+232,199,{s:MUT,sw:2.5,o:A(t,st[k+1][0])});});
+  st.forEach(([i,nm,c],k)=>{const a=A(t,i);if(a<=0)return;const x=40+k*235;s+=rect(x,170,205,58,{r:10,s:c,sw:2.5,f:'rgba(255,255,255,.03)',o:a})+txt(x+102,207,nm,{a:'middle',sz:k==2?22:24,c,o:a,w:k==2?600:400});if(k<2)s+=arrow(x+208,199,x+232,199,{s:MUT,sw:2.5,o:A(t,st[k+1][0])});});
   // source one: the open trades, two ways in
   if(t>=T(6)){const a=A(t,6);s+=txt(40,290,'source one: open trades',{sz:24,c:OPEN,o:a,w:600});}
   s+=L(t,7,40,326,'at the close: end the day trade, or keep it?',{sz:20,c:MUT});
